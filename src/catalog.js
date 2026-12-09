@@ -7,8 +7,10 @@
   const byResourceId = new Map(resources.map(resource => [resource.id, resource]));
   const storageKey = 'ufb-pins-v1';
   const query = byId('query');
+  const filterPanel = query.closest('.filters');
   const catalog = byId('catalog');
   const categoryMenu = byId('category-menu');
+  const sidebar = categoryMenu.closest('.catalog-sidebar');
   const contentMenu = byId('content-menu');
   const content = byId('content');
   const contentShortcuts = [...contentMenu.querySelectorAll('[data-content-value]')];
@@ -164,11 +166,21 @@
     categoryMenu.open = wideLayout.matches;
     contentMenu.open = wideLayout.matches;
   }
+
+  function measurePinnedControls() {
+    const filterHeight = filterPanel.offsetHeight;
+    const mobileSidebarHeight = wideLayout.matches ? 0 : sidebar.offsetHeight;
+    const {style} = document.documentElement;
+    style.setProperty('--filter-height', filterHeight + 'px');
+    style.setProperty('--mobile-sidebar-height', mobileSidebarHeight + 'px');
+  }
+
   wideLayout.addEventListener('change', updateSidebar);
   categoryMenu.addEventListener('click', event => {
     if (!wideLayout.matches && event.target.closest('a') &&
         !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
       categoryMenu.open = false;
+      measurePinnedControls();
     }
   });
   byId('reset').addEventListener('click', reset);
@@ -268,4 +280,8 @@
   updateSidebar();
   render();
   document.documentElement.classList.add('js');
+  measurePinnedControls();
+  const controlsObserver = new ResizeObserver(measurePinnedControls);
+  controlsObserver.observe(filterPanel);
+  controlsObserver.observe(sidebar);
 })();
