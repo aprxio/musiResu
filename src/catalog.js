@@ -8,6 +8,14 @@
   const storageKey = 'ufb-pins-v1';
   const query = byId('query');
   const catalog = byId('catalog');
+  const categoryMenu = byId('category-menu');
+  const contentMenu = byId('content-menu');
+  const content = byId('content');
+  const contentShortcuts = [...contentMenu.querySelectorAll('[data-content-value]')];
+  const categoryLinks = new Map(
+    [...categoryMenu.querySelectorAll('a')].map(link => [decodeURIComponent(link.hash.slice(1)), link]),
+  );
+  const wideLayout = window.matchMedia('(min-width: 850px)');
   const favorites = byId('only-pins');
   const compact = byId('compact');
   const exportJson = byId('export-json');
@@ -27,6 +35,7 @@
 
   const sections = [...catalog.querySelectorAll('.resource-section')].map(section => ({
     element: section,
+    sidebarLink: categoryLinks.get(section.querySelector('h2').id),
     count: section.querySelector('.count'),
     cards: [...section.querySelectorAll('.resource')].map(element => {
       const resource = byResourceId.get(element.dataset.resourceId);
@@ -106,9 +115,15 @@
       }
       section.element.hidden = count === 0;
       section.count.textContent = count === 1 ? '1 lähde' : count + ' lähdettä';
+      section.sidebarLink.parentElement.hidden = count === 0;
+      section.sidebarLink.querySelector('.nav-count').textContent = count;
     }
 
     const noResults = shown.length === 0;
+    categoryMenu.hidden = noResults;
+    for (const button of contentShortcuts) {
+      button.setAttribute('aria-pressed', String(button.dataset.contentValue === content.value));
+    }
     const noFavorites = onlyPins && pins.size === 0;
     const pinCount = pins.size === 1 ? '1 suosikki' : pins.size + ' suosikkia';
     const resultCount = shown.length + ' / ' + resources.length + ' lähdettä · ' + pinCount;
@@ -136,6 +151,24 @@
 
   query.addEventListener('input', render);
   for (const {control} of filters) control.addEventListener('change', render);
+  for (const button of contentShortcuts) {
+    button.addEventListener('click', () => {
+      const value = button.dataset.contentValue;
+      content.value = content.value === value ? '' : value;
+      render();
+    });
+  }
+  function updateSidebar() {
+    categoryMenu.open = wideLayout.matches;
+    contentMenu.open = wideLayout.matches;
+  }
+  wideLayout.addEventListener('change', updateSidebar);
+  categoryMenu.addEventListener('click', event => {
+    if (!wideLayout.matches && event.target.closest('a') &&
+        !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
+      categoryMenu.open = false;
+    }
+  });
   byId('reset').addEventListener('click', reset);
   emptyAction.addEventListener('click', () => {
     if (onlyPins && pins.size === 0) {
@@ -200,6 +233,7 @@
     download('nuottiresurssit-valinta.csv', 'text/csv;charset=utf-8', '\uFEFF' + rows.join('\r\n'));
   });
 
+  updateSidebar();
   render();
   document.documentElement.classList.add('js');
 })();

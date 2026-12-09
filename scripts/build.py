@@ -221,10 +221,22 @@ def build(doc):
     data = embedded['resources']
     resources_by_id = {resource['id']: resource for resource in data}
     sections = []
+    category_links = []
+    section_ids = set()
     for category, group in groups.items():
+        slug = re.sub(r'[^\w]+', '-', category.casefold()).strip('-') or 'muu'
+        section_id = f'aihealue-{slug}'
+        if section_id in section_ids:
+            section_id = f'{section_id}--{len(sections) + 1}'
+        section_ids.add(section_id)
+        name = esc(category)
+        count = len(group)
+        category_links.append(
+            f'<li><a href="#{quote(section_id)}">{name}<span class="nav-count">{count}</span></a></li>'
+        )
         cards = '\n'.join(card(resource) for resource in group)
         sections.append(f'''<section class="resource-section">
-  <div class="section-heading"><h2>{esc(category)}</h2><span class="count">{len(group)} lähdettä</span></div>
+  <div class="section-heading"><h2 id="{esc(section_id)}" tabindex="-1">{name}</h2><span class="count">{count} lähdettä</span></div>
   <div class="cards">
 {cards}
   </div>
@@ -243,6 +255,7 @@ def build(doc):
         'VERIFIED_COUNT': str(sum(resource['verified'] for resource in data)),
         'DATE_FI': format_date(doc['updated_at']),
         'FEATURED': featured_section,
+        'CATEGORY_LINKS': '\n'.join(category_links),
         'CATALOG': '\n'.join(sections),
         'STYLE': (source / 'styles.css').read_text(encoding='utf-8'),
         'SCRIPT': (source / 'catalog.js').read_text(encoding='utf-8'),
@@ -254,6 +267,11 @@ def build(doc):
         )
         options = ''.join(f'<option value="{esc(value)}">{esc(value)}</option>' for value in values)
         replacements[f'OPTIONS_{control.upper()}'] = '<option value="">Kaikki</option>' + options
+        if control == 'content':
+            replacements['CONTENT_SHORTCUTS'] = '\n'.join(
+                f'<button type="button" class="button" aria-pressed="false" data-content-value="{label}">{label}</button>'
+                for label in ('Melodia', 'Soinnut', 'Partituuri') if label in values
+            )
     template = (source / 'index.template.html').read_text(encoding='utf-8')
     return re.sub(r'@@([A-Z_]+)@@', lambda match: replacements[match[1]], template)
 
