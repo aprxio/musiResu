@@ -3370,65 +3370,6 @@
       }
     },
     {
-      "id": "talkingbass-lessons",
-      "name": "TalkingBass – Lesson Map",
-      "url": "https://www.talkingbass.net/lessonmap/",
-      "category": "Säestys & harjoittelu",
-      "genres": [
-        "Jazz",
-        "funk",
-        "rock"
-      ],
-      "formats": [
-        "Verkko",
-        "ääni"
-      ],
-      "contents": [
-        "soitin",
-        "säestys"
-      ],
-      "access": "Osin ilmainen",
-      "rights_level": "Tarkistettava",
-      "priority": 1,
-      "verified": true,
-      "scope": "Sähköbasson oppitunnit ja harjoitukset",
-      "description": "Sähköbasson käytännön oppitunteja ja harjoitusmateriaalia. Tarkistettu ilmainen walking-bass-tunti käsittelee I–vi–ii–V-kiertoa kahden fraasin avulla ja tarjoaa backing-versiot tempoissa 100, 120 ja 160 BPM.",
-      "rights": "Avointa uudelleenkäyttölisenssiä ei vahvistettu. Maksuttomat tunnit ja ostettavien kurssien aineistot on käsiteltävä erikseen.",
-      "checked_at": "2026-12-09",
-      "reference_url": "https://www.talkingbass.net/frequently-asked-questions/",
-      "use_cases": [
-        "practice"
-      ],
-      "instruments": [
-        "electric_bass"
-      ],
-      "resource_types": [
-        "lesson",
-        "backing_tracks"
-      ],
-      "topics": [
-        "technique",
-        "improvisation",
-        "groove"
-      ],
-      "access_details": "Ilmaisia verkkotunteja ja erillisiä maksullisia kursseja. Joitakin ilmaisia e-kirjoja jäsenalueella. Tarkistetulla tunnilla on latauslinkki harjoitusmateriaaleihin.",
-      "links": [
-        {
-          "url": "https://www.talkingbass.net/how-to-actually-improvise-walking-bass-with-just-2-phrases/",
-          "label": "Walking bass -harjoitus ja sitä vastaavat taustat"
-        }
-      ],
-      "verification": {
-        "page_reviewed": true,
-        "sample_opened": false,
-        "runtime_tested": false,
-        "limitations_fi": "Oppituntikartta, esimerkkitunti ja FAQ avattiin. ZIP-paketin avaaminen ei onnistunut tarkistuksessa, ja ääniä ei kuunneltu.",
-        "method": "primary_source_review",
-        "source_url": "https://www.talkingbass.net/lessonmap/",
-        "checked_at": "2026-12-09"
-      }
-    },
-    {
       "id": "free-bass-transcriptions",
       "name": "Free Bass Transcriptions",
       "url": "https://freebasstranscriptions.com/transcriptions/",
@@ -3483,58 +3424,6 @@
         "limitations_fi": "Indeksi, kappalesivu ja käyttöehdot avattiin. Ace of Aces -PDF avautui kolmisivuisena. Transkription nuotillista virheettömyyttä ei verrattu äänitteeseen.",
         "method": "primary_source_review",
         "source_url": "https://freebasstranscriptions.com/transcriptions/",
-        "checked_at": "2026-12-09"
-      }
-    },
-    {
-      "id": "online-bass-courses-hawkins",
-      "name": "Dan Hawkins – Online Bass Courses",
-      "url": "https://onlinebasscourses.com/freetools/",
-      "category": "Säestys & harjoittelu",
-      "genres": [
-        "funk"
-      ],
-      "formats": [
-        "PDF",
-        "Verkko",
-        "ääni"
-      ],
-      "contents": [
-        "soitin",
-        "säestys"
-      ],
-      "access": "Osin ilmainen",
-      "rights_level": "Tarkistettava",
-      "priority": 1,
-      "verified": true,
-      "scope": "Sähköbasson oppitunnit ja taustat",
-      "description": "Sähköbasson PDF-, tab/nuotti-, backing- ja rumpulooppiharjoituksia. Tarkistettu vuoden 2026 funk-tunti rakentaa bassolinjan rumpuloopin päälle ja käsittelee 16-osarytmiä, toistoa, taukoja ja sävelvalintoja.",
-      "rights": "Avointa uudelleenkäyttölisenssiä ei vahvistettu. Tarkistetussa PDF:ssä on julkaisijan copyright-merkintä.",
-      "checked_at": "2026-12-09",
-      "reference_url": "https://onlinebasscourses.com/lessons/groove-feel-timing-bass-guitar/building-a-killer-funk-bass-line-from-a-single-drum-loop/",
-      "use_cases": [
-        "practice"
-      ],
-      "instruments": [
-        "electric_bass"
-      ],
-      "resource_types": [
-        "lesson",
-        "backing_tracks"
-      ],
-      "topics": [
-        "technique",
-        "rhythm",
-        "groove"
-      ],
-      "access_details": "Ilmaisia verkkotunteja; koontisivun lataukset kuvataan maksuttoman tilauksen kautta saataviksi. Tarkistettu yksittäisen tunnin PDF avautui julkisesti. Myös maksullisia kursseja.",
-      "verification": {
-        "page_reviewed": true,
-        "sample_opened": true,
-        "runtime_tested": false,
-        "limitations_fi": "Koontisivu ja funk-esimerkkitunti avattiin. Tunnin PDF avautui kaksisivuisena. Backing-/rumpulooppia ei kuunneltu eikä koko latauskokoelman saatavuutta testattu.",
-        "method": "primary_source_review",
-        "source_url": "https://onlinebasscourses.com/freetools/",
         "checked_at": "2026-12-09"
       }
     },
