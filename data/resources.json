@@ -391,6 +391,185 @@
       "checked_at": "2026-12-09"
     },
     {
+      "id": "choro-songbook-corpus",
+      "name": "Choro Songbook Corpus",
+      "url": "https://github.com/DCMLab/choro",
+      "category": "Datasetit",
+      "genres": [
+        "brasilialainen",
+        "choro"
+      ],
+      "formats": [
+        "CSV",
+        "ZIP"
+      ],
+      "contents": [
+        "Soinnut",
+        "rakenne",
+        "analyysi"
+      ],
+      "access": "Massalataus",
+      "rights_level": "Ehdollinen",
+      "priority": 1,
+      "verified": true,
+      "scope": "Koottu CSV ja kappalekohtaiset transkriptiot",
+      "description": "Brasilialaisen choron sointumerkit, kestot, paikalliset sävellajit, fraasit ja kappaleosat. Sopii sointukulkujen ja muodon analyysiin.",
+      "rights": "Linkitetty Zenodo-versio v1.3.3 on CC BY-NC-SA 4.0. Alkuperäisen Zenodo-tietueen 8229125 lisenssimerkintä on CC BY-SA 4.0. Tarkista ehdot käytettävästä versiosta.",
+      "reference_url": "https://zenodo.org/records/21219604",
+      "checked_at": "2026-12-09",
+      "data_url": "https://zenodo.org/records/21219604/files/DCMLab/choro-v1.3.3.zip?download=1"
+    },
+    {
+      "id": "jazz-harmony-treebank",
+      "name": "Jazz Harmony Treebank",
+      "url": "https://github.com/DCMLab/JazzHarmonyTreebank",
+      "category": "Datasetit",
+      "genres": [
+        "Jazz",
+        "standardit"
+      ],
+      "formats": [
+        "JSON"
+      ],
+      "contents": [
+        "Soinnut",
+        "rakenne",
+        "analyysi"
+      ],
+      "access": "Massalataus",
+      "rights_level": "Ehdollinen",
+      "priority": 1,
+      "verified": true,
+      "scope": "iReal Pro -sointujaksot ja hierarkkiset harmoniapuut",
+      "description": "Jazzstandardien soinnut sekä niiden tahti- ja iskupaikat. JSON-tiedostossa on asiantuntijoiden laatimia harmonia- ja fraasipuita, joita iReal Pro -foorumin sointukartoissa ei sellaisenaan ole.",
+      "rights": "GitHubin aineistolisenssi on CC BY-NC-SA 4.0. Zenodon artikkeli (tietue 4245406) on erikseen CC BY 4.0.",
+      "reference_url": "https://github.com/DCMLab/JazzHarmonyTreebank/blob/master/LICENSE.md",
+      "checked_at": "2026-12-09",
+      "data_url": "https://raw.githubusercontent.com/DCMLab/JazzHarmonyTreebank/master/treebank.json"
+    },
+    {
+      "id": "groove-midi-dataset",
+      "name": "Groove MIDI Dataset",
+      "url": "https://magenta.withgoogle.com/datasets/groove",
+      "category": "Datasetit",
+      "genres": [
+        "funk",
+        "soul",
+        "jazz",
+        "afrobeat"
+      ],
+      "formats": [
+        "MIDI",
+        "CSV",
+        "ZIP",
+        "ääni"
+      ],
+      "contents": [
+        "soitin",
+        "säestys",
+        "Metadata"
+      ],
+      "access": "Massalataus",
+      "rights_level": "Ehdollinen",
+      "priority": 1,
+      "verified": true,
+      "scope": "1 150 MIDI-tiedostoa, noin 13,6 tuntia",
+      "description": "Ihmisen soittamia rumpugrooveja ja fillejä. CSV-metadatassa on tyyli, tempo ja esitystyyppi. Tarjolla on pieni MIDI-paketti sekä erillinen laajempi paketti kohdistetulla WAV-äänellä.",
+      "rights": "Google julkaisee aineiston CC BY 4.0 -lisenssillä. Nimeä lähde jatkokäytössä.",
+      "reference_url": "https://magenta.withgoogle.com/datasets/groove#license",
+      "checked_at": "2026-12-09",
+      "data_url": "https://storage.googleapis.com/magentadata/datasets/groove/groove-v1.0.0-midionly.zip"
+    },
+    {
+      "id": "guitarset",
+      "name": "GuitarSet",
+      "url": "https://zenodo.org/records/3371780",
+      "category": "Datasetit",
+      "genres": [
+        "jazz",
+        "funk",
+        "rock",
+        "bossa nova"
+      ],
+      "formats": [
+        "JAMS",
+        "ZIP",
+        "ääni"
+      ],
+      "contents": [
+        "soitin",
+        "Melodia",
+        "Soinnut",
+        "Metadata"
+      ],
+      "access": "Massalataus",
+      "rights_level": "Ehdollinen",
+      "priority": 1,
+      "verified": true,
+      "scope": "Akustisen kitaran äänitykset ja erillinen annotaatiopaketti",
+      "description": "JAMS-annotaatioissa on aikakohdistettuja sävelkorkeuksia, kieliä ja nauhoja, sointuja, iskuja ja tahtien aloituksia. Annotaatio-ZIP on ladattavissa erillään äänitteistä.",
+      "rights": "Zenodon aineistoversion 1.1.0 lisenssi on CC BY 4.0. Tietue luettelee myös tunnettuja annotaatiovirheitä.",
+      "reference_url": "https://zenodo.org/records/3371780#rights",
+      "checked_at": "2026-12-09",
+      "data_url": "https://zenodo.org/records/3371780/files/annotation.zip?download=1"
+    },
+    {
+      "id": "pijama",
+      "name": "PiJAMA",
+      "url": "https://zenodo.org/records/8354955",
+      "category": "Datasetit",
+      "genres": [
+        "Jazz"
+      ],
+      "formats": [
+        "MIDI",
+        "ZIP",
+        "transkriptio"
+      ],
+      "contents": [
+        "soitin",
+        "Soolo"
+      ],
+      "access": "Massalataus",
+      "rights_level": "Ehdollinen",
+      "priority": 2,
+      "verified": true,
+      "scope": "2 777 soolojazzpianoesitystä, kaksi MIDI-pakettia",
+      "description": "Soolojazzpianon automaattiset MIDI-transkriptiot kahdella transkriptiomallilla. Nuotintunnistus voi tuottaa virhenootteja tai jättää nuotteja tunnistamatta.",
+      "rights": "Zenodon MIDI-aineisto on CC BY-NC 4.0. Lähtöäänitteiden ja sävellysten oikeudet tarkistetaan erikseen.",
+      "reference_url": "https://zenodo.org/records/8354955#rights",
+      "checked_at": "2026-12-09",
+      "data_url": "https://zenodo.org/records/8354955/files/midi_hawthorne.zip?download=1"
+    },
+    {
+      "id": "dadagp",
+      "name": "DadaGP",
+      "url": "https://github.com/dada-bots/dadaGP",
+      "category": "Datasetit",
+      "genres": [
+        "rock",
+        "metalli",
+        "muut"
+      ],
+      "formats": [
+        "TXT",
+        "rakenteinen data"
+      ],
+      "contents": [
+        "soitin",
+        "Partituuri"
+      ],
+      "access": "Hakemus",
+      "rights_level": "Rajoitettu",
+      "priority": 2,
+      "verified": true,
+      "scope": "26 181 tokenisoitua Guitar Pro -kappaletta",
+      "description": "Guitar Pro -tabulatuurien ja tokenijonojen kaksisuuntainen muunnin. Repossa on Guitar Pro- ja tokeniesimerkkejä. Pääsy varsinaiseen aineistoon pyydetään tekijöiltä tutkimuskäyttöä varten.",
+      "rights": "Muuntimen ohjelmakoodilla on MIT-lisenssi. Varsinaisen aineiston käyttöehdot selvitetään pääsyä pyydettäessä.",
+      "reference_url": "https://github.com/dada-bots/dadaGP#readme",
+      "checked_at": "2026-12-09"
+    },
+    {
       "name": "OpenJazzBook",
       "url": "https://openjazzbook.com/",
       "category": "Jazz & fakebook",
@@ -558,6 +737,91 @@
       "description": "Kappaleiden historia, säveltäjät, teoria, musiikilliset kuvaukset ja levytyssuosituksia. Ei varsinainen ladattava nuottikokoelma.",
       "rights": "Sivusto ilmoittaa kaikki oikeudet pidätetyiksi. Käytä viitelähteenä; kopiointiin ja uudelleenjakeluun tarvitaan erillinen oikeus.",
       "reference_url": "https://www.jazzstandards.com/",
+      "checked_at": "2026-12-09"
+    },
+    {
+      "id": "real-book-adeidj-vol-1",
+      "name": "Real Book ADEIDJ Vol. 1",
+      "url": "https://toskyrecords.com/2026/11/23/real-book-adeidj-vol-1-free-download/",
+      "category": "Jazz & fakebook",
+      "genres": [
+        "Jazz",
+        "italialainen"
+      ],
+      "formats": [
+        "PDF",
+        "Lead sheet"
+      ],
+      "contents": [
+        "Melodia",
+        "Soinnut",
+        "rakenne"
+      ],
+      "access": "Yksittäislataus",
+      "rights_level": "Tarkistettava",
+      "priority": 1,
+      "verified": true,
+      "scope": "80 italialaista jazzsävellystä yhtenä PDF-kirjana",
+      "description": "Italialaisten jazzartistien originaalisävellysten lead sheetit, joissa on teema, sointumerkit ja kappalemuoto. Julkaisija tarjoaa kirjan maksuttomana PDF-latauksena.",
+      "rights": "ADEIDJ:n kirja on maksuton ladata. Julkaisusivun mukaan kustantajat omistavat sävellysten oikeudet ja teokset on otettu kirjaan luvalla. Yleistä uudelleenkäyttölisenssiä ei ilmoiteta.",
+      "reference_url": "https://toskyrecords.com/2026/11/23/real-book-adeidj-vol-1-free-download/",
+      "checked_at": "2026-12-09",
+      "data_url": "https://tosky-edu.s3.us-east-1.amazonaws.com/ADEIDJ_Real_Book_Vol1.pdf"
+    },
+    {
+      "id": "the-contrafact-book",
+      "name": "The Contrafact Book",
+      "url": "https://contrafact.altervista.org/info.php",
+      "category": "Jazz & fakebook",
+      "genres": [
+        "Jazz",
+        "standardit"
+      ],
+      "formats": [
+        "PDF",
+        "Lead sheet"
+      ],
+      "contents": [
+        "Melodia",
+        "Soinnut"
+      ],
+      "access": "Yksittäislataus",
+      "rights_level": "Ehdollinen",
+      "priority": 2,
+      "verified": true,
+      "scope": "Teoskohtaisia jazz-lead sheetejä",
+      "description": "Uusia melodioita jazzstandardien harmonioiden pohjalta. Julkaisijan indeksoidusta aineistosta löytyi PDF-näyte All the Stings You Are. Lähetysohje pyytää MusicXML-tiedostoa, mutta yleisölle tarkoitettua MusicXML-latausta ei varmistettu.",
+      "rights": "Teokset lisensoidaan tekijäkohtaisesti. Esimerkki-PDF:n merkintä on CC BY-SA 4.0. Info-sivun erillinen CC BY-SA 4.0 -merkintä koskee sivuston omaa sisältöä.",
+      "reference_url": "https://contrafact.altervista.org/info.php",
+      "checked_at": "2026-12-09",
+      "data_url": "https://contrafact.altervista.org/tune/006-ALL_THE_STINGS_YOU_ARE/ALL_THE_STINGS_YOU_ARE.pdf"
+    },
+    {
+      "id": "unt-jazz-studies-chart-library",
+      "name": "University of North Texas Jazz Studies Chart Library",
+      "url": "https://digital.library.unt.edu/explore/collections/UNTJCL/",
+      "category": "Jazz & fakebook",
+      "genres": [
+        "Jazz",
+        "big band"
+      ],
+      "formats": [
+        "Kuva",
+        "IIIF"
+      ],
+      "contents": [
+        "Partituuri",
+        "soitin",
+        "sovitus"
+      ],
+      "access": "Verkkokäyttö",
+      "rights_level": "Tarkistettava",
+      "priority": 2,
+      "verified": true,
+      "scope": "Big band -partituuri- ja stemmaskannauksia",
+      "description": "UNT:n Jazz Studies -yhtyeiden käyttämiä partituureja ja stemmoja 1960-luvun lopulta alkaen. Kokoelmaa selataan kohteittain. Esimerkkikohteessa on IIIF-manifesti sivukuville.",
+      "rights": "Katso käyttöehdot ja oikeudet kunkin kohteen omista tiedoista. Kokoelman kattavaa uudelleenkäyttölupaa tai yhteistä PDF-latausta ei varmistettu.",
+      "reference_url": "https://digital.library.unt.edu/ark:/67531/metadc2588895/",
       "checked_at": "2026-12-09"
     },
     {
@@ -1227,6 +1491,34 @@
       "id": "nederlandse-liederenbank"
     },
     {
+      "id": "folkmusikkommissionens-notsamling",
+      "name": "Folkmusikkommissionens notsamling",
+      "url": "https://katalog.visarkiv.se/lib/views/fmk/AdvancedSearch.aspx",
+      "category": "Folk & etno",
+      "genres": [
+        "Folk",
+        "kansanmusiikki",
+        "ruotsalainen"
+      ],
+      "formats": [
+        "PDF",
+        "Kuva"
+      ],
+      "contents": [
+        "Melodia",
+        "Metadata"
+      ],
+      "access": "Yksittäislataus",
+      "rights_level": "Rajoitettu",
+      "priority": 1,
+      "verified": true,
+      "scope": "Noin 45 000 sivua Folkmusikkommissionenin ja Musikmuseetin kokoelmissa",
+      "description": "Svenskt visarkivin haettava kokoelma ruotsalaisia pelimannivihkoja ja muita sävelmämuistiinpanoja. Luettelosta pääsee skannattuihin nuotteihin ja PDF-latauksiin.",
+      "rights": "Arkisto sallii haun, lataamisen ja tulostamisen henkilökohtaiseen käyttöön. Sen mukaan digikuvien ja tietokannan oikeudet ovat Statens musikverketillä, ja julkaiseminen vaatii Svenskt visarkivin luvan.",
+      "reference_url": "https://katalog.visarkiv.se/lib/views/fmk/Default.aspx?item=182",
+      "checked_at": "2026-12-09"
+    },
+    {
       "name": "Suomen Kansan eSävelmät",
       "url": "https://esavelmat.jyu.fi/",
       "category": "Suomi",
@@ -1425,6 +1717,63 @@
       "reference_url": "",
       "checked_at": null,
       "id": "musiikkikirjastot-nuotteja-netist"
+    },
+    {
+      "id": "orivesi-all-stars-nuottiarkisto",
+      "name": "Orivesi All Stars – nuottiarkisto",
+      "url": "https://www.orivesiallstars.net/scores",
+      "category": "Suomi",
+      "genres": [
+        "kansanmusiikki",
+        "pelimannimusiikki"
+      ],
+      "formats": [
+        "PDF",
+        "Nuotti"
+      ],
+      "contents": [
+        "Melodia",
+        "soitin",
+        "sovitus"
+      ],
+      "access": "Yksittäislataus",
+      "rights_level": "Tarkistettava",
+      "priority": 1,
+      "verified": true,
+      "scope": "Haettavia pelimanninuotteja ja soitinkohtaisia PDF:iä",
+      "description": "Suomalaisen pelimannirepertuaarin nuottiarkisto. Artun polkasta on tarjolla esimerkiksi sello-, ukulele-, kitara- sekä B- ja Es-soitinten PDF-versioita.",
+      "rights": "Nuotit ovat kappalekohtaisina latauslinkkeinä. Yhteistä uudelleenkäyttölisenssiä ei varmistettu.",
+      "reference_url": "https://www.orivesiallstars.net/score/32",
+      "checked_at": "2026-12-09",
+      "data_url": "https://orivesi-strapi-bucket.s3.eu-north-1.amazonaws.com/nuotti_73d1ffdc98.pdf"
+    },
+    {
+      "id": "nuottiarkku",
+      "name": "Nuottiarkku",
+      "url": "https://nuottiarkku.kyrdeseta.org/",
+      "category": "Suomi",
+      "genres": [
+        "Folk",
+        "kansanmusiikki",
+        "tanssimusiikki"
+      ],
+      "formats": [
+        "Nuotti",
+        "Verkko"
+      ],
+      "contents": [
+        "Melodia",
+        "sovitus"
+      ],
+      "access": "Yksittäislataus",
+      "rights_level": "Tarkistettava",
+      "priority": 1,
+      "verified": true,
+      "scope": "Perinnearkku ry:n kotimainen jaminuottipankki",
+      "description": "Pelimanni- ja jaminuotteja voi hakea nimellä tai selata sävellajin, tanssilajin ja alueen mukaan. Etusivulla on nuottikohtaisia latausmääriä. Rekisterin Kamupeda-merkintä ohjaa linkkihakemistoon.",
+      "rights": "Nuottipankin yhteistä lisenssiä tai kaikkien nuottien tiedostomuotoa ei varmistettu. Tarkista ehdot kustakin nuotista.",
+      "reference_url": "https://www.kamupeda.fi/linkit",
+      "checked_at": "2026-12-09"
     },
     {
       "name": "Hymnary.org",
@@ -1633,6 +1982,34 @@
       "reference_url": "",
       "checked_at": null,
       "id": "musopen"
+    },
+    {
+      "id": "dolmetsch-online-sheet-music",
+      "name": "Dolmetsch Online – nuotit",
+      "url": "https://www.dolmetsch.com/sheetmusic.htm",
+      "category": "Laulu, virret & klassinen",
+      "genres": [
+        "klassinen",
+        "vanha musiikki"
+      ],
+      "formats": [
+        "PDF",
+        "Nuotti"
+      ],
+      "contents": [
+        "Partituuri",
+        "soitin",
+        "sovitus"
+      ],
+      "access": "Osin ilmainen",
+      "rights_level": "Ehdollinen",
+      "priority": 2,
+      "verified": true,
+      "scope": "Nokkahuilunuotteja eri kokoonpanoille",
+      "description": "Nokkahuilulle ja erilaisille yhtyeille tarkoitettu nuottiluettelo. Free-merkityt PDF-partituurit ja stemmat voi ladata ja tulostaa maksutta. Luettelossa on myös myytäviä nuotteja.",
+      "rights": "Dolmetsch pyytää mainitsemaan lähteen Free-merkittyjen nuottien konsertti- ja äänityskäytössä. Tarkista teoskohtaiset ehdot muuhun käyttöön.",
+      "reference_url": "https://www.dolmetsch.com/sheetmusic.htm",
+      "checked_at": "2026-12-09"
     },
     {
       "name": "IMSLP / Petrucci Music Library",
@@ -2183,6 +2560,65 @@
       "description": "Standardeja ryhmiteltynä harmonisten ilmiöiden mukaan. Roomalaiset numerot, funktioanalyysi ja sävellaji. Ei kokonaisia ilmaisia lead sheetejä; laajemmat analyysit Practice Pass -palvelussa.",
       "rights": "Ilmaiset verkkokatkelmat; ei varmennettua avointa aineistolisenssiä tai massalatausta.",
       "reference_url": "https://nielsdalgaard.com/jazz-standards/",
+      "checked_at": "2026-12-09"
+    },
+    {
+      "id": "rism-online",
+      "name": "RISM Online",
+      "url": "https://rism.online/",
+      "category": "Musiikillinen haku & analyysi",
+      "genres": [
+        "historiallinen",
+        "klassinen"
+      ],
+      "formats": [
+        "Verkko",
+        "API",
+        "JSON",
+        "XML",
+        "Metadata"
+      ],
+      "contents": [
+        "melodiahaku",
+        "Metadata"
+      ],
+      "access": "API / dump",
+      "rights_level": "Ehdollinen",
+      "priority": 1,
+      "verified": true,
+      "scope": "Historiallisten musiikkilähteiden luettelo, melodian alkuun perustuva haku ja dataviennit",
+      "description": "Maksuttomassa incipit-haussa voi etsiä melodian alulla transponoinnista riippumattomilla intervalleilla, tarkoilla sävelkorkeuksilla tai melodian suunnan perusteella. Haku tarjoaa JSON-LD-tuloksia ja RISM julkaisee erillisiä MARCXML-vientejä.",
+      "rights": "RISM:n luettelodata on CC BY 3.0 Unported. Linkitettyjen nuottikuvien käyttöehdot tarkistetaan kuvat julkaisseelta arkistolta tai kirjastolta.",
+      "reference_url": "https://rism.online/docs/api/incipit-search/",
+      "checked_at": "2026-12-09",
+      "data_url": "https://rism.digital/exports/index.html"
+    },
+    {
+      "id": "tunepal",
+      "name": "Tunepal",
+      "url": "https://tunepal.org/",
+      "category": "Musiikillinen haku & analyysi",
+      "genres": [
+        "Folk",
+        "Irlantilainen",
+        "kelttiläinen"
+      ],
+      "formats": [
+        "Verkko",
+        "ABC"
+      ],
+      "contents": [
+        "melodiahaku",
+        "Melodia"
+      ],
+      "access": "Verkkokäyttö",
+      "rights_level": "Tarkistettava",
+      "priority": 1,
+      "verified": true,
+      "scope": "Perinnesävelmien tunnistus selaimessa sekä Android- ja iOS-sovelluksilla",
+      "description": "Hae soittamalla melodia mikrofoniin tai selaimessa hakusanalla. Palvelu vertaa sävelmää tunebook-aineistoihin, ja sovelluksissa osumia voi tarkastella nuotteina.",
+      "rights": "Verkkohaku on palvelun mukaan maksuton. Hakutulosten nuottien yleistä uudelleenkäyttö- tai massalatauslupaa ei varmistettu.",
+      "reference_url": "https://www.tunepal.org/tunepal/instructions.html",
       "checked_at": "2026-12-09"
     }
   ]
