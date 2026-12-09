@@ -148,7 +148,7 @@ def card(resource):
   </div>
   <div class="resource-meta">
     <span><strong>Saatavuus</strong> {esc(resource['access'])}</span>
-    <span><strong>Oikeustaso</strong> {esc(resource['rights_level'])}</span>
+    <span><strong>Käyttöoikeus</strong> {esc(resource['rights_level'])}</span>
     <span class="status">{status}</span>
   </div>
   <details class="resource-details" open>

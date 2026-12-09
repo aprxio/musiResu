@@ -28,7 +28,7 @@ Build vertaa rekisteriä edellisen `index.html`-sivun sisältöön ja päivittä
 
 Pelkkä Markdown-vienti onnistuu komennolla `python3 scripts/build.py --markdown resources.md`.
 
-Lisää uusi resurssi kopioimalla olemassa olevan resurssin rakenne. Anna pysyvä yksilöllinen `id`, URL, kategoria, genret, formaatit, sisältötyypit, kuvaus, saatavuus, oikeustaso, käyttöoikeushuomautus ja prioriteetti (1–3). Merkitse `verified: true` ja `checked_at` vain, kun lähde on oikeasti tarkistettu. Valinnainen `reference_url` osoittaa dokumentaatioon tai ehtoihin ja `data_url` raakadataan. Tarkistus ei tarkoita jokaisen teoksen oikeuksien tarkastusta.
+Lisää uusi resurssi kopioimalla olemassa olevan resurssin rakenne. Anna pysyvä yksilöllinen `id`, URL, kategoria, genret, formaatit, sisältötyypit, kuvaus, saatavuus, käyttöoikeusluokka, käyttöoikeushuomautus ja prioriteetti (1–3). Merkitse `verified: true` ja `checked_at` vain, kun lähde on oikeasti tarkistettu. Valinnainen `reference_url` osoittaa dokumentaatioon tai ehtoihin ja `data_url` raakadataan. Tarkistus ei tarkoita jokaisen teoksen oikeuksien tarkastusta.
 
 Käytä suodattimien arvoissa rekisterin olemassa olevia kirjoitusasuja, kuten `Melodia` ja `MusicXML`. Valinnainen `featured_ids` määrittää poimintojen lähteet ja järjestyksen.
 
