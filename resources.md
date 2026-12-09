@@ -1,6 +1,6 @@
 # Nuottinokkaeläin – resurssihakemisto
 
-Päivitetty 9.12.2026 · 75 lähdettä · 10 aihealuetta
+Päivitetty 9.12.2026 · 90 lähdettä · 10 aihealuetta
 
 ## Datasetit
 
@@ -167,6 +167,89 @@ Tahtikohtaiset symboliset soinnut, sävellaji, tahtilaji ja säveltäjä. Mukana
 - **Tarkistustila** Tarkistettu 9.12.2026
 - [Dokumentaatio / ehdot](<https://github.com/carey-bunks/Jazz-Chord-Progressions-Corpus#readme>)
 
+### [Choro Songbook Corpus](<https://github.com/DCMLab/choro>)
+
+Brasilialaisen choron sointumerkit, kestot, paikalliset sävellajit, fraasit ja kappaleosat. Sopii sointukulkujen ja muodon analyysiin.
+
+- **Genret** brasilialainen, choro
+- **Formaatit** CSV, ZIP
+- **Sisältö** Soinnut, rakenne, analyysi
+- **Saatavuus** Massalataus · Koottu CSV ja kappalekohtaiset transkriptiot
+- **Käyttöehdot** Ehdollinen · Linkitetty Zenodo-versio v1.3.3 on CC BY-NC-SA 4.0. Alkuperäisen Zenodo-tietueen 8229125 lisenssimerkintä on CC BY-SA 4.0. Tarkista ehdot käytettävästä versiosta.
+- **Prioriteetti** P1
+- **Tarkistustila** Tarkistettu 9.12.2026
+- [Dokumentaatio / ehdot](<https://zenodo.org/records/21219604>)
+- [Raakadata](<https://zenodo.org/records/21219604/files/DCMLab/choro-v1.3.3.zip?download=1>)
+
+### [Jazz Harmony Treebank](<https://github.com/DCMLab/JazzHarmonyTreebank>)
+
+Jazzstandardien soinnut sekä niiden tahti- ja iskupaikat. JSON-tiedostossa on asiantuntijoiden laatimia harmonia- ja fraasipuita, joita iReal Pro -foorumin sointukartoissa ei sellaisenaan ole.
+
+- **Genret** Jazz, standardit
+- **Formaatit** JSON
+- **Sisältö** Soinnut, rakenne, analyysi
+- **Saatavuus** Massalataus · iReal Pro -sointujaksot ja hierarkkiset harmoniapuut
+- **Käyttöehdot** Ehdollinen · GitHubin aineistolisenssi on CC BY-NC-SA 4.0. Zenodon artikkeli (tietue 4245406) on erikseen CC BY 4.0.
+- **Prioriteetti** P1
+- **Tarkistustila** Tarkistettu 9.12.2026
+- [Dokumentaatio / ehdot](<https://github.com/DCMLab/JazzHarmonyTreebank/blob/master/LICENSE.md>)
+- [Raakadata](<https://raw.githubusercontent.com/DCMLab/JazzHarmonyTreebank/master/treebank.json>)
+
+### [Groove MIDI Dataset](<https://magenta.withgoogle.com/datasets/groove>)
+
+Ihmisen soittamia rumpugrooveja ja fillejä. CSV-metadatassa on tyyli, tempo ja esitystyyppi. Tarjolla on pieni MIDI-paketti sekä erillinen laajempi paketti kohdistetulla WAV-äänellä.
+
+- **Genret** funk, soul, jazz, afrobeat
+- **Formaatit** MIDI, CSV, ZIP, ääni
+- **Sisältö** soitin, säestys, Metadata
+- **Saatavuus** Massalataus · 1 150 MIDI-tiedostoa, noin 13,6 tuntia
+- **Käyttöehdot** Ehdollinen · Google julkaisee aineiston CC BY 4.0 -lisenssillä. Nimeä lähde jatkokäytössä.
+- **Prioriteetti** P1
+- **Tarkistustila** Tarkistettu 9.12.2026
+- [Dokumentaatio / ehdot](<https://magenta.withgoogle.com/datasets/groove#license>)
+- [Raakadata](<https://storage.googleapis.com/magentadata/datasets/groove/groove-v1.0.0-midionly.zip>)
+
+### [GuitarSet](<https://zenodo.org/records/3371780>)
+
+JAMS-annotaatioissa on aikakohdistettuja sävelkorkeuksia, kieliä ja nauhoja, sointuja, iskuja ja tahtien aloituksia. Annotaatio-ZIP on ladattavissa erillään äänitteistä.
+
+- **Genret** jazz, funk, rock, bossa nova
+- **Formaatit** JAMS, ZIP, ääni
+- **Sisältö** soitin, Melodia, Soinnut, Metadata
+- **Saatavuus** Massalataus · Akustisen kitaran äänitykset ja erillinen annotaatiopaketti
+- **Käyttöehdot** Ehdollinen · Zenodon aineistoversion 1.1.0 lisenssi on CC BY 4.0. Tietue luettelee myös tunnettuja annotaatiovirheitä.
+- **Prioriteetti** P1
+- **Tarkistustila** Tarkistettu 9.12.2026
+- [Dokumentaatio / ehdot](<https://zenodo.org/records/3371780#rights>)
+- [Raakadata](<https://zenodo.org/records/3371780/files/annotation.zip?download=1>)
+
+### [PiJAMA](<https://zenodo.org/records/8354955>)
+
+Soolojazzpianon automaattiset MIDI-transkriptiot kahdella transkriptiomallilla. Nuotintunnistus voi tuottaa virhenootteja tai jättää nuotteja tunnistamatta.
+
+- **Genret** Jazz
+- **Formaatit** MIDI, ZIP, transkriptio
+- **Sisältö** soitin, Soolo
+- **Saatavuus** Massalataus · 2 777 soolojazzpianoesitystä, kaksi MIDI-pakettia
+- **Käyttöehdot** Ehdollinen · Zenodon MIDI-aineisto on CC BY-NC 4.0. Lähtöäänitteiden ja sävellysten oikeudet tarkistetaan erikseen.
+- **Prioriteetti** P2
+- **Tarkistustila** Tarkistettu 9.12.2026
+- [Dokumentaatio / ehdot](<https://zenodo.org/records/8354955#rights>)
+- [Raakadata](<https://zenodo.org/records/8354955/files/midi_hawthorne.zip?download=1>)
+
+### [DadaGP](<https://github.com/dada-bots/dadaGP>)
+
+Guitar Pro -tabulatuurien ja tokenijonojen kaksisuuntainen muunnin. Repossa on Guitar Pro- ja tokeniesimerkkejä. Pääsy varsinaiseen aineistoon pyydetään tekijöiltä tutkimuskäyttöä varten.
+
+- **Genret** rock, metalli, muut
+- **Formaatit** TXT, rakenteinen data
+- **Sisältö** soitin, Partituuri
+- **Saatavuus** Hakemus · 26 181 tokenisoitua Guitar Pro -kappaletta
+- **Käyttöehdot** Rajoitettu · Muuntimen ohjelmakoodilla on MIT-lisenssi. Varsinaisen aineiston käyttöehdot selvitetään pääsyä pyydettäessä.
+- **Prioriteetti** P2
+- **Tarkistustila** Tarkistettu 9.12.2026
+- [Dokumentaatio / ehdot](<https://github.com/dada-bots/dadaGP#readme>)
+
 ## Jazz &amp; fakebook
 
 ### [OpenJazzBook](<https://openjazzbook.com/>)
@@ -241,6 +324,47 @@ Kappaleiden historia, säveltäjät, teoria, musiikilliset kuvaukset ja levytyss
 - **Prioriteetti** P2
 - **Tarkistustila** Tarkistettu 9.12.2026
 - [Dokumentaatio / ehdot](<https://www.jazzstandards.com/>)
+
+### [Real Book ADEIDJ Vol. 1](<https://toskyrecords.com/2026/11/23/real-book-adeidj-vol-1-free-download/>)
+
+Italialaisten jazzartistien originaalisävellysten lead sheetit, joissa on teema, sointumerkit ja kappalemuoto. Julkaisija tarjoaa kirjan maksuttomana PDF-latauksena.
+
+- **Genret** Jazz, italialainen
+- **Formaatit** PDF, Lead sheet
+- **Sisältö** Melodia, Soinnut, rakenne
+- **Saatavuus** Yksittäislataus · 80 italialaista jazzsävellystä yhtenä PDF-kirjana
+- **Käyttöehdot** Tarkistettava · ADEIDJ:n kirja on maksuton ladata. Julkaisusivun mukaan kustantajat omistavat sävellysten oikeudet ja teokset on otettu kirjaan luvalla. Yleistä uudelleenkäyttölisenssiä ei ilmoiteta.
+- **Prioriteetti** P1
+- **Tarkistustila** Tarkistettu 9.12.2026
+- [Dokumentaatio / ehdot](<https://toskyrecords.com/2026/11/23/real-book-adeidj-vol-1-free-download/>)
+- [Raakadata](<https://tosky-edu.s3.us-east-1.amazonaws.com/ADEIDJ_Real_Book_Vol1.pdf>)
+
+### [The Contrafact Book](<https://contrafact.altervista.org/info.php>)
+
+Uusia melodioita jazzstandardien harmonioiden pohjalta. Julkaisijan indeksoidusta aineistosta löytyi PDF-näyte All the Stings You Are. Lähetysohje pyytää MusicXML-tiedostoa, mutta yleisölle tarkoitettua MusicXML-latausta ei varmistettu.
+
+- **Genret** Jazz, standardit
+- **Formaatit** PDF, Lead sheet
+- **Sisältö** Melodia, Soinnut
+- **Saatavuus** Yksittäislataus · Teoskohtaisia jazz-lead sheetejä
+- **Käyttöehdot** Ehdollinen · Teokset lisensoidaan tekijäkohtaisesti. Esimerkki-PDF:n merkintä on CC BY-SA 4.0. Info-sivun erillinen CC BY-SA 4.0 -merkintä koskee sivuston omaa sisältöä.
+- **Prioriteetti** P2
+- **Tarkistustila** Tarkistettu 9.12.2026
+- [Dokumentaatio / ehdot](<https://contrafact.altervista.org/info.php>)
+- [Raakadata](<https://contrafact.altervista.org/tune/006-ALL_THE_STINGS_YOU_ARE/ALL_THE_STINGS_YOU_ARE.pdf>)
+
+### [University of North Texas Jazz Studies Chart Library](<https://digital.library.unt.edu/explore/collections/UNTJCL/>)
+
+UNT:n Jazz Studies -yhtyeiden käyttämiä partituureja ja stemmoja 1960-luvun lopulta alkaen. Kokoelmaa selataan kohteittain. Esimerkkikohteessa on IIIF-manifesti sivukuville.
+
+- **Genret** Jazz, big band
+- **Formaatit** Kuva, IIIF
+- **Sisältö** Partituuri, soitin, sovitus
+- **Saatavuus** Verkkokäyttö · Big band -partituuri- ja stemmaskannauksia
+- **Käyttöehdot** Tarkistettava · Katso käyttöehdot ja oikeudet kunkin kohteen omista tiedoista. Kokoelman kattavaa uudelleenkäyttölupaa tai yhteistä PDF-latausta ei varmistettu.
+- **Prioriteetti** P2
+- **Tarkistustila** Tarkistettu 9.12.2026
+- [Dokumentaatio / ehdot](<https://digital.library.unt.edu/ark:/67531/metadc2588895/>)
 
 ## Säestys &amp; harjoittelu
 
@@ -533,6 +657,19 @@ Saman laulun lähde-esiintymät, vaihtoehtoiset nimet ja sävelmät. Hyvä teos�
 - **Prioriteetti** P2
 - **Tarkistustila** Tarkistettava linkki
 
+### [Folkmusikkommissionens notsamling](<https://katalog.visarkiv.se/lib/views/fmk/AdvancedSearch.aspx>)
+
+Svenskt visarkivin haettava kokoelma ruotsalaisia pelimannivihkoja ja muita sävelmämuistiinpanoja. Luettelosta pääsee skannattuihin nuotteihin ja PDF-latauksiin.
+
+- **Genret** Folk, kansanmusiikki, ruotsalainen
+- **Formaatit** PDF, Kuva
+- **Sisältö** Melodia, Metadata
+- **Saatavuus** Yksittäislataus · Noin 45 000 sivua Folkmusikkommissionenin ja Musikmuseetin kokoelmissa
+- **Käyttöehdot** Rajoitettu · Arkisto sallii haun, lataamisen ja tulostamisen henkilökohtaiseen käyttöön. Sen mukaan digikuvien ja tietokannan oikeudet ovat Statens musikverketillä, ja julkaiseminen vaatii Svenskt visarkivin luvan.
+- **Prioriteetti** P1
+- **Tarkistustila** Tarkistettu 9.12.2026
+- [Dokumentaatio / ehdot](<https://katalog.visarkiv.se/lib/views/fmk/Default.aspx?item=182>)
+
 ## Suomi
 
 ### [Suomen Kansan eSävelmät](<https://esavelmat.jyu.fi/>)
@@ -621,6 +758,33 @@ Suomenkielinen opastus verkon nuottiresursseihin.
 - **Prioriteetti** P2
 - **Tarkistustila** Tarkistettava linkki
 
+### [Orivesi All Stars – nuottiarkisto](<https://www.orivesiallstars.net/scores>)
+
+Suomalaisen pelimannirepertuaarin nuottiarkisto. Artun polkasta on tarjolla esimerkiksi sello-, ukulele-, kitara- sekä B- ja Es-soitinten PDF-versioita.
+
+- **Genret** kansanmusiikki, pelimannimusiikki
+- **Formaatit** PDF, Nuotti
+- **Sisältö** Melodia, soitin, sovitus
+- **Saatavuus** Yksittäislataus · Haettavia pelimanninuotteja ja soitinkohtaisia PDF:iä
+- **Käyttöehdot** Tarkistettava · Nuotit ovat kappalekohtaisina latauslinkkeinä. Yhteistä uudelleenkäyttölisenssiä ei varmistettu.
+- **Prioriteetti** P1
+- **Tarkistustila** Tarkistettu 9.12.2026
+- [Dokumentaatio / ehdot](<https://www.orivesiallstars.net/score/32>)
+- [Raakadata](<https://orivesi-strapi-bucket.s3.eu-north-1.amazonaws.com/nuotti_73d1ffdc98.pdf>)
+
+### [Nuottiarkku](<https://nuottiarkku.kyrdeseta.org/>)
+
+Pelimanni- ja jaminuotteja voi hakea nimellä tai selata sävellajin, tanssilajin ja alueen mukaan. Etusivulla on nuottikohtaisia latausmääriä. Rekisterin Kamupeda-merkintä ohjaa linkkihakemistoon.
+
+- **Genret** Folk, kansanmusiikki, tanssimusiikki
+- **Formaatit** Nuotti, Verkko
+- **Sisältö** Melodia, sovitus
+- **Saatavuus** Yksittäislataus · Perinnearkku ry:n kotimainen jaminuottipankki
+- **Käyttöehdot** Tarkistettava · Nuottipankin yhteistä lisenssiä tai kaikkien nuottien tiedostomuotoa ei varmistettu. Tarkista ehdot kustakin nuotista.
+- **Prioriteetti** P1
+- **Tarkistustila** Tarkistettu 9.12.2026
+- [Dokumentaatio / ehdot](<https://www.kamupeda.fi/linkit>)
+
 ## Laulu, virret &amp; klassinen
 
 ### [Hymnary.org](<https://hymnary.org/>)
@@ -707,6 +871,19 @@ Nuotteja ja äänitteitä; hyviä teostunnisteita ja instrumenttihakuja.
 - **Käyttöehdot** Ehdollinen · Sivuston latausrajat ja kohteen oikeudet vaihtelevat.
 - **Prioriteetti** P2
 - **Tarkistustila** Tarkistettava linkki
+
+### [Dolmetsch Online – nuotit](<https://www.dolmetsch.com/sheetmusic.htm>)
+
+Nokkahuilulle ja erilaisille yhtyeille tarkoitettu nuottiluettelo. Free-merkityt PDF-partituurit ja stemmat voi ladata ja tulostaa maksutta. Luettelossa on myös myytäviä nuotteja.
+
+- **Genret** klassinen, vanha musiikki
+- **Formaatit** PDF, Nuotti
+- **Sisältö** Partituuri, soitin, sovitus
+- **Saatavuus** Osin ilmainen · Nokkahuilunuotteja eri kokoonpanoille
+- **Käyttöehdot** Ehdollinen · Dolmetsch pyytää mainitsemaan lähteen Free-merkittyjen nuottien konsertti- ja äänityskäytössä. Tarkista teoskohtaiset ehdot muuhun käyttöön.
+- **Prioriteetti** P2
+- **Tarkistustila** Tarkistettu 9.12.2026
+- [Dokumentaatio / ehdot](<https://www.dolmetsch.com/sheetmusic.htm>)
 
 ## Historialliset arkistot
 
@@ -952,3 +1129,30 @@ Standardeja ryhmiteltynä harmonisten ilmiöiden mukaan. Roomalaiset numerot, fu
 - **Prioriteetti** P2
 - **Tarkistustila** Tarkistettu 9.12.2026
 - [Dokumentaatio / ehdot](<https://nielsdalgaard.com/jazz-standards/>)
+
+### [RISM Online](<https://rism.online/>)
+
+Maksuttomassa incipit-haussa voi etsiä melodian alulla transponoinnista riippumattomilla intervalleilla, tarkoilla sävelkorkeuksilla tai melodian suunnan perusteella. Haku tarjoaa JSON-LD-tuloksia ja RISM julkaisee erillisiä MARCXML-vientejä.
+
+- **Genret** historiallinen, klassinen
+- **Formaatit** Verkko, API, JSON, XML, Metadata
+- **Sisältö** melodiahaku, Metadata
+- **Saatavuus** API / dump · Historiallisten musiikkilähteiden luettelo, melodian alkuun perustuva haku ja dataviennit
+- **Käyttöehdot** Ehdollinen · RISM:n luettelodata on CC BY 3.0 Unported. Linkitettyjen nuottikuvien käyttöehdot tarkistetaan kuvat julkaisseelta arkistolta tai kirjastolta.
+- **Prioriteetti** P1
+- **Tarkistustila** Tarkistettu 9.12.2026
+- [Dokumentaatio / ehdot](<https://rism.online/docs/api/incipit-search/>)
+- [Raakadata](<https://rism.digital/exports/index.html>)
+
+### [Tunepal](<https://tunepal.org/>)
+
+Hae soittamalla melodia mikrofoniin tai selaimessa hakusanalla. Palvelu vertaa sävelmää tunebook-aineistoihin, ja sovelluksissa osumia voi tarkastella nuotteina.
+
+- **Genret** Folk, Irlantilainen, kelttiläinen
+- **Formaatit** Verkko, ABC
+- **Sisältö** melodiahaku, Melodia
+- **Saatavuus** Verkkokäyttö · Perinnesävelmien tunnistus selaimessa sekä Android- ja iOS-sovelluksilla
+- **Käyttöehdot** Tarkistettava · Verkkohaku on palvelun mukaan maksuton. Hakutulosten nuottien yleistä uudelleenkäyttö- tai massalatauslupaa ei varmistettu.
+- **Prioriteetti** P1
+- **Tarkistustila** Tarkistettu 9.12.2026
+- [Dokumentaatio / ehdot](<https://www.tunepal.org/tunepal/instructions.html>)
