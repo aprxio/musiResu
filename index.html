@@ -302,6 +302,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
               <div class="export-options">
                 <button type="button" id="export-json">JSON</button>
                 <button type="button" id="export-csv">CSV</button>
+                <button type="button" id="export-bookmarks">Kirjanmerkit (HTML)</button>
               </div>
             </details>
           </div>
@@ -2882,6 +2883,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
   const compact = byId('compact');
   const exportJson = byId('export-json');
   const exportCsv = byId('export-csv');
+  const exportBookmarks = byId('export-bookmarks');
   const emptyAction = byId('empty-action');
   const normalise = value => value.toLocaleLowerCase('fi').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 
@@ -3000,6 +3002,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
     favorites.setAttribute('aria-pressed', String(onlyPins));
     exportJson.disabled = noResults;
     exportCsv.disabled = noResults;
+    exportBookmarks.disabled = noResults;
     renderChips();
   }
 
@@ -3093,6 +3096,36 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
       'priority', 'verified', 'checked_at', 'scope', 'description', 'rights', 'reference_url', 'data_url'];
     const rows = [keys.map(csvCell).join(';'), ...shown.map(resource => keys.map(key => csvCell(resource[key])).join(';'))];
     download('nuottiresurssit-valinta.csv', 'text/csv;charset=utf-8', '\uFEFF' + rows.join('\r\n'));
+  });
+
+  exportBookmarks.addEventListener('click', () => {
+    const escapeHtml = value => value.replace(/[&<>"]/g, character => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;',
+    })[character]);
+    const folders = new Map();
+    for (const resource of shown) {
+      if (!folders.has(resource.category)) folders.set(resource.category, []);
+      folders.get(resource.category).push(resource);
+    }
+
+    const lines = [
+      '<!DOCTYPE NETSCAPE-Bookmark-file-1>',
+      '<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=UTF-8">',
+      '<TITLE>Nuottinokkaeläin</TITLE>',
+      '<H1>Nuottinokkaeläin</H1>',
+      '<DL><p>',
+      '    <DT><H3>Nuottinokkaeläin</H3>',
+      '    <DL><p>',
+    ];
+    for (const [category, entries] of folders) {
+      lines.push('        <DT><H3>' + escapeHtml(category) + '</H3>', '        <DL><p>');
+      for (const {url, name} of entries) {
+        lines.push('            <DT><A HREF="' + escapeHtml(url) + '">' + escapeHtml(name) + '</A>');
+      }
+      lines.push('        </DL><p>');
+    }
+    lines.push('    </DL><p>', '</DL><p>', '');
+    download('nuottinokkaelain-kirjanmerkit.html', 'text/html;charset=utf-8', lines.join('\n'));
   });
 
   updateSidebar();
