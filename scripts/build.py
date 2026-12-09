@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate the resource registry and generate an offline-capable index.html."""
+"""Validate the resource registry and generate index.html and resources.md."""
 
 import argparse
 import datetime as dt
@@ -329,6 +329,7 @@ def main():
     try:
         doc = load()
         dest = ROOT / 'index.html'
+        markdown_dest = args.markdown
         if args.check:
             require(dest.exists() and dest.read_text(encoding='utf-8') == build(doc), 'index.html', 'run python3 scripts/build.py to regenerate')
         elif args.markdown is None:
@@ -340,8 +341,9 @@ def main():
             if update_date:
                 save_registry(doc)
             dest.write_text(output, encoding='utf-8')
-        if args.markdown is not None:
-            args.markdown.write_text(build_markdown(doc), encoding='utf-8')
+            markdown_dest = ROOT / 'resources.md'
+        if markdown_dest is not None:
+            markdown_dest.write_text(build_markdown(doc), encoding='utf-8')
     except (ValueError, OSError) as exc:
         parser.exit(1, f'Error: {exc}\n')
     print(f'OK: {len(doc["resources"])} resources, {len({r["category"] for r in doc["resources"]})} categories')
