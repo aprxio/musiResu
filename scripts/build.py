@@ -151,7 +151,7 @@ def card(resource):
     <span><strong>Oikeustaso</strong> {esc(resource['rights_level'])}</span>
     <span class="status">{status}</span>
   </div>
-  <details class="resource-details">
+  <details class="resource-details" open>
     <summary aria-label="{name}: lisätiedot">Lisätiedot</summary>
     <div class="detail-body">
       <p>{esc(resource['description'])}</p>

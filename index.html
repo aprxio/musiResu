@@ -232,7 +232,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
       <span class="result-count" id="result-count" role="status">75 lähdettä</span>
       <div class="toolbar-actions">
         <button aria-pressed="false" class="button" id="only-pins" type="button">Vain suosikit</button>
-        <button aria-pressed="true" class="button" id="compact" type="button">Tiivis näkymä</button>
+        <button aria-pressed="false" class="button" id="compact" type="button">Tiivis näkymä</button>
         <details class="export-menu">
           <summary class="button">Vie tulokset</summary>
           <div class="export-options">
@@ -264,7 +264,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
     <span><strong>Oikeustaso</strong> Ehdollinen</span>
     <span class="status">Tarkistettu <time datetime="2026-12-09">9.12.2026</time></span>
   </div>
-  <details class="resource-details">
+  <details class="resource-details" open>
     <summary aria-label="OpenEWLD: lisätiedot">Lisätiedot</summary>
     <div class="detail-body">
       <p>Valmiita yksiäänisiä lead sheetejä, sointumerkit ja metatietokanta. Tärkein ensimmäinen MusicXML-importteri.</p>
@@ -292,7 +292,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
     <span><strong>Oikeustaso</strong> Rajoitettu</span>
     <span class="status">Tarkistettu <time datetime="2026-12-09">9.12.2026</time></span>
   </div>
-  <details class="resource-details">
+  <details class="resource-details" open>
     <summary aria-label="EWLD (Enhanced Wikifonia Leadsheet Dataset): lisätiedot">Lisätiedot</summary>
     <div class="detail-body">
       <p>Laajempi tutkimusaineisto, josta OpenEWLD on erotettu. Hyvä metatieto- ja nuottimallin vertailukohta.</p>
@@ -320,7 +320,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
     <span><strong>Oikeustaso</strong> Ehdollinen</span>
     <span class="status">Tarkistettu <time datetime="2026-12-09">9.12.2026</time></span>
   </div>
-  <details class="resource-details">
+  <details class="resource-details" open>
     <summary aria-label="ChoCo – Chord Corpus: lisätiedot">Lisätiedot</summary>
     <div class="detail-body">
       <p>Yhtenäistetty harmoninen aineisto 18 lähteestä; sopii progressiohakuun, sointugeneraattorin tilastoihin ja harmonia-analyysiin. Ei kattava melodiakorpus.</p>
@@ -348,7 +348,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
     <span><strong>Oikeustaso</strong> Tarkistettava</span>
     <span class="status">Tarkistettu <time datetime="2026-12-09">9.12.2026</time></span>
   </div>
-  <details class="resource-details">
+  <details class="resource-details" open>
     <summary aria-label="Nottingham Music Database: lisätiedot">Lisätiedot</summary>
     <div class="detail-body">
       <p>ABC-käännös vanhasta Nottingham-kokoelmasta. Monissa sävelmissä sointumerkit; tarkista parserin tulokset.</p>
@@ -375,7 +375,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
     <span><strong>Oikeustaso</strong> Ehdollinen</span>
     <span class="status">Tarkistettu <time datetime="2026-12-09">9.12.2026</time></span>
   </div>
-  <details class="resource-details">
+  <details class="resource-details" open>
     <summary aria-label="Lakh MIDI Dataset: lisätiedot">Lisätiedot</summary>
     <div class="detail-body">
       <p>Suurikokoinen MIDI-korpus; sisältää virheellisiä tiedostoja, epävarmoja nimiä ja versioita. Melodia- ja sointuerottelu tarpeen.</p>
@@ -402,7 +402,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
     <span><strong>Oikeustaso</strong> Tarkistettava</span>
     <span class="status">Tarkistettu <time datetime="2026-12-09">9.12.2026</time></span>
   </div>
-  <details class="resource-details">
+  <details class="resource-details" open>
     <summary aria-label="POP909: lisätiedot">Lisätiedot</summary>
     <div class="detail-body">
       <p>Erilliset laulumelodia-, instrumenttimelodia- ja pianosäestysraidat sekä analysoitua harmoniaa ja rytmitietoa. Erinomainen sovitustutkimukseen.</p>
@@ -430,7 +430,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
     <span><strong>Oikeustaso</strong> Ehdollinen</span>
     <span class="status">Tarkistettu <time datetime="2026-12-09">9.12.2026</time></span>
   </div>
-  <details class="resource-details">
+  <details class="resource-details" open>
     <summary aria-label="Weimar Jazz Database: lisätiedot">Lisätiedot</summary>
     <div class="detail-body">
       <p>Jazzsoolojen fraasit, ajoitus ja harmoniakonteksti. Ei ensisijaisesti teemojen nuottikirja.</p>
@@ -458,7 +458,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
     <span><strong>Oikeustaso</strong> Tarkistettava</span>
     <span class="status">Tarkistettu <time datetime="2026-12-09">9.12.2026</time></span>
   </div>
-  <details class="resource-details">
+  <details class="resource-details" open>
     <summary aria-label="EsAC Folk Song Database: lisätiedot">Lisätiedot</summary>
     <div class="detail-body">
       <p>Eurooppalainen yksiääninen kansanlauluaineisto, hyvä melodisen samankaltaisuuden tutkimiseen.</p>
@@ -485,7 +485,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
     <span><strong>Oikeustaso</strong> Tarkistettava</span>
     <span class="status">Tarkistettava linkki</span>
   </div>
-  <details class="resource-details">
+  <details class="resource-details" open>
     <summary aria-label="Essen Folk Song Collection (MusPy): lisätiedot">Lisätiedot</summary>
     <div class="detail-body">
       <p>Kansanlaulujen melodiset motiivit, intervallit ja variaatiot. Vertaa EsAC-aineiston päällekkäisyyksiin.</p>
@@ -513,7 +513,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
     <span><strong>Oikeustaso</strong> Rajoitettu</span>
     <span class="status">Tarkistettu <time datetime="2026-12-09">9.12.2026</time></span>
   </div>
-  <details class="resource-details">
+  <details class="resource-details" open>
     <summary aria-label="Lead-Sheet-Dataset: lisätiedot">Lisätiedot</summary>
     <div class="detail-body">
       <p>TheoryTab-pohjainen tutkimusprojekti ja muunnoskoodi; käyttökelpoisuus ja ulkoisen latauksen toimivuus selvitettävä.</p>
@@ -540,7 +540,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
     <span><strong>Oikeustaso</strong> Ehdollinen</span>
     <span class="status">Tarkistettava linkki</span>
   </div>
-  <details class="resource-details">
+  <details class="resource-details" open>
     <summary aria-label="When in Rome: lisätiedot">Lisätiedot</summary>
     <div class="detail-body">
       <p>Roomalaisnumeroin analysoitua tonaalista musiikkia; hyvä funktionaalisen analyysin vertailuaineisto.</p>
@@ -567,7 +567,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
     <span><strong>Oikeustaso</strong> Ehdollinen</span>
     <span class="status">Tarkistettu <time datetime="2026-12-09">9.12.2026</time></span>
   </div>
-  <details class="resource-details">
+  <details class="resource-details" open>
     <summary aria-label="Jazz Standards Library – chord dataset: lisätiedot">Lisätiedot</summary>
     <div class="detail-body">
       <p>Weimar Jazz Database -johdannainen; valmis tahtikohtainen harmoniadata ilman nuottimelodiaa.</p>
@@ -594,7 +594,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
     <span><strong>Oikeustaso</strong> Tarkistettava</span>
     <span class="status">Tarkistettu <time datetime="2026-12-09">9.12.2026</time></span>
   </div>
-  <details class="resource-details">
+  <details class="resource-details" open>
     <summary aria-label="Jazz Chord Progressions Corpus: lisätiedot">Lisätiedot</summary>
     <div class="detail-body">
       <p>Tahtikohtaiset symboliset soinnut, sävellaji, tahtilaji ja säveltäjä. Mukana harmonisen samankaltaisuuden tutkimuskoodia. Tekstimuotoinen sointudata, ei kitaratabulatuuria eikä melodiaa.</p>
@@ -627,7 +627,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
     <span><strong>Oikeustaso</strong> Tarkistettava</span>
     <span class="status">Tarkistettu <time datetime="2026-12-09">9.12.2026</time></span>
   </div>
-  <details class="resource-details">
+  <details class="resource-details" open>
     <summary aria-label="OpenJazzBook: lisätiedot">Lisätiedot</summary>
     <div class="detail-body">
       <p>Jazzteemojen, soolojen ja vaihtoehtoisten nuottien yhteisöarkisto. Hyvä kappaleiden vertailuun.</p>
@@ -654,7 +654,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
     <span><strong>Oikeustaso</strong> Tarkistettava</span>
     <span class="status">Tarkistettu <time datetime="2026-12-09">9.12.2026</time></span>
   </div>
-  <details class="resource-details">
+  <details class="resource-details" open>
     <summary aria-label="Modern Jazz Fake Book: lisätiedot">Lisätiedot</summary>
     <div class="detail-body">
       <p>Modernien ja vanhojen jazzteemojen nuotit. MusicXML-käännöksissä voi olla taittovirheitä.</p>
@@ -681,7 +681,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
     <span><strong>Oikeustaso</strong> Tarkistettava</span>
     <span class="status">Tarkistettu <time datetime="2026-12-09">9.12.2026</time></span>
   </div>
-  <details class="resource-details">
+  <details class="resource-details" open>
     <summary aria-label="JazzLeadSheet.com: lisätiedot">Lisätiedot</summary>
     <div class="detail-body">
       <p>Ilmaisia standardeja, selaimessa transponointi, kuuntelu ja kuvana tallentaminen.</p>
@@ -708,7 +708,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
     <span><strong>Oikeustaso</strong> Ehdollinen</span>
     <span class="status">Tarkistettu <time datetime="2026-12-09">9.12.2026</time></span>
   </div>
-  <details class="resource-details">
+  <details class="resource-details" open>
     <summary aria-label="Freed Jazz: lisätiedot">Lisätiedot</summary>
     <div class="detail-body">
       <p>Varhaisia jazzstandardeja ja uusia lead sheet -nuotinnoksia; hyvä PD-lähtöaineisto.</p>
@@ -735,7 +735,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
     <span><strong>Oikeustaso</strong> Ehdollinen</span>
     <span class="status">Tarkistettu <time datetime="2026-12-09">9.12.2026</time></span>
   </div>
-  <details class="resource-details">
+  <details class="resource-details" open>
     <summary aria-label="Public Domain Christmas Jazz Fakebook: lisätiedot">Lisätiedot</summary>
     <div class="detail-body">
       <p>Perinteisten joululaulujen jazzharmonisointeja C-, Bb-, Eb- ja bassoavaimelle. Myös lähdetiedostoja.</p>
@@ -762,7 +762,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
     <span><strong>Oikeustaso</strong> Rajoitettu</span>
     <span class="status">Tarkistettu <time datetime="2026-12-09">9.12.2026</time></span>
   </div>
-  <details class="resource-details">
+  <details class="resource-details" open>
     <summary aria-label="JazzStandards.com: lisätiedot">Lisätiedot</summary>
     <div class="detail-body">
       <p>Kappaleiden historia, säveltäjät, teoria, musiikilliset kuvaukset ja levytyssuosituksia. Ei varsinainen ladattava nuottikokoelma.</p>
@@ -795,7 +795,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
     <span><strong>Oikeustaso</strong> Ehdollinen</span>
     <span class="status">Tarkistettava linkki</span>
   </div>
-  <details class="resource-details">
+  <details class="resource-details" open>
     <summary aria-label="Impro-Visor: lisätiedot">Lisätiedot</summary>
     <div class="detail-body">
       <p>Lead sheet -pohjainen improvisaatio ja tyylisäestys. Repo sisältää esimerkkejä ja parserin lähtökohdan.</p>
@@ -823,7 +823,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
     <span><strong>Oikeustaso</strong> Tarkistettava</span>
     <span class="status">Tarkistettu <time datetime="2026-12-09">9.12.2026</time></span>
   </div>
-  <details class="resource-details">
+  <details class="resource-details" open>
     <summary aria-label="iReal Pro Forums: lisätiedot">Lisätiedot</summary>
     <div class="detail-body">
       <p>Essential Playlists tuo satoja kappaleita kerralla. Ei nuottimelodiaa. iReal-sovellus itsessään maksullinen.</p>
@@ -851,7 +851,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
     <span><strong>Oikeustaso</strong> Tarkistettava</span>
     <span class="status">Tarkistettu <time datetime="2026-12-09">9.12.2026</time></span>
   </div>
-  <details class="resource-details">
+  <details class="resource-details" open>
     <summary aria-label="JJazzLab – song collections: lisätiedot">Lisätiedot</summary>
     <div class="detail-body">
       <p>Valmiita iReal-pohjaisia kappalekokoelmia sekä artistikohtaisia settejä. Hyvä nopeaan säestysprototyyppiin.</p>
@@ -879,7 +879,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
     <span><strong>Oikeustaso</strong> Tarkistettava</span>
     <span class="status">Tarkistettava linkki</span>
   </div>
-  <details class="resource-details">
+  <details class="resource-details" open>
     <summary aria-label="PG Music Forums: lisätiedot">Lisätiedot</summary>
     <div class="detail-body">
       <p>Etsi luvallisesti jaettuja BIAB-tiedostoja. M-alkuiset kappaletiedostot sisältävät yleensä melodian; S-alkuiset eivät.</p>
@@ -907,7 +907,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
     <span><strong>Oikeustaso</strong> Tarkistettava</span>
     <span class="status">Tarkistettava linkki</span>
   </div>
-  <details class="resource-details">
+  <details class="resource-details" open>
     <summary aria-label="Band-in-a-Box Groups.io: lisätiedot">Lisätiedot</summary>
     <div class="detail-body">
       <p>Yhteisö- ja arkistoehdokas. Pääsy voi edellyttää jäsenyyttä; tiedostoja ei tässä tarkistettu.</p>
@@ -939,7 +939,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
     <span><strong>Oikeustaso</strong> Tarkistettava</span>
     <span class="status">Tarkistettava linkki</span>
   </div>
-  <details class="resource-details">
+  <details class="resource-details" open>
     <summary aria-label="MuseScore.com: lisätiedot">Lisätiedot</summary>
     <div class="detail-body">
       <p>Hae lead sheet-, melody/chords- ja piano/vocal-sovituksia. Lataus riippuu nuotista ja tilauksesta.</p>
@@ -966,7 +966,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
     <span><strong>Oikeustaso</strong> Tarkistettava</span>
     <span class="status">Tarkistettu <time datetime="2026-12-09">9.12.2026</time></span>
   </div>
-  <details class="resource-details">
+  <details class="resource-details" open>
     <summary aria-label="Hooktheory TheoryTab: lisätiedot">Lisätiedot</summary>
     <div class="detail-body">
       <p>Interaktiivisia melodia- ja sointuanalyysejä usein kappaleen osista. Ei tavallinen tab-sivu.</p>
@@ -994,7 +994,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
     <span><strong>Oikeustaso</strong> Rajoitettu</span>
     <span class="status">Tarkistettu <time datetime="2026-12-09">9.12.2026</time></span>
   </div>
-  <details class="resource-details">
+  <details class="resource-details" open>
     <summary aria-label="VGLeadSheets: lisätiedot">Lisätiedot</summary>
     <div class="detail-body">
       <p>Pelimusiikin lead sheet -kokoelma; C, F, Eb, Bb, basso ym. Lisäksi kappaleluettelo CSV:nä.</p>
@@ -1021,7 +1021,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
     <span><strong>Oikeustaso</strong> Tarkistettava</span>
     <span class="status">Tarkistettava linkki</span>
   </div>
-  <details class="resource-details">
+  <details class="resource-details" open>
     <summary aria-label="8notes: lisätiedot">Lisätiedot</summary>
     <div class="detail-body">
       <p>Nuotit, sointumerkit ja harjoittelutoiminnot; myös sovituksia.</p>
@@ -1048,7 +1048,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
     <span><strong>Oikeustaso</strong> Tarkistettava</span>
     <span class="status">Tarkistettava linkki</span>
   </div>
-  <details class="resource-details">
+  <details class="resource-details" open>
     <summary aria-label="Free-scores.com: lisätiedot">Lisätiedot</summary>
     <div class="detail-body">
       <p>Eri tekijöiden nuotteja ja sovituksia; osa oikeasti avoimesti lisensoituja.</p>
@@ -1075,7 +1075,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
     <span><strong>Oikeustaso</strong> Tarkistettava</span>
     <span class="status">Tarkistettava linkki</span>
   </div>
-  <details class="resource-details">
+  <details class="resource-details" open>
     <summary aria-label="VGMusic: lisätiedot">Lisätiedot</summary>
     <div class="detail-body">
       <p>Vanhojen ja uusien pelien MIDI-tulkintoja. Ei valmista lead sheet -dataa.</p>
@@ -1102,7 +1102,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
     <span><strong>Oikeustaso</strong> Tarkistettava</span>
     <span class="status">Tarkistettava linkki</span>
   </div>
-  <details class="resource-details">
+  <details class="resource-details" open>
     <summary aria-label="BitMidi: lisätiedot">Lisätiedot</summary>
     <div class="detail-body">
       <p>Nopea selaus ja kuuntelu; tiedostojen laatu ja provenienssi vaihtelevat.</p>
@@ -1134,7 +1134,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
     <span><strong>Oikeustaso</strong> Tarkistettava</span>
     <span class="status">Tarkistettava linkki</span>
   </div>
-  <details class="resource-details">
+  <details class="resource-details" open>
     <summary aria-label="ABCnotation.com: lisätiedot">Lisätiedot</summary>
     <div class="detail-body">
       <p>ABC-formaatin dokumentaatio ja laaja sävelmä-/kokoelmahaku. Hyvä lähteiden löytämiseen.</p>
@@ -1162,7 +1162,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
     <span><strong>Oikeustaso</strong> Ehdollinen</span>
     <span class="status">Tarkistettu <time datetime="2026-12-09">9.12.2026</time></span>
   </div>
-  <details class="resource-details">
+  <details class="resource-details" open>
     <summary aria-label="The Session: lisätiedot">Lisätiedot</summary>
     <div class="detail-body">
       <p>Erillinen raakadatavarasto sävelmille ja asetuksille; vahva tunniste- ja variaatiomalli.</p>
@@ -1190,7 +1190,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
     <span><strong>Oikeustaso</strong> Tarkistettava</span>
     <span class="status">Tarkistettava linkki</span>
   </div>
-  <details class="resource-details">
+  <details class="resource-details" open>
     <summary aria-label="FolkTuneFinder: lisätiedot">Lisätiedot</summary>
     <div class="detail-body">
       <p>Hae nuoteilla ja nimellä; hyödyllinen sävelmäidentiteetin vertailuun.</p>
@@ -1217,7 +1217,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
     <span><strong>Oikeustaso</strong> Tarkistettava</span>
     <span class="status">Tarkistettu <time datetime="2026-12-09">9.12.2026</time></span>
   </div>
-  <details class="resource-details">
+  <details class="resource-details" open>
     <summary aria-label="FolkTune.org: lisätiedot">Lisätiedot</summary>
     <div class="detail-body">
       <p>Yhdistää eri ABC-sivustoja; alkuperäiset lähdelinkit. Hyvä duplikaattien ja variaatioiden tutkimiseen.</p>
@@ -1244,7 +1244,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
     <span><strong>Oikeustaso</strong> Tarkistettava</span>
     <span class="status">Tarkistettava linkki</span>
   </div>
-  <details class="resource-details">
+  <details class="resource-details" open>
     <summary aria-label="Traditional Tune Archive: lisätiedot">Lisätiedot</summary>
     <div class="detail-body">
       <p>Sävelmähistoriaa, vaihtoehtoisia nimiä ja versioita; hyvä authority-tietoon.</p>
@@ -1271,7 +1271,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
     <span><strong>Oikeustaso</strong> Ehdollinen</span>
     <span class="status">Tarkistettu <time datetime="2026-12-09">9.12.2026</time></span>
   </div>
-  <details class="resource-details">
+  <details class="resource-details" open>
     <summary aria-label="TuneSource: lisätiedot">Lisätiedot</summary>
     <div class="detail-body">
       <p>Nuotti, raaka ABC ja säädettävä toisto. Paul Hardy -kokoelmassa yli 700 sävelmää, monissa soinnut.</p>
@@ -1299,7 +1299,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
     <span><strong>Oikeustaso</strong> Tarkistettava</span>
     <span class="status">Tarkistettava linkki</span>
   </div>
-  <details class="resource-details">
+  <details class="resource-details" open>
     <summary aria-label="Henrik Norbeck’s ABC Tunes: lisätiedot">Lisätiedot</summary>
     <div class="detail-body">
       <p>ABC-lähteitä perinnesävelmistä; hyvä ensimmäinen parserin testikokoelma.</p>
@@ -1326,7 +1326,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
     <span><strong>Oikeustaso</strong> Tarkistettava</span>
     <span class="status">Tarkistettava linkki</span>
   </div>
-  <details class="resource-details">
+  <details class="resource-details" open>
     <summary aria-label="Play Bluegrass: lisätiedot">Lisätiedot</summary>
     <div class="detail-body">
       <p>Mahdollinen bluegrassin harjoittelulähde; nuottimelodia ei ole kaikissa kappaleissa.</p>
@@ -1353,7 +1353,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
     <span><strong>Oikeustaso</strong> Tarkistettava</span>
     <span class="status">Tarkistettava linkki</span>
   </div>
-  <details class="resource-details">
+  <details class="resource-details" open>
     <summary aria-label="ABC Transcription Tools – tune sources: lisätiedot">Lisätiedot</summary>
     <div class="detail-body">
       <p>Linkkejä tunebookeihin ja ABC-kokoelmiin.</p>
@@ -1380,7 +1380,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
     <span><strong>Oikeustaso</strong> Tarkistettava</span>
     <span class="status">Tarkistettava linkki</span>
   </div>
-  <details class="resource-details">
+  <details class="resource-details" open>
     <summary aria-label="Irish Traditional Music Archive: lisätiedot">Lisätiedot</summary>
     <div class="detail-body">
       <p>Kulttuuriperinnön kontekstia, nuotteja ja äänitteitä. Hyvä teos- ja varianttiviitteisiin.</p>
@@ -1407,7 +1407,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
     <span><strong>Oikeustaso</strong> Tarkistettava</span>
     <span class="status">Tarkistettava linkki</span>
   </div>
-  <details class="resource-details">
+  <details class="resource-details" open>
     <summary aria-label="Nederlandse Liederenbank: lisätiedot">Lisätiedot</summary>
     <div class="detail-body">
       <p>Saman laulun lähde-esiintymät, vaihtoehtoiset nimet ja sävelmät. Hyvä teos–versio-erottelun esikuva.</p>
@@ -1439,7 +1439,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
     <span><strong>Oikeustaso</strong> Tarkistettava</span>
     <span class="status">Tarkistettu <time datetime="2026-12-09">9.12.2026</time></span>
   </div>
-  <details class="resource-details">
+  <details class="resource-details" open>
     <summary aria-label="Suomen Kansan eSävelmät: lisätiedot">Lisätiedot</summary>
     <div class="detail-body">
       <p>Melodiahaku myös intervallien ja melodian suunnan avulla. Mukana paikkakunta- ja kerääjätietoja; sointumerkit eivät ole ydinaineistoa.</p>
@@ -1467,7 +1467,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
     <span><strong>Oikeustaso</strong> Ehdollinen</span>
     <span class="status">Tarkistettava linkki</span>
   </div>
-  <details class="resource-details">
+  <details class="resource-details" open>
     <summary aria-label="Kansalliskirjaston Digi: lisätiedot">Lisätiedot</summary>
     <div class="detail-body">
       <p>Vanhoja laulukirjoja, nuottipainatteita ja aikakauslehtiä. OCR/OMR voi olla tarpeen.</p>
@@ -1494,7 +1494,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
     <span><strong>Oikeustaso</strong> Ehdollinen</span>
     <span class="status">Tarkistettava linkki</span>
   </div>
-  <details class="resource-details">
+  <details class="resource-details" open>
     <summary aria-label="Finna: lisätiedot">Lisätiedot</summary>
     <div class="detail-body">
       <p>Arkisto- ja kirjastolähteiden yhdistäminen; Finna API metatietojen hakemiseen. Ei oletusta, että nuotti on digitoitu.</p>
@@ -1522,7 +1522,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
     <span><strong>Oikeustaso</strong> Ehdollinen</span>
     <span class="status">Tarkistettava linkki</span>
   </div>
-  <details class="resource-details">
+  <details class="resource-details" open>
     <summary aria-label="Doria: lisätiedot">Lisätiedot</summary>
     <div class="detail-body">
       <p>Julkaisuja ja nuottiaineistoja eri organisaatioilta. Kohdekohtaiset pysyvät tunnisteet.</p>
@@ -1549,7 +1549,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
     <span><strong>Oikeustaso</strong> Tarkistettava</span>
     <span class="status">Tarkistettava linkki</span>
   </div>
-  <details class="resource-details">
+  <details class="resource-details" open>
     <summary aria-label="Kamupeda: lisätiedot">Lisätiedot</summary>
     <div class="detail-body">
       <p>Etsi Nuottiarkku-, pelimanni- ja opetusaineistoja; kotimaisen jam-repertuaarin lähtökohta.</p>
@@ -1576,7 +1576,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
     <span><strong>Oikeustaso</strong> Tarkistettava</span>
     <span class="status">Tarkistettava linkki</span>
   </div>
-  <details class="resource-details">
+  <details class="resource-details" open>
     <summary aria-label="Maija Pokela – TRAD: lisätiedot">Lisätiedot</summary>
     <div class="detail-body">
       <p>Kantele- ja kansansävelmäsovituksia; tarkista sivun nykyinen sisältö.</p>
@@ -1603,7 +1603,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
     <span><strong>Oikeustaso</strong> Tarkistettava</span>
     <span class="status">Tarkistettava linkki</span>
   </div>
-  <details class="resource-details">
+  <details class="resource-details" open>
     <summary aria-label="Musiikkikirjastot – nuotteja netistä: lisätiedot">Lisätiedot</summary>
     <div class="detail-body">
       <p>Suomenkielinen opastus verkon nuottiresursseihin.</p>
@@ -1635,7 +1635,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
     <span><strong>Oikeustaso</strong> Ehdollinen</span>
     <span class="status">Tarkistettava linkki</span>
   </div>
-  <details class="resource-details">
+  <details class="resource-details" open>
     <summary aria-label="Hymnary.org: lisätiedot">Lisätiedot</summary>
     <div class="detail-body">
       <p>Erota sävelmä ja teksti toisistaan; hyödyllinen myös uusien harmonisointien pohjana.</p>
@@ -1662,7 +1662,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
     <span><strong>Oikeustaso</strong> Tarkistettava</span>
     <span class="status">Tarkistettava linkki</span>
   </div>
-  <details class="resource-details">
+  <details class="resource-details" open>
     <summary aria-label="HymnSite: lisätiedot">Lisätiedot</summary>
     <div class="detail-body">
       <p>Perinteistä virsirepertuaaria; MIDIstä voi muodostaa melodialuonnoksen.</p>
@@ -1689,7 +1689,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
     <span><strong>Oikeustaso</strong> Ehdollinen</span>
     <span class="status">Tarkistettava linkki</span>
   </div>
-  <details class="resource-details">
+  <details class="resource-details" open>
     <summary aria-label="CPDL / Choral Public Domain Library: lisätiedot">Lisätiedot</summary>
     <div class="detail-body">
       <p>Useita stemmoja ja sävellyksiä, joista voi erottaa melodialinjan. Oikeusmerkintä nuottikohtainen.</p>
@@ -1716,7 +1716,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
     <span><strong>Oikeustaso</strong> Avoin</span>
     <span class="status">Tarkistettu <time datetime="2026-12-09">9.12.2026</time></span>
   </div>
-  <details class="resource-details">
+  <details class="resource-details" open>
     <summary aria-label="OpenScore Lieder: lisätiedot">Lisätiedot</summary>
     <div class="detail-body">
       <p>1800-luvun taidelauluja ja rakenteiset metatiedot. Repo sisältää MSCX-tiedostot ja erämuunnosohjeen.</p>
@@ -1744,7 +1744,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
     <span><strong>Oikeustaso</strong> Avoin</span>
     <span class="status">Tarkistettu <time datetime="2026-12-09">9.12.2026</time></span>
   </div>
-  <details class="resource-details">
+  <details class="resource-details" open>
     <summary aria-label="OpenScore String Quartets: lisätiedot">Lisätiedot</summary>
     <div class="detail-body">
       <p>Moniäänisen nuotin, stemmojen ja harmonian automaattisen käsittelyn vertailukorpus.</p>
@@ -1771,7 +1771,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
     <span><strong>Oikeustaso</strong> Ehdollinen</span>
     <span class="status">Tarkistettava linkki</span>
   </div>
-  <details class="resource-details">
+  <details class="resource-details" open>
     <summary aria-label="Mutopia Project: lisätiedot">Lisätiedot</summary>
     <div class="detail-body">
       <p>Sävellysten lähdekoodi, hyvä laadukkaan PDF:n ja MIDI:n vertailuun.</p>
@@ -1798,7 +1798,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
     <span><strong>Oikeustaso</strong> Ehdollinen</span>
     <span class="status">Tarkistettava linkki</span>
   </div>
-  <details class="resource-details">
+  <details class="resource-details" open>
     <summary aria-label="Musopen: lisätiedot">Lisätiedot</summary>
     <div class="detail-body">
       <p>Nuotteja ja äänitteitä; hyviä teostunnisteita ja instrumenttihakuja.</p>
@@ -1830,7 +1830,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
     <span><strong>Oikeustaso</strong> Ehdollinen</span>
     <span class="status">Tarkistettava linkki</span>
   </div>
-  <details class="resource-details">
+  <details class="resource-details" open>
     <summary aria-label="IMSLP / Petrucci Music Library: lisätiedot">Lisätiedot</summary>
     <div class="detail-body">
       <p>Historialliset nuottipainokset, vanhat lauluvihkot ja laulukokoelmat; OMR-pilotti.</p>
@@ -1857,7 +1857,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
     <span><strong>Oikeustaso</strong> Ehdollinen</span>
     <span class="status">Tarkistettava linkki</span>
   </div>
-  <details class="resource-details">
+  <details class="resource-details" open>
     <summary aria-label="Internet Archive: lisätiedot">Lisätiedot</summary>
     <div class="detail-body">
       <p>Hae song folio, community songbook, dance band album, melody edition. Käytä laillisesti saatavia julkaisuja.</p>
@@ -1884,7 +1884,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
     <span><strong>Oikeustaso</strong> Ehdollinen</span>
     <span class="status">Tarkistettava linkki</span>
   </div>
-  <details class="resource-details">
+  <details class="resource-details" open>
     <summary aria-label="Library of Congress – Notated Music: lisätiedot">Lisätiedot</summary>
     <div class="detail-body">
       <p>Hae historiallisia populaarilauluja, sheet music -kokoelmia ja tekijätietoja.</p>
@@ -1912,7 +1912,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
     <span><strong>Oikeustaso</strong> Ehdollinen</span>
     <span class="status">Tarkistettava linkki</span>
   </div>
-  <details class="resource-details">
+  <details class="resource-details" open>
     <summary aria-label="Duke – Historic American Sheet Music: lisätiedot">Lisätiedot</summary>
     <div class="detail-body">
       <p>Historiallisia populaarilauluja, kansikuvia ja nuottijulkaisuja.</p>
@@ -1939,7 +1939,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
     <span><strong>Oikeustaso</strong> Ehdollinen</span>
     <span class="status">Tarkistettava linkki</span>
   </div>
-  <details class="resource-details">
+  <details class="resource-details" open>
     <summary aria-label="HathiTrust: lisätiedot">Lisätiedot</summary>
     <div class="detail-body">
       <p>Vanhojen songbookien ja musiikkikirjojen luettelointi ja mahdollinen kokoteksti.</p>
@@ -1966,7 +1966,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
     <span><strong>Oikeustaso</strong> Ehdollinen</span>
     <span class="status">Tarkistettava linkki</span>
   </div>
-  <details class="resource-details">
+  <details class="resource-details" open>
     <summary aria-label="Europeana: lisätiedot">Lisätiedot</summary>
     <div class="detail-body">
       <p>Hyvä metatieto- ja oikeusmerkintäpalvelu; linkit alkuperäisiin kokoelmiin.</p>
@@ -1994,7 +1994,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
     <span><strong>Oikeustaso</strong> Ehdollinen</span>
     <span class="status">Tarkistettava linkki</span>
   </div>
-  <details class="resource-details">
+  <details class="resource-details" open>
     <summary aria-label="Gallica: lisätiedot">Lisätiedot</summary>
     <div class="detail-body">
       <p>Ranskalaisia nuottijulkaisuja, kansanlauluja ja salonkimusiikkia.</p>
@@ -2026,7 +2026,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
     <span><strong>Oikeustaso</strong> Tarkistettava</span>
     <span class="status">Tarkistettu <time datetime="2026-12-09">9.12.2026</time></span>
   </div>
-  <details class="resource-details">
+  <details class="resource-details" open>
     <summary aria-label="MusoRepo: lisätiedot">Lisätiedot</summary>
     <div class="detail-body">
       <p>Sisältää harmonian, melodian, MIDI:n ja muun musiikkitieteen datasetit. Seuraavan lähdekartoituksen ensimmäinen paikka.</p>
@@ -2053,7 +2053,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
     <span><strong>Oikeustaso</strong> Tarkistettava</span>
     <span class="status">Tarkistettu <time datetime="2026-12-09">9.12.2026</time></span>
   </div>
-  <details class="resource-details">
+  <details class="resource-details" open>
     <summary aria-label="List of Symbolic Musical Datasets: lisätiedot">Lisätiedot</summary>
     <div class="detail-body">
       <p>Jaottelu melodiaan, harmoniaan, soittimiin ja tiedostomuotoihin. Osa linkeistä voi olla vanhentunut.</p>
@@ -2080,7 +2080,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
     <span><strong>Oikeustaso</strong> Ehdollinen</span>
     <span class="status">Tarkistettava linkki</span>
   </div>
-  <details class="resource-details">
+  <details class="resource-details" open>
     <summary aria-label="MusicBrainz: lisätiedot">Lisätiedot</summary>
     <div class="detail-body">
       <p>MBID-tunnisteet, säveltäjät, teos–äänite-suhteet ja vaihtoehtoiset nimet. Ei nuottitietokanta.</p>
@@ -2108,7 +2108,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
     <span><strong>Oikeustaso</strong> Avoin</span>
     <span class="status">Tarkistettava linkki</span>
   </div>
-  <details class="resource-details">
+  <details class="resource-details" open>
     <summary aria-label="Wikidata: lisätiedot">Lisätiedot</summary>
     <div class="detail-body">
       <p>QID:t, säveltäjä- ja teostiedot, vuosiluvut, genre ja ulkoiset tunnisteet.</p>
@@ -2136,7 +2136,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
     <span><strong>Oikeustaso</strong> Ehdollinen</span>
     <span class="status">Tarkistettava linkki</span>
   </div>
-  <details class="resource-details">
+  <details class="resource-details" open>
     <summary aria-label="SecondHandSongs: lisätiedot">Lisätiedot</summary>
     <div class="detail-body">
       <p>Erittäin hyödyllinen alkuperäisteoksen ja cover-versioiden yhdistämisessä. Ei nuottisisältöä.</p>
@@ -2163,7 +2163,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
     <span><strong>Oikeustaso</strong> Ehdollinen</span>
     <span class="status">Tarkistettava linkki</span>
   </div>
-  <details class="resource-details">
+  <details class="resource-details" open>
     <summary aria-label="Discogs: lisätiedot">Lisätiedot</summary>
     <div class="detail-body">
       <p>Levyjen, tyylien, artistien ja julkaisujen täydentävä metadata; ei teosnuotteja.</p>
@@ -2196,7 +2196,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
     <span><strong>Oikeustaso</strong> Tarkistettava</span>
     <span class="status">Tarkistettava linkki</span>
   </div>
-  <details class="resource-details">
+  <details class="resource-details" open>
     <summary aria-label="Dig That Lick – Pattern Similarity Search: lisätiedot">Lisätiedot</summary>
     <div class="detail-body">
       <p>Melodisten fraasien samankaltaisuushaku intervallien, sävelkulun ja n-grammien perusteella. Äänikatkelmat, metadatasuodatus ja visualisoinnit. Painotus sooloihin, ei kokonaisten kappaleiden lead sheeteihin.</p>
@@ -2224,7 +2224,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
     <span><strong>Oikeustaso</strong> Tarkistettava</span>
     <span class="status">Tarkistettu <time datetime="2026-12-09">9.12.2026</time></span>
   </div>
-  <details class="resource-details">
+  <details class="resource-details" open>
     <summary aria-label="Jazzomat – Web Tools: lisätiedot">Lisätiedot</summary>
     <div class="detail-body">
       <p>Tutkimustyökaluja sävel-, intervalli- ja sointukontekstihakuun sekä fraasien tilastolliseen analyysiin. Linkit Dig That Lick -hakuihin ja interaktiivisiin Pattern Explorer -sovelluksiin.</p>
@@ -2252,7 +2252,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
     <span><strong>Oikeustaso</strong> Tarkistettava</span>
     <span class="status">Tarkistettu <time datetime="2026-12-09">9.12.2026</time></span>
   </div>
-  <details class="resource-details">
+  <details class="resource-details" open>
     <summary aria-label="Musipedia – Melody Search Engine: lisätiedot">Lisätiedot</summary>
     <div class="detail-body">
       <p>Melodian tunnistus pianolla, viheltäen, rytmiä naputtamalla tai Parsons-koodilla (ylös, alas, sama). Dokumentoitu SOAP-rajapinta. Pop- ja jazzkattavuus epäselvä.</p>
@@ -2280,7 +2280,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
     <span><strong>Oikeustaso</strong> Tarkistettava</span>
     <span class="status">Tarkistettu <time datetime="2026-12-09">9.12.2026</time></span>
   </div>
-  <details class="resource-details">
+  <details class="resource-details" open>
     <summary aria-label="Musicanote – Melody Search: lisätiedot">Lisätiedot</summary>
     <div class="detail-body">
       <p>Haku sävelillä, rytmillä, hyräilyllä tai melodian ääriviivalla. Tuloksissa vastaavat nuottikatkelmat ja samankaltaisuuden perustelut. Genrevalikoiman laajuus ei varmistunut.</p>
@@ -2308,7 +2308,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
     <span><strong>Oikeustaso</strong> Tarkistettava</span>
     <span class="status">Tarkistettu <time datetime="2026-12-09">9.12.2026</time></span>
   </div>
-  <details class="resource-details">
+  <details class="resource-details" open>
     <summary aria-label="Hooktheory Trends: lisätiedot">Lisätiedot</summary>
     <div class="detail-body">
       <p>Etsi sointukulkuja käyttäviä kappaleita ja tutki seuraavien sointujen todennäköisyyksiä. API tarjoaa kaksi hakurajapintaa, ei koko TheoryTab-korpuksen latausta.</p>
@@ -2336,7 +2336,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
     <span><strong>Oikeustaso</strong> Rajoitettu</span>
     <span class="status">Tarkistettu <time datetime="2026-12-09">9.12.2026</time></span>
   </div>
-  <details class="resource-details">
+  <details class="resource-details" open>
     <summary aria-label="129 Jazz Standards, Analyzed: lisätiedot">Lisätiedot</summary>
     <div class="detail-body">
       <p>Standardeja ryhmiteltynä harmonisten ilmiöiden mukaan. Roomalaiset numerot, funktioanalyysi ja sävellaji. Ei kokonaisia ilmaisia lead sheetejä; laajemmat analyysit Practice Pass -palvelussa.</p>
