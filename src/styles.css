@@ -148,6 +148,8 @@ button[aria-pressed="true"] { border-color: var(--accent); }
 .category-links a:hover { background: var(--soft); }
 .nav-count { flex-shrink: 0; color: var(--muted); font-variant-numeric: tabular-nums; }
 .content-shortcuts { display: flex; flex-wrap: wrap; gap: .35rem; }
+.use-case-shortcuts { margin-top: .65rem; }
+.use-case-shortcuts:empty { display: none; }
 .other-content { margin: .45rem 0; }
 .other-content > summary { padding-block: .35rem; font-size: .875rem; }
 .other-content .field { margin-top: .35rem; }

@@ -14,6 +14,8 @@
   const contentMenu = byId('content-menu');
   const content = byId('content');
   const contentShortcuts = [...contentMenu.querySelectorAll('[data-content-value]')];
+  const useCase = byId('use-case');
+  const useCaseShortcuts = [...filterPanel.querySelectorAll('[data-use-case]')];
   const categoryLinks = new Map(
     [...categoryMenu.querySelectorAll('a')].map(link => [decodeURIComponent(link.hash.slice(1)), link]),
   );
@@ -32,6 +34,9 @@
     content: 'contents',
     access: 'access',
     rights: 'rights_level',
+    'use-case': 'use_cases',
+    instrument: 'instruments',
+    'resource-type': 'resource_types',
     priority: 'priority',
     verification: 'verified',
   }).map(([id, field]) => ({control: byId(id), field}));
@@ -43,12 +48,14 @@
     cards: [...section.querySelectorAll('.resource')].map(element => {
       const resource = byResourceId.get(element.dataset.resourceId);
       const {name, url, category, genres, formats, contents, scope, description, rights, access} = resource;
+      const metadata = [...element.querySelectorAll('.detail-body dd, .use-case-meta')].map(node => node.textContent);
       return {
         element,
         resource,
         pin: element.querySelector('.pin'),
         details: element.querySelector('.resource-details'),
-        searchText: normalise([name, url, category, ...genres, ...formats, ...contents, scope, description, rights, access].join(' ')),
+        searchText: normalise([name, url, category, ...genres, ...formats, ...contents, scope, description,
+          rights, access, ...metadata].join(' ')),
       };
     }),
   }));
@@ -106,6 +113,9 @@
         const matches = (!onlyPins || pinned) && words.every(word => searchText.includes(word))
           && activeFilters.every(({value, field}) => {
             const entry = resource[field];
+            if (field === 'use_cases' && value === 'analysis-development') {
+              return entry?.includes('analysis') || entry?.includes('development');
+            }
             return Array.isArray(entry) ? entry.includes(value) : String(entry) === value;
           });
         element.hidden = !matches;
@@ -127,6 +137,9 @@
     for (const button of contentShortcuts) {
       button.setAttribute('aria-pressed', String(button.dataset.contentValue === content.value));
     }
+    for (const button of useCaseShortcuts) {
+      button.setAttribute('aria-pressed', String(button.dataset.useCase === useCase.value));
+    }
     const noFavorites = onlyPins && pins.size === 0;
     const pinCount = pins.size === 1 ? '1 suosikki' : pins.size + ' suosikkia';
     const resultCount = shown.length + ' / ' + resources.length + ' lähdettä · ' + pinCount;
@@ -145,22 +158,28 @@
     renderChips();
   }
 
-  function reset() {
+  function clearFilters() {
     query.value = '';
     for (const {control} of filters) control.value = '';
     onlyPins = false;
     render();
+  }
+
+  function reset() {
+    clearFilters();
     query.focus();
   }
 
   query.addEventListener('input', render);
   for (const {control} of filters) control.addEventListener('change', render);
-  for (const button of contentShortcuts) {
-    button.addEventListener('click', () => {
-      const value = button.dataset.contentValue;
-      content.value = content.value === value ? '' : value;
-      render();
-    });
+  for (const [buttons, key, control] of [[contentShortcuts, 'contentValue', content], [useCaseShortcuts, 'useCase', useCase]]) {
+    for (const button of buttons) {
+      button.addEventListener('click', () => {
+        const value = button.dataset[key];
+        control.value = control.value === value ? '' : value;
+        render();
+      });
+    }
   }
   function updateSidebar() {
     categoryMenu.open = wideLayout.matches;
@@ -205,6 +224,12 @@
     }
   });
   catalog.addEventListener('click', event => {
+    const connection = event.target.closest('a[data-related]');
+    if (connection && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
+      const destination = byId('r-' + connection.dataset.related);
+      if (destination.hidden) clearFilters();
+      return;
+    }
     const button = event.target.closest('button[data-pin]');
     if (!button) return;
     const id = button.dataset.pin;
@@ -243,7 +268,13 @@
   exportCsv.addEventListener('click', () => {
     const keys = ['id', 'name', 'url', 'category', 'genres', 'formats', 'contents', 'access', 'rights_level',
       'priority', 'verified', 'checked_at', 'scope', 'description', 'rights', 'reference_url', 'data_url'];
-    const rows = [keys.map(csvCell).join(';'), ...shown.map(resource => keys.map(key => csvCell(resource[key])).join(';'))];
+    const extraKeys = ['use_cases', 'instruments', 'resource_types', 'topics', 'access_details', 'provenance',
+      'links', 'verification', 'relations'];
+    const rows = [[...keys, ...extraKeys].map(csvCell).join(';')];
+    for (const resource of shown) {
+      const values = [...keys.map(key => resource[key]), ...extraKeys.map(key => JSON.stringify(resource[key]))];
+      rows.push(values.map(csvCell).join(';'));
+    }
     download('nuottiresurssit-valinta.csv', 'text/csv;charset=utf-8', '\uFEFF' + rows.join('\r\n'));
   });
 

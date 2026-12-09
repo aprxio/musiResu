@@ -33,9 +33,24 @@
           <select id="format">@@OPTIONS_FORMAT@@</select>
         </div>
       </div>
+      <div class="content-shortcuts use-case-shortcuts" role="group" aria-label="Käyttöpolut">
+@@USE_CASE_SHORTCUTS@@
+      </div>
       <details class="more-filters">
         <summary>Lisäsuodattimet</summary>
         <div class="filter-grid advanced-grid">
+          <div class="field">
+            <label for="use-case">Käyttötapa</label>
+            <select id="use-case">@@OPTIONS_USE_CASE@@</select>
+          </div>
+          <div class="field">
+            <label for="instrument">Soitin</label>
+            <select id="instrument">@@OPTIONS_INSTRUMENT@@</select>
+          </div>
+          <div class="field">
+            <label for="resource-type">Resurssityyppi</label>
+            <select id="resource-type">@@OPTIONS_RESOURCE_TYPE@@</select>
+          </div>
           <div class="field">
             <label for="access">Saatavuus</label>
             <select id="access">@@OPTIONS_ACCESS@@</select>

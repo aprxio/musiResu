@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "1.1",
   "updated_at": "2026-12-09",
   "description": "Nuotti- ja musiikkiaineistojen lähdehakemisto; ei sisällä nuotteja.",
   "featured_ids": [
@@ -45,7 +45,21 @@
       "rights": "Nuotit ja sanat tarkoitettu public domain -aineistoksi; osa metadataa CC BY-NC 3.0, osa CC0, muu MIT. Tarkista teoskohtaisesti.",
       "reference_url": "https://github.com/00sapo/OpenEWLD#licenses",
       "checked_at": "2026-12-09",
-      "id": "openewld"
+      "id": "openewld",
+      "use_cases": [
+        "practice",
+        "ensemble",
+        "analysis",
+        "development"
+      ],
+      "resource_types": [
+        "dataset",
+        "lead_sheet_collection"
+      ],
+      "topics": [
+        "chords",
+        "repertoire"
+      ]
     },
     {
       "name": "EWLD (Enhanced Wikifonia Leadsheet Dataset)",
@@ -104,11 +118,33 @@
       "priority": 1,
       "verified": true,
       "scope": "20 086 JAMS-tiedostoa (v1.0)",
-      "description": "Yhtenäistetty harmoninen aineisto 18 lähteestä; sopii progressiohakuun, sointugeneraattorin tilastoihin ja harmonia-analyysiin. Ei kattava melodiakorpus.",
+      "description": "Yhtenäistetty harmoninen aineisto 18 lähteestä; sopii progressiohakuun, sointugeneraattorin tilastoihin ja harmonia-analyysiin. Ei kattava melodiakorpus. Aineisto sisältää eri lähteistä muunnettuja annotaatioita. Aikayksikkö on ääniteaineistossa sekunti ja symbolisessa aineistossa tahti/isku.",
       "rights": "Valtaosa CC BY 4.0; JAAH, CASD ja Mozart Piano Sonata CC BY-NC-SA 4.0. Säilytä alikokoelman lisenssi.",
       "reference_url": "https://github.com/smashub/choco",
       "checked_at": "2026-12-09",
-      "id": "choco-chord-corpus"
+      "id": "choco-chord-corpus",
+      "use_cases": [
+        "analysis",
+        "development"
+      ],
+      "resource_types": [
+        "dataset"
+      ],
+      "topics": [
+        "annotation",
+        "harmony",
+        "chords"
+      ],
+      "relations": [
+        {
+          "type": "has_reader",
+          "target_id": "jams",
+          "evidence_url": "https://github.com/smashub/choco",
+          "verification_level": "documented",
+          "notes_fi": "Projektin dokumentoima jams.load-esimerkki. Audioannotaation sekunteja ja nuottiaineiston tahti-/isku-aikoja ei saa tulkita samaksi aikayksiköksi.",
+          "checked_at": "2026-12-09"
+        }
+      ]
     },
     {
       "name": "Nottingham Music Database",
@@ -162,11 +198,27 @@
       "priority": 2,
       "verified": true,
       "scope": "176 581 MIDIä; 45 129 kohdistettua",
-      "description": "Suurikokoinen MIDI-korpus; sisältää virheellisiä tiedostoja, epävarmoja nimiä ja versioita. Melodia- ja sointuerottelu tarpeen.",
+      "description": "Suurikokoinen MIDI-korpus; sisältää virheellisiä tiedostoja, epävarmoja nimiä ja versioita. Melodia- ja sointuerottelu tarpeen. Slakh2100 hyödyntää Lakh MIDI v0.1:n raitoja synteettisen äänen lähteenä.",
       "rights": "Kokoelma CC BY 4.0; yksittäisten transkriptioiden ja sävellysten oikeudet eivät automaattisesti selviä sillä.",
       "reference_url": "",
       "checked_at": "2026-12-09",
-      "id": "lakh-midi-dataset"
+      "id": "lakh-midi-dataset",
+      "use_cases": [
+        "analysis",
+        "development"
+      ],
+      "resource_types": [
+        "dataset"
+      ],
+      "topics": [
+        "alignment"
+      ],
+      "links": [
+        {
+          "url": "https://www.slakh.com/",
+          "label": "Slakh-projektisivu"
+        }
+      ]
     },
     {
       "name": "POP909",
@@ -225,7 +277,19 @@
       "rights": "Tietokanta ODbL; huomioi attribuutio ja johdettujen tietokantojen ehdot sekä teosoikeudet.",
       "reference_url": "https://jazzomat.hfm-weimar.de/dbformat/dboverview.html",
       "checked_at": "2026-12-09",
-      "id": "weimar-jazz-database"
+      "id": "weimar-jazz-database",
+      "use_cases": [
+        "analysis",
+        "development"
+      ],
+      "resource_types": [
+        "dataset",
+        "transcription_collection"
+      ],
+      "topics": [
+        "transcription",
+        "improvisation"
+      ]
     },
     {
       "name": "EsAC Folk Song Database",
@@ -331,7 +395,17 @@
       "rights": "Tarkista kunkin osakorpuksen lisenssi.",
       "reference_url": "",
       "checked_at": null,
-      "id": "when-in-rome"
+      "id": "when-in-rome",
+      "use_cases": [
+        "analysis",
+        "development"
+      ],
+      "resource_types": [
+        "dataset"
+      ],
+      "topics": [
+        "harmony"
+      ]
     },
     {
       "name": "Jazz Standards Library – chord dataset",
@@ -417,7 +491,24 @@
       "rights": "Linkitetty Zenodo-versio v1.3.3 on CC BY-NC-SA 4.0. Alkuperäisen Zenodo-tietueen 8229125 lisenssimerkintä on CC BY-SA 4.0. Tarkista ehdot käytettävästä versiosta.",
       "reference_url": "https://zenodo.org/records/21219604",
       "checked_at": "2026-12-09",
-      "data_url": "https://zenodo.org/records/21219604/files/DCMLab/choro-v1.3.3.zip?download=1"
+      "data_url": "https://zenodo.org/records/21219604/files/DCMLab/choro-v1.3.3.zip?download=1",
+      "use_cases": [
+        "analysis",
+        "development"
+      ],
+      "resource_types": [
+        "dataset"
+      ],
+      "topics": [
+        "harmony",
+        "chords"
+      ],
+      "links": [
+        {
+          "label": "Choro Songbook Corpus – alkuperäinen Zenodo-julkaisu",
+          "url": "https://zenodo.org/records/8229125"
+        }
+      ]
     },
     {
       "id": "jazz-harmony-treebank",
@@ -445,7 +536,18 @@
       "rights": "GitHubin aineistolisenssi on CC BY-NC-SA 4.0. Zenodon artikkeli (tietue 4245406) on erikseen CC BY 4.0.",
       "reference_url": "https://github.com/DCMLab/JazzHarmonyTreebank/blob/master/LICENSE.md",
       "checked_at": "2026-12-09",
-      "data_url": "https://raw.githubusercontent.com/DCMLab/JazzHarmonyTreebank/master/treebank.json"
+      "data_url": "https://raw.githubusercontent.com/DCMLab/JazzHarmonyTreebank/master/treebank.json",
+      "use_cases": [
+        "analysis",
+        "development"
+      ],
+      "resource_types": [
+        "dataset"
+      ],
+      "topics": [
+        "harmony",
+        "chords"
+      ]
     },
     {
       "id": "groove-midi-dataset",
@@ -462,7 +564,8 @@
         "MIDI",
         "CSV",
         "ZIP",
-        "ääni"
+        "ääni",
+        "WAV"
       ],
       "contents": [
         "soitin",
@@ -474,11 +577,39 @@
       "priority": 1,
       "verified": true,
       "scope": "1 150 MIDI-tiedostoa, noin 13,6 tuntia",
-      "description": "Ihmisen soittamia rumpugrooveja ja fillejä. CSV-metadatassa on tyyli, tempo ja esitystyyppi. Tarjolla on pieni MIDI-paketti sekä erillinen laajempi paketti kohdistetulla WAV-äänellä.",
+      "description": "Ihmisen soittamia rumpugrooveja ja fillejä MIDI-muodossa. CSV-metadatassa on tyyli, tempo ja esitystyyppi. Tarjolla on pieni MIDI-paketti sekä erillinen paketti, joka sisältää MIDI-esityksiin kohdistetun synteettisen WAV-rumpuäänen.",
       "rights": "Google julkaisee aineiston CC BY 4.0 -lisenssillä. Nimeä lähde jatkokäytössä.",
       "reference_url": "https://magenta.withgoogle.com/datasets/groove#license",
       "checked_at": "2026-12-09",
-      "data_url": "https://storage.googleapis.com/magentadata/datasets/groove/groove-v1.0.0-midionly.zip"
+      "data_url": "https://storage.googleapis.com/magentadata/datasets/groove/groove-v1.0.0-midionly.zip",
+      "use_cases": [
+        "analysis",
+        "development",
+        "practice"
+      ],
+      "resource_types": [
+        "dataset"
+      ],
+      "instruments": [
+        "drums"
+      ],
+      "topics": [
+        "rhythm",
+        "groove"
+      ],
+      "provenance": "Ihmisen soittama MIDI on tallennettu sähkörummuilla. Paketin vastaava ääni on syntetisoitu.",
+      "relations": [
+        {
+          "type": "has_loader",
+          "target_id": "mirdata",
+          "loader_name": "groove_midi",
+          "dataset_version": "1.0.0",
+          "evidence_url": "https://mirdata.readthedocs.io/en/stable/_modules/mirdata/datasets/groove_midi.html",
+          "verification_level": "documented",
+          "notes_fi": "Ihmisen soittama MIDI ja siihen liittyvä syntetisoitu kit-ääni erotetaan sisällön alkuperää kuvailtaessa.",
+          "checked_at": "2026-12-09"
+        }
+      ]
     },
     {
       "id": "guitarset",
@@ -507,11 +638,40 @@
       "priority": 1,
       "verified": true,
       "scope": "Akustisen kitaran äänitykset ja erillinen annotaatiopaketti",
-      "description": "JAMS-annotaatioissa on aikakohdistettuja sävelkorkeuksia, kieliä ja nauhoja, sointuja, iskuja ja tahtien aloituksia. Annotaatio-ZIP on ladattavissa erillään äänitteistä.",
+      "description": "JAMS-annotaatioissa on aikakohdistettuja sävelkorkeuksia, kieliä ja nauhoja, sointuja, iskuja ja tahtien aloituksia. Annotaatio-ZIP on ladattavissa erillään äänitteistä. Sointuannotaatiot erottelevat soittajille annetut ohjesoinnut ja esityksestä johdetut soinnut.",
       "rights": "Zenodon aineistoversion 1.1.0 lisenssi on CC BY 4.0. Tietue luettelee myös tunnettuja annotaatiovirheitä.",
       "reference_url": "https://zenodo.org/records/3371780#rights",
       "checked_at": "2026-12-09",
-      "data_url": "https://zenodo.org/records/3371780/files/annotation.zip?download=1"
+      "data_url": "https://zenodo.org/records/3371780/files/annotation.zip?download=1",
+      "use_cases": [
+        "analysis",
+        "development"
+      ],
+      "resource_types": [
+        "dataset"
+      ],
+      "instruments": [
+        "guitar"
+      ],
+      "topics": [
+        "annotation",
+        "alignment",
+        "chords",
+        "technique"
+      ],
+      "provenance": "Ihmisen soittamaa akustista kitaraa ja siihen ajallisesti kohdistettuja JAMS-annotaatioita.",
+      "relations": [
+        {
+          "type": "has_loader",
+          "target_id": "mirdata",
+          "loader_name": "guitarset",
+          "dataset_version": "1.1.0",
+          "evidence_url": "https://mirdata.readthedocs.io/en/stable/_modules/mirdata/datasets/guitarset.html",
+          "verification_level": "documented",
+          "notes_fi": "GuitarSetin JAMS-annotaatioita lukeva moduuli. Dokumentaation oletusaineistoversio on 1.1.0; ladattavat osat ovat valittavissa erikseen.",
+          "checked_at": "2026-12-09"
+        }
+      ]
     },
     {
       "id": "pijama",
@@ -539,7 +699,20 @@
       "rights": "Zenodon MIDI-aineisto on CC BY-NC 4.0. Lähtöäänitteiden ja sävellysten oikeudet tarkistetaan erikseen.",
       "reference_url": "https://zenodo.org/records/8354955#rights",
       "checked_at": "2026-12-09",
-      "data_url": "https://zenodo.org/records/8354955/files/midi_hawthorne.zip?download=1"
+      "data_url": "https://zenodo.org/records/8354955/files/midi_hawthorne.zip?download=1",
+      "use_cases": [
+        "analysis",
+        "development"
+      ],
+      "resource_types": [
+        "dataset"
+      ],
+      "instruments": [
+        "piano"
+      ],
+      "topics": [
+        "transcription"
+      ]
     },
     {
       "id": "dadagp",
@@ -564,10 +737,36 @@
       "priority": 2,
       "verified": true,
       "scope": "26 181 tokenisoitua Guitar Pro -kappaletta",
-      "description": "Guitar Pro -tabulatuurien ja tokenijonojen kaksisuuntainen muunnin. Repossa on Guitar Pro- ja tokeniesimerkkejä. Pääsy varsinaiseen aineistoon pyydetään tekijöiltä tutkimuskäyttöä varten.",
+      "description": "Guitar Pro -tabulatuurien ja tokenijonojen kaksisuuntainen muunnin. Repossa on Guitar Pro- ja tokeniesimerkkejä. Pääsy varsinaiseen aineistoon pyydetään tekijöiltä tutkimuskäyttöä varten. Projekti dokumentoi muuntimelle PyGuitarPron version 0.6.",
       "rights": "Muuntimen ohjelmakoodilla on MIT-lisenssi. Varsinaisen aineiston käyttöehdot selvitetään pääsyä pyydettäessä.",
       "reference_url": "https://github.com/dada-bots/dadaGP#readme",
-      "checked_at": "2026-12-09"
+      "checked_at": "2026-12-09",
+      "use_cases": [
+        "analysis",
+        "development"
+      ],
+      "resource_types": [
+        "dataset",
+        "application"
+      ],
+      "instruments": [
+        "guitar"
+      ],
+      "topics": [
+        "notation",
+        "transcription"
+      ],
+      "relations": [
+        {
+          "type": "requires",
+          "target_id": "pyguitarpro",
+          "library_version_constraint": "==0.6",
+          "evidence_url": "https://github.com/dada-bots/dadaGP",
+          "verification_level": "documented",
+          "notes_fi": "DadaGP:n encoder/decoder-ohje vaatii PyGuitarPro-version 0.6. PyGuitarPron nykyversiota ei ole testattu yhteensopivaksi tässä kartoituksessa.",
+          "checked_at": "2026-12-09"
+        }
+      ]
     },
     {
       "name": "OpenJazzBook",
@@ -596,7 +795,17 @@
       "rights": "Ilmainen opetuskäyttöön tarkoitettu arkisto; ei osoitus uudelleenjulkaisuluvasta.",
       "reference_url": "",
       "checked_at": "2026-12-09",
-      "id": "openjazzbook"
+      "id": "openjazzbook",
+      "use_cases": [
+        "practice",
+        "ensemble"
+      ],
+      "resource_types": [
+        "lead_sheet_collection"
+      ],
+      "topics": [
+        "repertoire"
+      ]
     },
     {
       "name": "Modern Jazz Fake Book",
@@ -654,7 +863,17 @@
       "rights": "Palvelun ilmainen käyttö ei anna yleistä bulk- tai uudelleenjakeluoikeutta.",
       "reference_url": "",
       "checked_at": "2026-12-09",
-      "id": "jazzleadsheet-com"
+      "id": "jazzleadsheet-com",
+      "use_cases": [
+        "practice",
+        "ensemble"
+      ],
+      "resource_types": [
+        "lead_sheet_collection"
+      ],
+      "topics": [
+        "repertoire"
+      ]
     },
     {
       "name": "Freed Jazz",
@@ -766,7 +985,24 @@
       "rights": "ADEIDJ:n kirja on maksuton ladata. Julkaisusivun mukaan kustantajat omistavat sävellysten oikeudet ja teokset on otettu kirjaan luvalla. Yleistä uudelleenkäyttölisenssiä ei ilmoiteta.",
       "reference_url": "https://toskyrecords.com/2026/11/23/real-book-adeidj-vol-1-free-download/",
       "checked_at": "2026-12-09",
-      "data_url": "https://tosky-edu.s3.us-east-1.amazonaws.com/ADEIDJ_Real_Book_Vol1.pdf"
+      "data_url": "https://tosky-edu.s3.us-east-1.amazonaws.com/ADEIDJ_Real_Book_Vol1.pdf",
+      "use_cases": [
+        "practice",
+        "ensemble"
+      ],
+      "resource_types": [
+        "lead_sheet_collection"
+      ],
+      "topics": [
+        "repertoire"
+      ],
+      "access_details": "Kirja on ladattavissa maksutta ilman sähköpostiosoitetta.",
+      "links": [
+        {
+          "url": "https://toskyrecords.com/educational-resources/",
+          "label": "Toskyn ajoitusharjoitus ja moniraitasessio"
+        }
+      ]
     },
     {
       "id": "the-contrafact-book",
@@ -794,7 +1030,18 @@
       "rights": "Teokset lisensoidaan tekijäkohtaisesti. Esimerkki-PDF:n merkintä on CC BY-SA 4.0. Info-sivun erillinen CC BY-SA 4.0 -merkintä koskee sivuston omaa sisältöä.",
       "reference_url": "https://contrafact.altervista.org/info.php",
       "checked_at": "2026-12-09",
-      "data_url": "https://contrafact.altervista.org/tune/006-ALL_THE_STINGS_YOU_ARE/ALL_THE_STINGS_YOU_ARE.pdf"
+      "data_url": "https://contrafact.altervista.org/tune/006-ALL_THE_STINGS_YOU_ARE/ALL_THE_STINGS_YOU_ARE.pdf",
+      "use_cases": [
+        "practice",
+        "ensemble"
+      ],
+      "resource_types": [
+        "lead_sheet_collection"
+      ],
+      "topics": [
+        "harmony",
+        "repertoire"
+      ]
     },
     {
       "id": "unt-jazz-studies-chart-library",
@@ -822,7 +1069,20 @@
       "description": "UNT:n Jazz Studies -yhtyeiden käyttämiä partituureja ja stemmoja 1960-luvun lopulta alkaen. Kokoelmaa selataan kohteittain. Esimerkkikohteessa on IIIF-manifesti sivukuville.",
       "rights": "Katso käyttöehdot ja oikeudet kunkin kohteen omista tiedoista. Kokoelman kattavaa uudelleenkäyttölupaa tai yhteistä PDF-latausta ei varmistettu.",
       "reference_url": "https://digital.library.unt.edu/ark:/67531/metadc2588895/",
-      "checked_at": "2026-12-09"
+      "checked_at": "2026-12-09",
+      "use_cases": [
+        "ensemble",
+        "analysis"
+      ],
+      "resource_types": [
+        "score_and_parts"
+      ],
+      "instruments": [
+        "big_band"
+      ],
+      "topics": [
+        "repertoire"
+      ]
     },
     {
       "name": "Impro-Visor",
@@ -851,7 +1111,19 @@
       "rights": "Ohjelman lisenssi ja kappale-esimerkkien oikeudet erikseen.",
       "reference_url": "https://www.cs.hmc.edu/~keller/jazz/improvisor/",
       "checked_at": null,
-      "id": "impro-visor"
+      "id": "impro-visor",
+      "use_cases": [
+        "practice",
+        "analysis",
+        "development"
+      ],
+      "resource_types": [
+        "application"
+      ],
+      "topics": [
+        "improvisation",
+        "harmony"
+      ]
     },
     {
       "name": "iReal Pro Forums",
@@ -883,7 +1155,18 @@
       "rights": "Ilmaiset käyttäjäjaot; lisenssiä bulk-jatkokäytölle ei oleteta.",
       "reference_url": "https://www.irealpro.com/forums",
       "checked_at": "2026-12-09",
-      "id": "ireal-pro-forums"
+      "id": "ireal-pro-forums",
+      "use_cases": [
+        "practice",
+        "ensemble"
+      ],
+      "resource_types": [
+        "reference"
+      ],
+      "topics": [
+        "comping",
+        "chords"
+      ]
     },
     {
       "name": "JJazzLab – song collections",
@@ -913,7 +1196,17 @@
       "rights": "Ohjelmiston avoimuus ei koske automaattisesti jaettujen kappaleiden oikeuksia.",
       "reference_url": "https://www.jjazzlab.org/",
       "checked_at": "2026-12-09",
-      "id": "jjazzlab-song-collections"
+      "id": "jjazzlab-song-collections",
+      "use_cases": [
+        "practice",
+        "ensemble"
+      ],
+      "resource_types": [
+        "backing_tracks"
+      ],
+      "topics": [
+        "comping"
+      ]
     },
     {
       "name": "PG Music Forums",
@@ -1516,7 +1809,17 @@
       "description": "Svenskt visarkivin haettava kokoelma ruotsalaisia pelimannivihkoja ja muita sävelmämuistiinpanoja. Luettelosta pääsee skannattuihin nuotteihin ja PDF-latauksiin.",
       "rights": "Arkisto sallii haun, lataamisen ja tulostamisen henkilökohtaiseen käyttöön. Sen mukaan digikuvien ja tietokannan oikeudet ovat Statens musikverketillä, ja julkaiseminen vaatii Svenskt visarkivin luvan.",
       "reference_url": "https://katalog.visarkiv.se/lib/views/fmk/Default.aspx?item=182",
-      "checked_at": "2026-12-09"
+      "checked_at": "2026-12-09",
+      "use_cases": [
+        "practice",
+        "analysis"
+      ],
+      "resource_types": [
+        "score_library"
+      ],
+      "topics": [
+        "repertoire"
+      ]
     },
     {
       "name": "Suomen Kansan eSävelmät",
@@ -1664,7 +1967,17 @@
       "rights": "Ehdot alkuperäisen aineiston mukaan.",
       "reference_url": "",
       "checked_at": null,
-      "id": "kamupeda"
+      "id": "kamupeda",
+      "use_cases": [
+        "practice",
+        "ensemble"
+      ],
+      "resource_types": [
+        "reference"
+      ],
+      "topics": [
+        "repertoire"
+      ]
     },
     {
       "name": "Maija Pokela – TRAD",
@@ -1745,7 +2058,21 @@
       "rights": "Nuotit ovat kappalekohtaisina latauslinkkeinä. Yhteistä uudelleenkäyttölisenssiä ei varmistettu.",
       "reference_url": "https://www.orivesiallstars.net/score/32",
       "checked_at": "2026-12-09",
-      "data_url": "https://orivesi-strapi-bucket.s3.eu-north-1.amazonaws.com/nuotti_73d1ffdc98.pdf"
+      "data_url": "https://orivesi-strapi-bucket.s3.eu-north-1.amazonaws.com/nuotti_73d1ffdc98.pdf",
+      "use_cases": [
+        "practice",
+        "ensemble"
+      ],
+      "resource_types": [
+        "score_library"
+      ],
+      "instruments": [
+        "guitar",
+        "mixed_ensemble"
+      ],
+      "topics": [
+        "repertoire"
+      ]
     },
     {
       "id": "nuottiarkku",
@@ -1773,7 +2100,17 @@
       "description": "Pelimanni- ja jaminuotteja voi hakea nimellä tai selata sävellajin, tanssilajin ja alueen mukaan. Etusivulla on nuottikohtaisia latausmääriä. Rekisterin Kamupeda-merkintä ohjaa linkkihakemistoon.",
       "rights": "Nuottipankin yhteistä lisenssiä tai kaikkien nuottien tiedostomuotoa ei varmistettu. Tarkista ehdot kustakin nuotista.",
       "reference_url": "https://www.kamupeda.fi/linkit",
-      "checked_at": "2026-12-09"
+      "checked_at": "2026-12-09",
+      "use_cases": [
+        "practice",
+        "ensemble"
+      ],
+      "resource_types": [
+        "score_library"
+      ],
+      "topics": [
+        "repertoire"
+      ]
     },
     {
       "name": "Hymnary.org",
@@ -1926,7 +2263,18 @@
       "rights": "Repo ilmoittaa CC0; tarkista kohdekohtaiset oikeudet.",
       "reference_url": "",
       "checked_at": "2026-12-09",
-      "id": "openscore-string-quartets"
+      "id": "openscore-string-quartets",
+      "use_cases": [
+        "practice",
+        "ensemble",
+        "analysis"
+      ],
+      "resource_types": [
+        "score_and_parts"
+      ],
+      "topics": [
+        "ensemble_practice"
+      ]
     },
     {
       "name": "Mutopia Project",
@@ -2006,10 +2354,55 @@
       "priority": 2,
       "verified": true,
       "scope": "Nokkahuilunuotteja eri kokoonpanoille",
-      "description": "Nokkahuilulle ja erilaisille yhtyeille tarkoitettu nuottiluettelo. Free-merkityt PDF-partituurit ja stemmat voi ladata ja tulostaa maksutta. Luettelossa on myös myytäviä nuotteja.",
-      "rights": "Dolmetsch pyytää mainitsemaan lähteen Free-merkittyjen nuottien konsertti- ja äänityskäytössä. Tarkista teoskohtaiset ehdot muuhun käyttöön.",
+      "description": "Nokkahuilulle ja erilaisille yhtyeille tarkoitettu nuottiluettelo. Free-merkityt PDF-partituurit ja stemmat voi ladata ja tulostaa maksutta. Luettelossa on myös myytäviä nuotteja. Saman sivuston nokkahuilumetodi sisältää myös pitkien äänten, artikulaation ja sormenvaihtojen harjoituksia.",
+      "rights": "Dolmetsch pyytää mainitsemaan lähteen Free-merkittyjen nuottien konsertti- ja äänityskäytössä. Tarkista teoskohtaiset ehdot muuhun käyttöön. Metodin käyttöoikeudet ovat erilliset, ja sen avointa lisenssiä ei varmistettu.",
       "reference_url": "https://www.dolmetsch.com/sheetmusic.htm",
-      "checked_at": "2026-12-09"
+      "checked_at": "2026-12-09",
+      "use_cases": [
+        "practice",
+        "ensemble"
+      ],
+      "resource_types": [
+        "score_library",
+        "score_and_parts",
+        "lesson",
+        "exercise_collection"
+      ],
+      "instruments": [
+        "recorder",
+        "recorder_alto",
+        "recorder_soprano",
+        "recorder_bass"
+      ],
+      "topics": [
+        "ensemble_practice",
+        "technique",
+        "repertoire"
+      ],
+      "access_details": "Metodia ja ensimmäistä alton nuottia voi käyttää maksutta. Alton keskivaikeat harjoitukset ja duetot oli merkitty keskeneräisiksi.",
+      "links": [
+        {
+          "url": "https://www.dolmetsch.com/method.htm",
+          "label": "Nokkahuilumetodi"
+        },
+        {
+          "url": "https://www.dolmetsch.com/texercises.htm",
+          "label": "Alton harjoitusindeksi"
+        },
+        {
+          "url": "https://www.dolmetsch.com/texercises1.htm",
+          "label": "Alton helpoimmat harjoitukset"
+        }
+      ],
+      "verification": {
+        "page_reviewed": true,
+        "sample_opened": true,
+        "runtime_tested": false,
+        "limitations_fi": "Metodi, alton harjoitusindeksi ja Very Easy -lista avattiin. Ensimmäinen alton PDF avautui. Easy-lista jäi avaamatta.",
+        "method": "primary_source_review",
+        "source_url": "https://www.dolmetsch.com/method.htm",
+        "checked_at": "2026-12-09"
+      }
     },
     {
       "name": "IMSLP / Petrucci Music Library",
@@ -2591,7 +2984,18 @@
       "rights": "RISM:n luettelodata on CC BY 3.0 Unported. Linkitettyjen nuottikuvien käyttöehdot tarkistetaan kuvat julkaisseelta arkistolta tai kirjastolta.",
       "reference_url": "https://rism.online/docs/api/incipit-search/",
       "checked_at": "2026-12-09",
-      "data_url": "https://rism.digital/exports/index.html"
+      "data_url": "https://rism.digital/exports/index.html",
+      "use_cases": [
+        "analysis",
+        "development"
+      ],
+      "resource_types": [
+        "application",
+        "reference"
+      ],
+      "topics": [
+        "repertoire"
+      ]
     },
     {
       "id": "tunepal",
@@ -2619,7 +3023,2111 @@
       "description": "Hae soittamalla melodia mikrofoniin tai selaimessa hakusanalla. Palvelu vertaa sävelmää tunebook-aineistoihin, ja sovelluksissa osumia voi tarkastella nuotteina.",
       "rights": "Verkkohaku on palvelun mukaan maksuton. Hakutulosten nuottien yleistä uudelleenkäyttö- tai massalatauslupaa ei varmistettu.",
       "reference_url": "https://www.tunepal.org/tunepal/instructions.html",
-      "checked_at": "2026-12-09"
+      "checked_at": "2026-12-09",
+      "use_cases": [
+        "practice",
+        "analysis"
+      ],
+      "resource_types": [
+        "application"
+      ],
+      "topics": [
+        "repertoire"
+      ]
+    },
+    {
+      "id": "socal-recorders-play-at-home",
+      "name": "Southern California Recorder Society – Play At Home",
+      "url": "https://www.socalrecorders.com/play-at-home",
+      "category": "Säestys & harjoittelu",
+      "genres": [
+        "klassinen",
+        "vanha musiikki"
+      ],
+      "formats": [
+        "Nuotti",
+        "MP3"
+      ],
+      "contents": [
+        "Partituuri",
+        "soitin",
+        "säestys"
+      ],
+      "access": "Yksittäislataus",
+      "rights_level": "Ehdollinen",
+      "priority": 1,
+      "verified": true,
+      "scope": "Nuotit ja Sibelius-taustat teoksittain",
+      "description": "Nokkahuiluyhtyeen partituureja ja stemmoja sekä synteettisiä Sibelius-harjoitusäänitteitä. Moniin teoksiin on erillinen hidas MP3. Baroque-kokoelmassa esimerkiksi Buxtehuden Fugue in G Major (ATB) ja Corellin sonaattiosia.",
+      "rights": "Sivuston mukaan teokset ovat tekijänoikeuden ulkopuolella tai mukana elävien säveltäjien luvalla. Tarkista kunkin edition oikeudet käyttötarkoituksesi ja maasi mukaan.",
+      "checked_at": "2026-12-09",
+      "reference_url": "https://www.socalrecorders.com/play-at-home-baroque",
+      "use_cases": [
+        "practice",
+        "ensemble"
+      ],
+      "instruments": [
+        "recorder",
+        "recorder_alto",
+        "recorder_bass",
+        "recorder_soprano",
+        "recorder_tenor"
+      ],
+      "resource_types": [
+        "score_and_parts",
+        "backing_tracks"
+      ],
+      "topics": [
+        "ensemble_practice",
+        "repertoire"
+      ],
+      "access_details": "Materiaalit tarjotaan maksutta. Latauslinkkejä muun muassa Google Driveen.",
+      "provenance": "Harjoitustaustat on tuotettu Sibelius-ohjelmalla.",
+      "verification": {
+        "page_reviewed": true,
+        "sample_opened": false,
+        "runtime_tested": false,
+        "limitations_fi": "Pääsivu ja Baroque-kokoelman lataus- ja MP3-linkit tarkistettiin. Google Drive -paketteja ei avattu eikä ääniä kuunneltu. Ihmisesityksen mikroajoituksesta ei voi päätellä mitään synteettisen harjoitusäänen perusteella.",
+        "method": "primary_source_review",
+        "source_url": "https://www.socalrecorders.com/play-at-home",
+        "checked_at": "2026-12-09"
+      }
+    },
+    {
+      "id": "recorderdots",
+      "name": "RecorderDots",
+      "url": "https://recorderdots.com/",
+      "category": "Säestys & harjoittelu",
+      "genres": [
+        "klassinen",
+        "vanha musiikki"
+      ],
+      "formats": [
+        "PDF",
+        "Verkko",
+        "ääni"
+      ],
+      "contents": [
+        "Partituuri",
+        "soitin",
+        "säestys"
+      ],
+      "access": "Osin ilmainen",
+      "rights_level": "Tarkistettava",
+      "priority": 1,
+      "verified": true,
+      "scope": "Konsorttinuotit ja kappalekohtainen mikseri",
+      "description": "Nokkahuilukonsortin nuotteja ja selainmikseri oman stemman mykistämiseen. Sivusto ilmoittaa myös 60 ja 80 prosentin harjoittelutempot. Ilmaisena esimerkkinä Susaton Dansereye-katkelmat.",
+      "rights": "Avointa uudelleenkäyttölisenssiä ei vahvistettu. Maksuton esimerkki ei tarkoita lupaa nuottien uudelleenjulkaisuun tai dataset-käyttöön.",
+      "checked_at": "2026-12-09",
+      "reference_url": "https://recorderdots.com/susato-dansereye-complete-for-recorders-part-1/",
+      "use_cases": [
+        "practice",
+        "ensemble"
+      ],
+      "instruments": [
+        "recorder"
+      ],
+      "resource_types": [
+        "score_and_parts",
+        "backing_tracks"
+      ],
+      "topics": [
+        "ensemble_practice",
+        "sight_reading"
+      ],
+      "access_details": "Osa esimerkeistä maksuttomia; täysi sisältö jäsenyydellä.",
+      "links": [
+        {
+          "url": "https://recorderdots.com/susato-dansereye-complete-for-recorders-part-1/",
+          "label": "Susaton maksuton nuotti- ja mikseriesimerkki"
+        }
+      ],
+      "verification": {
+        "page_reviewed": true,
+        "sample_opened": true,
+        "runtime_tested": false,
+        "limitations_fi": "Pääsivu ja Susato-esimerkkisivu avattiin. Ensimmäinen nuotti-PDF avautui kaksisivuisena. Mikserin mykistys- ja tempotoimintoja ei käyttötestattu eikä ääniä kuunneltu.",
+        "method": "primary_source_review",
+        "source_url": "https://recorderdots.com/",
+        "checked_at": "2026-12-09"
+      }
+    },
+    {
+      "id": "gettys-early-music-midi",
+      "name": "Tom Gettys – MIDI Files for Early Music Players",
+      "url": "https://tpgettys.weebly.com/",
+      "category": "Säestys & harjoittelu",
+      "genres": [
+        "vanha musiikki",
+        "barokki"
+      ],
+      "formats": [
+        "MIDI",
+        "Linkit"
+      ],
+      "contents": [
+        "soitin",
+        "säestys"
+      ],
+      "access": "Yksittäislataus",
+      "rights_level": "Tarkistettava",
+      "priority": 1,
+      "verified": true,
+      "scope": "Vanhan musiikin MIDI-tiedostot teoksittain",
+      "description": "Vanhan musiikin MIDI-harjoitustiedostoja ja nuottilinkkejä. Alton konkreettinen esimerkki on Loeillet'n Sonatas for Alto Recorder Op. 2, mukana nro 2 g-molli. MIDI soveltuu tempon säätöön ja stemmojen hallintaan käyttäjän omassa ohjelmistossa.",
+      "rights": "Kokoelman avointa lisenssiä ei vahvistettu. MIDI-tiedostojen ja erikseen linkitettyjen nuottieditioiden oikeudet on tarkistettava erikseen.",
+      "checked_at": "2026-12-09",
+      "reference_url": "https://tpgettys.weebly.com/jean-baptiste-loeillet-midifiles.html",
+      "use_cases": [
+        "practice",
+        "ensemble"
+      ],
+      "instruments": [
+        "recorder",
+        "recorder_alto",
+        "viola_da_gamba"
+      ],
+      "resource_types": [
+        "backing_tracks"
+      ],
+      "topics": [
+        "ensemble_practice",
+        "repertoire"
+      ],
+      "access_details": "MIDI-tiedostot tarjotaan maksutta; nuotit löytyvät usein erillisistä IMSLP-linkeistä. Sivusto huomauttaa, ettei kaikkiin teoksiin ole maksutonta nuottia.",
+      "verification": {
+        "page_reviewed": true,
+        "sample_opened": false,
+        "runtime_tested": false,
+        "limitations_fi": "Pääsivu ja Loeillet'n MIDI-tiedostolista avattiin. Tiedostolinkit ja nuottikokoelman linkki havaittiin, mutta MIDI-binaareja ei avattu, soitettu tai analysoitu.",
+        "method": "primary_source_review",
+        "source_url": "https://tpgettys.weebly.com/",
+        "checked_at": "2026-12-09"
+      }
+    },
+    {
+      "id": "ars-recorder-playalong",
+      "name": "American Recorder Society – Downloadable Music Libraries",
+      "url": "https://mms.americanrecorder.org/members/compositions/composition_index.php",
+      "category": "Säestys & harjoittelu",
+      "genres": [
+        "klassinen",
+        "vanha musiikki"
+      ],
+      "formats": [
+        "PDF",
+        "ääni"
+      ],
+      "contents": [
+        "Partituuri",
+        "soitin",
+        "säestys"
+      ],
+      "access": "Osin ilmainen",
+      "rights_level": "Rajoitettu",
+      "priority": 2,
+      "verified": true,
+      "scope": "Julkisia otteita ja jäsenille tarkoitettu nuottikirjasto",
+      "description": "Nokkahuilun PDF-nuotit ja stemmat, vaikeustasot, kokoonpanot sekä play-along-versiot, joista oma stemma puuttuu. Sopii yksin tehtävään yhtyeharjoitteluun ja kamarimusiikkiohjelmiston etsimiseen.",
+      "rights": "Jäsenyys antaa sivun ilmoittaman käyttömahdollisuuden, mutta avointa lisenssiä tai lupaa aineiston uudelleenjakamiseen ei vahvistettu.",
+      "checked_at": "2026-12-09",
+      "reference_url": "https://americanrecorder.org/learning_resources_for_recorde.php",
+      "use_cases": [
+        "practice",
+        "ensemble"
+      ],
+      "instruments": [
+        "recorder",
+        "recorder_alto",
+        "recorder_bass",
+        "recorder_soprano",
+        "recorder_tenor"
+      ],
+      "resource_types": [
+        "score_library",
+        "backing_tracks"
+      ],
+      "topics": [
+        "ensemble_practice",
+        "repertoire"
+      ],
+      "access_details": "Täydet nuotit ja äänitteet kirjautuneille jäsenille. Julkisesti näkyvät luettelot, pikkukuvat ja ääniotteet. ARS:n ilmaiset opetussivut ovat eri kokonaisuus kuin jäsenille rajattu kirjasto.",
+      "verification": {
+        "page_reviewed": true,
+        "sample_opened": false,
+        "runtime_tested": false,
+        "limitations_fi": "Julkinen musiikkikirjaston indeksi ja sen pääsyoikeuskuvaus avattiin. Jäsenmateriaaleja ei ladattu, kirjautumista ei tehty eikä ääniä kuunneltu.",
+        "method": "primary_source_review",
+        "source_url": "https://mms.americanrecorder.org/members/compositions/composition_index.php",
+        "checked_at": "2026-12-09"
+      }
+    },
+    {
+      "id": "jazzguitar-be-lessons",
+      "name": "JazzGuitar.be – Jazz Funk Guitar",
+      "url": "https://www.jazzguitar.be/blog/jazz-funk-guitar/",
+      "category": "Säestys & harjoittelu",
+      "genres": [
+        "Jazz",
+        "funk"
+      ],
+      "formats": [
+        "Verkko",
+        "ääni"
+      ],
+      "contents": [
+        "Soinnut",
+        "soitin",
+        "säestys"
+      ],
+      "access": "Verkkokäyttö",
+      "rights_level": "Tarkistettava",
+      "priority": 1,
+      "verified": true,
+      "scope": "Jazz-funk-kitaran verkkotunti",
+      "description": "Käytännön jazz-funk-komppausta: synkopoituja rytmejä, kolmisävelisiä voicingeja, mykistyksiä, liukuja ja yksittäisiä riffejä. Verkkotunnilla on nuotti- ja sointuesimerkkejä sekä kuuntelu- ja backing-harjoituksia.",
+      "rights": "Avointa uudelleenkäyttölisenssiä ei vahvistettu. Julkinen verkkotunti ei sellaisenaan osoita lupaa aineiston uudelleenjulkaisuun tai dataset-käyttöön.",
+      "checked_at": "2026-12-09",
+      "reference_url": "https://www.jazzguitar.be/blog/jazz-guitar-chord-rhythms/",
+      "use_cases": [
+        "practice"
+      ],
+      "instruments": [
+        "electric_guitar",
+        "guitar"
+      ],
+      "resource_types": [
+        "lesson"
+      ],
+      "topics": [
+        "comping",
+        "syncopation",
+        "groove",
+        "technique"
+      ],
+      "access_details": "Tämä verkkotunti on ilmainen. Sivustolla on erikseen myös maksullisia tuotteita.",
+      "verification": {
+        "page_reviewed": true,
+        "sample_opened": false,
+        "runtime_tested": false,
+        "limitations_fi": "Jazz-funk-tunti avattiin. Ääniä ei kuunneltu eikä PDF-versiota varmistettu.",
+        "method": "primary_source_review",
+        "source_url": "https://www.jazzguitar.be/blog/jazz-funk-guitar/",
+        "checked_at": "2026-12-09"
+      }
+    },
+    {
+      "id": "ted-greene-teaching-archive",
+      "name": "Ted Greene – Teaching Archive",
+      "url": "https://tedgreene.com/teaching/default.asp",
+      "category": "Säestys & harjoittelu",
+      "genres": [
+        "Jazz"
+      ],
+      "formats": [
+        "PDF",
+        "Verkko"
+      ],
+      "contents": [
+        "Soinnut",
+        "soitin"
+      ],
+      "access": "Yksittäislataus",
+      "rights_level": "Tarkistettava",
+      "priority": 1,
+      "verified": true,
+      "scope": "Teemakohtainen kitaraopetusarkisto",
+      "description": "PDF-opetusarkisto kitaran komppaukseen, äänenkuljetukseen, harmoniaan ja walking bass + chord -tekniikkaan. Materiaali sisältää opetusmuistiinpanoja, sointuruudukoita ja nuottia.",
+      "rights": "Avointa uudelleenjulkaisulisenssiä ei vahvistettu. Osa sovituksista perustuu muiden sävellyksiin, joiden oikeudet on huomioitava erikseen.",
+      "checked_at": "2026-12-09",
+      "reference_url": "https://tedgreene.com/teaching/comping.asp",
+      "use_cases": [
+        "practice"
+      ],
+      "instruments": [
+        "electric_guitar",
+        "guitar"
+      ],
+      "resource_types": [
+        "lesson",
+        "exercise_collection"
+      ],
+      "topics": [
+        "comping",
+        "voice_leading",
+        "harmony"
+      ],
+      "access_details": "Opetusarkisto on maksutta selattavissa ja PDF:t ladattavissa.",
+      "verification": {
+        "page_reviewed": true,
+        "sample_opened": true,
+        "runtime_tested": false,
+        "limitations_fi": "Opetusindeksi ja comping-osio avattiin. Walking Bass and Walking Chords -esimerkki avautui nelisivuisena PDF:nä. Kaikki materiaali ei ole tablatuuria.",
+        "method": "primary_source_review",
+        "source_url": "https://tedgreene.com/teaching/default.asp",
+        "checked_at": "2026-12-09"
+      }
+    },
+    {
+      "id": "talkingbass-lessons",
+      "name": "TalkingBass – Lesson Map",
+      "url": "https://www.talkingbass.net/lessonmap/",
+      "category": "Säestys & harjoittelu",
+      "genres": [
+        "Jazz",
+        "funk",
+        "rock"
+      ],
+      "formats": [
+        "Verkko",
+        "ääni"
+      ],
+      "contents": [
+        "soitin",
+        "säestys"
+      ],
+      "access": "Osin ilmainen",
+      "rights_level": "Tarkistettava",
+      "priority": 1,
+      "verified": true,
+      "scope": "Sähköbasson oppitunnit ja harjoitukset",
+      "description": "Sähköbasson käytännön oppitunteja ja harjoitusmateriaalia. Tarkistettu ilmainen walking-bass-tunti käsittelee I–vi–ii–V-kiertoa kahden fraasin avulla ja tarjoaa backing-versiot tempoissa 100, 120 ja 160 BPM.",
+      "rights": "Avointa uudelleenkäyttölisenssiä ei vahvistettu. Maksuttomat tunnit ja ostettavien kurssien aineistot on käsiteltävä erikseen.",
+      "checked_at": "2026-12-09",
+      "reference_url": "https://www.talkingbass.net/frequently-asked-questions/",
+      "use_cases": [
+        "practice"
+      ],
+      "instruments": [
+        "electric_bass"
+      ],
+      "resource_types": [
+        "lesson",
+        "backing_tracks"
+      ],
+      "topics": [
+        "technique",
+        "improvisation",
+        "groove"
+      ],
+      "access_details": "Ilmaisia verkkotunteja ja erillisiä maksullisia kursseja. Joitakin ilmaisia e-kirjoja jäsenalueella. Tarkistetulla tunnilla on latauslinkki harjoitusmateriaaleihin.",
+      "links": [
+        {
+          "url": "https://www.talkingbass.net/how-to-actually-improvise-walking-bass-with-just-2-phrases/",
+          "label": "Walking bass -harjoitus ja sitä vastaavat taustat"
+        }
+      ],
+      "verification": {
+        "page_reviewed": true,
+        "sample_opened": false,
+        "runtime_tested": false,
+        "limitations_fi": "Oppituntikartta, esimerkkitunti ja FAQ avattiin. ZIP-paketin avaaminen ei onnistunut tarkistuksessa, ja ääniä ei kuunneltu.",
+        "method": "primary_source_review",
+        "source_url": "https://www.talkingbass.net/lessonmap/",
+        "checked_at": "2026-12-09"
+      }
+    },
+    {
+      "id": "free-bass-transcriptions",
+      "name": "Free Bass Transcriptions",
+      "url": "https://freebasstranscriptions.com/transcriptions/",
+      "category": "Säestys & harjoittelu",
+      "genres": [
+        "soul",
+        "funk",
+        "pop",
+        "rock"
+      ],
+      "formats": [
+        "PDF",
+        "Nuotti"
+      ],
+      "contents": [
+        "soitin",
+        "Melodia"
+      ],
+      "access": "Yksittäislataus",
+      "rights_level": "Rajoitettu",
+      "priority": 1,
+      "verified": true,
+      "scope": "Sähköbasson kappalekohtainen transkriptioarkisto",
+      "description": "Soul-, funk-, pop- ja rock-bassolinjoja tavallisena nuottikirjoituksena. Esimerkkinä Joe Dartin basso-osuus Fearless Flyersin kappaleessa Ace of Aces.",
+      "rights": "Ehdot sallivat henkilökohtaisen harjoittelun ja sivuille linkittämisen. Uudelleenjulkaisu, muualle lataaminen ja myynti on kielletty. Sävellysten oikeudet ovat erillisiä.",
+      "checked_at": "2026-12-09",
+      "reference_url": "https://freebasstranscriptions.com/terms/",
+      "use_cases": [
+        "practice"
+      ],
+      "instruments": [
+        "electric_bass"
+      ],
+      "resource_types": [
+        "transcription_collection"
+      ],
+      "topics": [
+        "transcription",
+        "sight_reading"
+      ],
+      "access_details": "Transkriptioita saa lukea ja ladata maksutta omaan harjoitteluun ja opiskeluun. Sivustolla on erikseen myös maksullisia e-kirjoja.",
+      "links": [
+        {
+          "url": "https://freebasstranscriptions.com/transcriptions/fearless-flyers-ace-of-aces/",
+          "label": "Ace of Aces -esimerkki"
+        }
+      ],
+      "verification": {
+        "page_reviewed": true,
+        "sample_opened": true,
+        "runtime_tested": false,
+        "limitations_fi": "Indeksi, kappalesivu ja käyttöehdot avattiin. Ace of Aces -PDF avautui kolmisivuisena. Transkription nuotillista virheettömyyttä ei verrattu äänitteeseen.",
+        "method": "primary_source_review",
+        "source_url": "https://freebasstranscriptions.com/transcriptions/",
+        "checked_at": "2026-12-09"
+      }
+    },
+    {
+      "id": "online-bass-courses-hawkins",
+      "name": "Dan Hawkins – Online Bass Courses",
+      "url": "https://onlinebasscourses.com/freetools/",
+      "category": "Säestys & harjoittelu",
+      "genres": [
+        "funk"
+      ],
+      "formats": [
+        "PDF",
+        "Verkko",
+        "ääni"
+      ],
+      "contents": [
+        "soitin",
+        "säestys"
+      ],
+      "access": "Osin ilmainen",
+      "rights_level": "Tarkistettava",
+      "priority": 1,
+      "verified": true,
+      "scope": "Sähköbasson oppitunnit ja taustat",
+      "description": "Sähköbasson PDF-, tab/nuotti-, backing- ja rumpulooppiharjoituksia. Tarkistettu vuoden 2026 funk-tunti rakentaa bassolinjan rumpuloopin päälle ja käsittelee 16-osarytmiä, toistoa, taukoja ja sävelvalintoja.",
+      "rights": "Avointa uudelleenkäyttölisenssiä ei vahvistettu. Tarkistetussa PDF:ssä on julkaisijan copyright-merkintä.",
+      "checked_at": "2026-12-09",
+      "reference_url": "https://onlinebasscourses.com/lessons/groove-feel-timing-bass-guitar/building-a-killer-funk-bass-line-from-a-single-drum-loop/",
+      "use_cases": [
+        "practice"
+      ],
+      "instruments": [
+        "electric_bass"
+      ],
+      "resource_types": [
+        "lesson",
+        "backing_tracks"
+      ],
+      "topics": [
+        "technique",
+        "rhythm",
+        "groove"
+      ],
+      "access_details": "Ilmaisia verkkotunteja; koontisivun lataukset kuvataan maksuttoman tilauksen kautta saataviksi. Tarkistettu yksittäisen tunnin PDF avautui julkisesti. Myös maksullisia kursseja.",
+      "verification": {
+        "page_reviewed": true,
+        "sample_opened": true,
+        "runtime_tested": false,
+        "limitations_fi": "Koontisivu ja funk-esimerkkitunti avattiin. Tunnin PDF avautui kaksisivuisena. Backing-/rumpulooppia ei kuunneltu eikä koko latauskokoelman saatavuutta testattu.",
+        "method": "primary_source_review",
+        "source_url": "https://onlinebasscourses.com/freetools/",
+        "checked_at": "2026-12-09"
+      }
+    },
+    {
+      "id": "flutetunes",
+      "name": "Flutetunes",
+      "url": "https://www.flutetunes.com/",
+      "category": "Säestys & harjoittelu",
+      "genres": [
+        "klassinen",
+        "folk"
+      ],
+      "formats": [
+        "PDF",
+        "MIDI",
+        "MP3"
+      ],
+      "contents": [
+        "Melodia",
+        "Partituuri",
+        "soitin",
+        "säestys"
+      ],
+      "access": "Yksittäislataus",
+      "rights_level": "Rajoitettu",
+      "priority": 2,
+      "verified": true,
+      "scope": "Poikkihuilun nuotit ja harjoitukset teoksittain",
+      "description": "Poikkihuilun nuotteja, asteikkoja, arpeggioita, moodeja ja duettoja. Teossivuilla on nuottien rinnalla MIDI- ja MP3-tiedostoja.",
+      "rights": "Käyttöehdot sallivat linkittämisen HTML-sivuille. PDF-, kuva- ja äänitiedostojen suoralinkitykseen tarvitaan lupa. Tarkista aineistokohtaiset oikeudet.",
+      "checked_at": "2026-12-09",
+      "reference_url": "https://www.flutetunes.com/terms.php",
+      "use_cases": [
+        "practice",
+        "ensemble"
+      ],
+      "instruments": [
+        "concert_flute"
+      ],
+      "resource_types": [
+        "score_library",
+        "exercise_collection"
+      ],
+      "topics": [
+        "scales",
+        "technique",
+        "sight_reading",
+        "repertoire"
+      ],
+      "access_details": "Nuotit ja harjoitusmateriaali ovat maksutta selattavissa ja ladattavissa teossivujen kautta.",
+      "links": [
+        {
+          "url": "https://www.flutetunes.com/scales/",
+          "label": "Poikkihuilun asteikot"
+        }
+      ],
+      "verification": {
+        "page_reviewed": true,
+        "sample_opened": false,
+        "runtime_tested": false,
+        "limitations_fi": "FAQ, käyttöehdot ja asteikkosivu tarkistettiin. Yksittäistä PDF- tai ääninäytettä ei avattu.",
+        "method": "primary_source_review",
+        "source_url": "https://www.flutetunes.com/",
+        "checked_at": "2026-12-09"
+      }
+    },
+    {
+      "id": "fredrik-lundin-lead-sheets-scores",
+      "name": "Fredrik Lundin – Lead Sheets & Scores",
+      "url": "https://fredriklundin.com/lead-sheets-scores-for-download",
+      "category": "Jazz & fakebook",
+      "genres": [
+        "Jazz",
+        "blues"
+      ],
+      "formats": [
+        "PDF",
+        "Lead sheet",
+        "ääni"
+      ],
+      "contents": [
+        "Melodia",
+        "Soinnut",
+        "Partituuri",
+        "soitin"
+      ],
+      "access": "Yksittäislataus",
+      "rights_level": "Ehdollinen",
+      "priority": 1,
+      "verified": true,
+      "scope": "Sävellykset ja yhtyenootit kappaleittain",
+      "description": "Säveltäjän oma kokoelma lead sheetejä, partituureja, stemmoja ja kuunteluesimerkkejä. Montmartre on lead sheet; No Need to Cry on laulun, baritonisaksofonin, kitaran, basson ja rumpujen partituuri. Sopii modernin jazzin, bluesin ja pohjoismaisen repertuaarin bändiharjoitteluun.",
+      "rights": "Tekijä sallii musiikkinsa maksuttoman käytön ja pyytää esitykset ilmoitettavaksi käyttäjän tekijänoikeusjärjestölle. Yleistä avointa uudelleenjakelu- tai muokkauslisenssiä ei varmistettu.",
+      "checked_at": "2026-12-09",
+      "use_cases": [
+        "ensemble",
+        "practice",
+        "analysis"
+      ],
+      "instruments": [
+        "bass",
+        "drums",
+        "guitar",
+        "piano",
+        "saxophone",
+        "trombone",
+        "trumpet",
+        "voice"
+      ],
+      "resource_types": [
+        "lead_sheet_collection",
+        "score_and_parts"
+      ],
+      "topics": [
+        "repertoire",
+        "ensemble_practice"
+      ],
+      "access_details": "Maksuttomat nuottilinkit ja kuunteluesimerkit. Sivulla on kappalekohtaisia PDF-latauslinkkejä.",
+      "verification": {
+        "page_reviewed": true,
+        "sample_opened": false,
+        "runtime_tested": false,
+        "limitations_fi": "Pääsivu, käyttöohje ja esimerkkikappaleiden kuvaukset tarkistettiin. Montmartre- ja No Need to Cry -PDF-linkit löytyivät, mutta niiden avaaminen epäonnistui web-työkalussa. PDF-sisältöjä ei tarkastettu.",
+        "method": "primary_source_review",
+        "source_url": "https://fredriklundin.com/lead-sheets-scores-for-download",
+        "checked_at": "2026-12-09"
+      }
+    },
+    {
+      "id": "jazzleadsheets-second-floor-music",
+      "name": "jazzleadsheets.com – Second Floor Music",
+      "url": "https://jazzleadsheets.com/",
+      "category": "Jazz & fakebook",
+      "genres": [
+        "Jazz"
+      ],
+      "formats": [
+        "PDF",
+        "Lead sheet",
+        "ääni"
+      ],
+      "contents": [
+        "Melodia",
+        "Soinnut",
+        "Soolo",
+        "säestys"
+      ],
+      "access": "Osin ilmainen",
+      "rights_level": "Rajoitettu",
+      "priority": 1,
+      "verified": true,
+      "scope": "Julkisia ääninäytteitä ja maksullisia jazznuotteja",
+      "description": "Don Sicklerin palvelu tarjoaa jazzin lead sheetejä, transkriptioita, sovituksia ja Minus You -harjoitustaustoja. Visitation on esimerkki C-, B♭-, E♭- ja bassoavainversioista sekä Paul Chambersin bassosoolotranskriptiosta.",
+      "rights": "Julkaisijan kaupallista nuotti- ja äänisisältöä. Yleistä avointa lisenssiä tai uudelleenjakeluoikeutta ei varmistettu.",
+      "checked_at": "2026-12-09",
+      "reference_url": "https://jazzleadsheets.com/visitation.html",
+      "use_cases": [
+        "ensemble",
+        "practice",
+        "analysis"
+      ],
+      "instruments": [
+        "bass",
+        "drums",
+        "guitar",
+        "piano",
+        "saxophone",
+        "trumpet",
+        "voice"
+      ],
+      "resource_types": [
+        "lead_sheet_collection",
+        "transcription_collection",
+        "backing_tracks"
+      ],
+      "topics": [
+        "repertoire",
+        "transcription"
+      ],
+      "access_details": "Maksulliset lataukset oston jälkeen; julkisia kuvauksia ja ääninäytteitä.",
+      "verification": {
+        "page_reviewed": true,
+        "sample_opened": false,
+        "runtime_tested": false,
+        "limitations_fi": "Visitation-tuotesivun sisältö, versiot ja ostamisen jälkeinen saatavuus tarkistettiin. Materiaalia ei ostettu, nuottitiedostoja ei avattu eikä harjoitustaustojen toistoa testattu.",
+        "method": "primary_source_review",
+        "source_url": "https://jazzleadsheets.com/visitation.html",
+        "checked_at": "2026-12-09"
+      }
+    },
+    {
+      "id": "learn2playjazz-free-band-charts",
+      "name": "Learn2PlayJazz – Free Band Charts",
+      "url": "https://www.learn2playjazz.com/freebandcharts",
+      "category": "Jazz & fakebook",
+      "genres": [
+        "Jazz",
+        "funk",
+        "latin"
+      ],
+      "formats": [
+        "PDF",
+        "ääni"
+      ],
+      "contents": [
+        "Partituuri",
+        "Melodia",
+        "soitin",
+        "sovitus"
+      ],
+      "access": "Yksittäislataus",
+      "rights_level": "Tarkistettava",
+      "priority": 1,
+      "verified": true,
+      "scope": "Kahdeksan joustavaa bändisovitusta",
+      "description": "Buster Birchin kahdeksan originaalisävellyksen joustavat bändisovitukset. Tarjolla partituuri, eri soittimille tehty melodia- ja harmoniastemma, kokonaan nuotinnettu rytmisektio sekä kuunteluesimerkkejä. Esimerkkejä ovat Funky Fourteen, Major General Mambo ja Sunny Honeymoon.",
+      "rights": "Tekijä tarjoaa sovitukset maksutta kirjautuneille. Yleistä avointa uudelleenjakelu- tai aineistolisenssiä ei varmistettu.",
+      "checked_at": "2026-12-09",
+      "use_cases": [
+        "ensemble",
+        "practice"
+      ],
+      "instruments": [
+        "mixed_ensemble",
+        "rhythm_section"
+      ],
+      "resource_types": [
+        "score_and_parts"
+      ],
+      "topics": [
+        "ensemble_practice",
+        "repertoire"
+      ],
+      "access_details": "Ilmainen käyttäjätili vaaditaan score- ja parts-PDF:ien lataamiseen; maksullista VIP-jäsenyyttä ei vaadita. PDF:t A4- ja Letter-koossa. Oppikirjat ovat erillisiä maksullisia tuotteita.",
+      "verification": {
+        "page_reviewed": true,
+        "sample_opened": false,
+        "runtime_tested": false,
+        "limitations_fi": "Alkuperäinen sivu vahvistaa kahdeksan sovitusta, formaatit, joustavat stemmat ja kirjautumisvaatimuksen. Kirjautumista ei tehty, tiedostoja ei ladattu eikä äänisoitinta testattu.",
+        "method": "primary_source_review",
+        "source_url": "https://www.learn2playjazz.com/freebandcharts",
+        "checked_at": "2026-12-09"
+      }
+    },
+    {
+      "id": "reginald-chapman-charts-scores",
+      "name": "Reginald Chapman – Charts & Scores",
+      "url": "https://www.reginaldchapman.com/charts",
+      "category": "Jazz & fakebook",
+      "genres": [
+        "Jazz"
+      ],
+      "formats": [
+        "PDF",
+        "Lead sheet"
+      ],
+      "contents": [
+        "Melodia",
+        "Soinnut",
+        "Partituuri",
+        "soitin"
+      ],
+      "access": "Osin ilmainen",
+      "rights_level": "Tarkistettava",
+      "priority": 2,
+      "verified": true,
+      "scope": "Lead sheetit, combo- ja suuremmat sovitukset",
+      "description": "Tekijän omia combo-, lead sheet- ja suurempia sovituksia. Starting Now tarjoaa C-, B♭- ja bassoavainversiot. BBish Combo on trumpetille, pasuunalle, tenorisaksofonille, pianolle, bassolle ja rummuille. Hakemisto ilmoittaa PDF- ja muokattavia MusicXML-versioita valikoiduista sovituksista.",
+      "rights": "Tekijän julkaisema nuottikatalogi. Maksuttomuudesta tai muokattavasta tiedostomuodosta ei päätellä avointa lisenssiä; yleistä uudelleenjakelulupaa ei varmistettu.",
+      "checked_at": "2026-12-09",
+      "reference_url": "https://www.reginaldchapman.com/shop/starting-now-lead-sheet",
+      "use_cases": [
+        "ensemble",
+        "practice",
+        "analysis"
+      ],
+      "instruments": [
+        "bass",
+        "drums",
+        "guitar",
+        "piano",
+        "saxophone",
+        "trombone",
+        "trumpet"
+      ],
+      "resource_types": [
+        "lead_sheet_collection",
+        "score_and_parts"
+      ],
+      "topics": [
+        "ensemble_practice",
+        "repertoire"
+      ],
+      "access_details": "Luettelossa on maksuttomia ja maksullisia nuotteja. Starting Now ja BBish Combo oli merkitty maksuttomiksi. Hakemisto mainitsee MusicXML-versiot, mutta yksittäisiä tiedostoja ei avattu.",
+      "links": [
+        {
+          "url": "https://www.reginaldchapman.com/shop/bbish-combo",
+          "label": "BBish Combo"
+        }
+      ],
+      "verification": {
+        "page_reviewed": true,
+        "sample_opened": false,
+        "runtime_tested": false,
+        "limitations_fi": "Yleissivu sekä Starting Now- ja BBish Combo -tuotesivut tarkistettiin. MusicXML-versioista saatiin yleissivun ja alkuperäissivun hakutuloksen näyttö, mutta suoria tiedostoja ei avattu. Kassatoimitusta ei testattu.",
+        "method": "primary_source_review",
+        "source_url": "https://www.reginaldchapman.com/charts",
+        "checked_at": "2026-12-09"
+      }
+    },
+    {
+      "id": "steve-coleman-m-base-scores",
+      "name": "Steve Coleman / M-Base – Scores ja sävellysanalyysit",
+      "url": "https://m-base.com/scores/",
+      "category": "Jazz & fakebook",
+      "genres": [
+        "Jazz"
+      ],
+      "formats": [
+        "Verkko"
+      ],
+      "contents": [
+        "analyysi",
+        "rakenne",
+        "sovitus"
+      ],
+      "access": "Verkkokäyttö",
+      "rights_level": "Tarkistettava",
+      "priority": 2,
+      "verified": true,
+      "scope": "Säveltäjän teoskohtaiset analyysit ja soitto-ohjeet",
+      "description": "Cross-Fade- ja Neutral Zone -teosten sivut yhdistävät säveltäjän oman harmonisen ja rytmisen ajattelun yhteissoiton ohjeisiin. Cross-Faden sum-ajattelu kuvaa säveltasojen symmetrioita. Tekijän mukaan melodian voi soittaa millä tahansa kahdella soittimella kahden saksofonin sijaan.",
+      "rights": "Tekijän julkaisemaa opetuksellista sisältöä. Yleistä avointa lisenssiä ei varmistettu.",
+      "checked_at": "2026-12-09",
+      "reference_url": "https://m-base.com/scores/cross-fade/",
+      "use_cases": [
+        "ensemble",
+        "analysis"
+      ],
+      "instruments": [
+        "bass",
+        "drums",
+        "mixed_ensemble",
+        "saxophone"
+      ],
+      "resource_types": [
+        "reference"
+      ],
+      "topics": [
+        "rhythm",
+        "harmony",
+        "ensemble_practice"
+      ],
+      "access_details": "Julkiset verkkosivut ja analyysitekstit. Nuottikuvien nykyinen toimivuus jäi osittain varmistamatta; valmista PDF-pakettia ei varmennettu.",
+      "links": [
+        {
+          "url": "https://m-base.com/scores/neutral-zone/",
+          "label": "Neutral Zone -analyysi"
+        }
+      ],
+      "verification": {
+        "page_reviewed": true,
+        "sample_opened": false,
+        "runtime_tested": false,
+        "limitations_fi": "Teoshakemisto ja esimerkkianalyysejä avattiin. Rumpunotaation GIF-kuva jäi avaamatta.",
+        "method": "primary_source_review",
+        "source_url": "https://m-base.com/scores/",
+        "checked_at": "2026-12-09"
+      }
+    },
+    {
+      "id": "babyslakh",
+      "name": "BabySlakh",
+      "url": "https://zenodo.org/records/4603870",
+      "category": "Datasetit",
+      "genres": [],
+      "formats": [
+        "MIDI",
+        "WAV",
+        "TAR.GZ"
+      ],
+      "contents": [
+        "soitin",
+        "Metadata"
+      ],
+      "access": "Massalataus",
+      "rights_level": "Ehdollinen",
+      "priority": 1,
+      "verified": true,
+      "scope": "20 kappaletta, audio 16 kHz",
+      "description": "Slakh2100-aineiston ensimmäiset 20 kappaletta: erilliset synteettiset soitinraidat, miksaukset ja kohdistettu MIDI. WAV-äänet ovat 16 kHz:n muodossa.",
+      "rights": "Zenodon julkaisema aineisto: CC BY 4.0. Nimeä lähde.",
+      "checked_at": "2026-12-09",
+      "reference_url": "https://mirdata.readthedocs.io/en/stable/_modules/mirdata/datasets/slakh.html",
+      "use_cases": [
+        "analysis",
+        "development"
+      ],
+      "instruments": [
+        "bass",
+        "drums",
+        "electronic_instruments",
+        "guitar",
+        "piano"
+      ],
+      "resource_types": [
+        "dataset"
+      ],
+      "topics": [
+        "alignment",
+        "source_separation",
+        "transcription"
+      ],
+      "access_details": "Zenodossa on 882,8 megatavun latauspaketti.",
+      "provenance": "Äänet on syntetisoitu Slakh2100:n alkuperäisen MIDI-aineiston ensimmäisestä 20 kappaleesta.",
+      "verification": {
+        "page_reviewed": true,
+        "sample_opened": false,
+        "runtime_tested": false,
+        "limitations_fi": "Julkaisusivu ja mirdata-lukijan dokumentaatio tarkistettu; pakettia ei ladattu. Synteettisen äänen tuloksia ei voi sellaisenaan yleistää oikeisiin bändiäänityksiin. BabySlakh on Slakhin osajoukko.",
+        "method": "primary_source_review",
+        "source_url": "https://zenodo.org/records/4603870",
+        "checked_at": "2026-12-09"
+      },
+      "relations": [
+        {
+          "type": "has_loader",
+          "target_id": "mirdata",
+          "loader_name": "slakh",
+          "dataset_version": "baby",
+          "evidence_url": "https://mirdata.readthedocs.io/en/stable/_modules/mirdata/datasets/slakh.html",
+          "verification_level": "documented",
+          "notes_fi": "Alustus: mirdata.initialize(\"slakh\", version=\"baby\"). Version-arvo valitsee aineistoversion, ei mirdata-kirjaston versiota.",
+          "checked_at": "2026-12-09"
+        },
+        {
+          "type": "subset_of",
+          "target_id": "slakh2100",
+          "dataset_version": "Slakh2100 original",
+          "evidence_url": "https://zenodo.org/records/4603870",
+          "verification_level": "documented",
+          "notes_fi": "BabySlakh sisältää alkuperäisen Slakh2100:n ensimmäiset 20 kappaletta. Slakh-kortti kattaa aineistoperheen; mirdata-suhteessa ilmoitetaan erikseen tuettu redux-versio.",
+          "checked_at": "2026-12-09"
+        }
+      ],
+      "data_url": "https://zenodo.org/records/4603870/files/babyslakh_16k.tar.gz?download=1"
+    },
+    {
+      "id": "slakh2100",
+      "name": "Slakh2100 / Slakh2100-redux",
+      "url": "https://zenodo.org/records/4599666",
+      "category": "Datasetit",
+      "genres": [],
+      "formats": [
+        "MIDI",
+        "FLAC",
+        "TAR.GZ"
+      ],
+      "contents": [
+        "soitin",
+        "Metadata"
+      ],
+      "access": "Massalataus",
+      "rights_level": "Ehdollinen",
+      "priority": 2,
+      "verified": true,
+      "scope": "2 100 alkuperäistä kappaletta, reduxissa 1 710 käytettävää kappaletta",
+      "description": "Lakh MIDI v0.1:stä tuotettu moniraitainen synteettinen audio- ja MIDI-aineisto. mirdata tukee duplikaateista puhdistettua 2100-redux-versiota.",
+      "rights": "Aineisto: CC BY 4.0.",
+      "checked_at": "2026-12-09",
+      "reference_url": "https://www.slakh.com/",
+      "use_cases": [
+        "analysis",
+        "development"
+      ],
+      "instruments": [
+        "bass",
+        "drums",
+        "electronic_instruments",
+        "guitar",
+        "piano"
+      ],
+      "resource_types": [
+        "dataset"
+      ],
+      "topics": [
+        "alignment",
+        "source_separation",
+        "transcription"
+      ],
+      "access_details": "Zenodossa jaetaan 104,3 gigatavun Slakh2100-redux-paketti. Duplikaatit on siirretty omitted-hakemistoon. BabySlakh on pienempi erillinen lataus.",
+      "provenance": "Näytepohjaisilla virtuaalisoittimilla syntetisoidut raidat ja miksaukset pohjautuvat Lakh MIDI v0.1:een.",
+      "verification": {
+        "page_reviewed": true,
+        "sample_opened": false,
+        "runtime_tested": false,
+        "limitations_fi": "Julkaisutiedot ja lukijan dokumentaatio tarkistettiin. Paketteja ei ladattu. Redux sisältää erillisen omitted-jaon duplikaateille.",
+        "method": "primary_source_review",
+        "source_url": "https://zenodo.org/records/4599666",
+        "checked_at": "2026-12-09"
+      },
+      "relations": [
+        {
+          "type": "has_loader",
+          "target_id": "mirdata",
+          "loader_name": "slakh",
+          "dataset_version": "2100-redux",
+          "evidence_url": "https://mirdata.readthedocs.io/en/stable/_modules/mirdata/datasets/slakh.html",
+          "verification_level": "documented",
+          "notes_fi": "Lukijan oletusversio on 2100-redux. Erotettava alkuperäisestä Slakh2100-julkaisusta ja BabySlakhista.",
+          "checked_at": "2026-12-09"
+        },
+        {
+          "type": "derived_from",
+          "target_id": "lakh-midi-dataset",
+          "dataset_version": "Lakh MIDI v0.1",
+          "evidence_url": "https://zenodo.org/records/4599666",
+          "verification_level": "documented",
+          "notes_fi": "Slakhin yksittäiset MIDI-raidat on syntetisoitu Lakh MIDI Dataset v0.1:stä. Johdannaisaineistoa ei lasketa alkuperäisestä riippumattomaksi korpukseksi.",
+          "checked_at": "2026-12-09"
+        }
+      ],
+      "data_url": "https://zenodo.org/records/4599666/files/slakh2100_flac_redux.tar.gz?download=1"
+    },
+    {
+      "id": "freesound-loop-dataset",
+      "name": "Freesound Loop Dataset",
+      "url": "https://zenodo.org/records/3967852",
+      "category": "Datasetit",
+      "genres": [],
+      "formats": [
+        "WAV",
+        "JSON",
+        "ZIP"
+      ],
+      "contents": [
+        "soitin",
+        "Metadata",
+        "analyysi"
+      ],
+      "access": "Massalataus",
+      "rights_level": "Ehdollinen",
+      "priority": 1,
+      "verified": true,
+      "scope": "9 455 looppia ja erillinen annotaatiopaketti",
+      "description": "9 455 WAV-looppia sekä tempo-, sävellaji-, genre- ja soitinnustietoja. Noin 3 000 loopista on ihmisten annotaatioita; muu tieto sisältää myös algoritmista analyysia ja tekstimetadatasta johdettuja tietoja.",
+      "rights": "Zenodon julkaisutietueessa on CC BY 4.0 -merkintä. Äänitteiden Creative Commons -lisenssit ovat loop-kohtaisia ja ne on kirjattu FSL10K-paketin metadata.json-tiedostoon.",
+      "checked_at": "2026-12-09",
+      "reference_url": "https://zenodo.org/records/3967852",
+      "use_cases": [
+        "analysis",
+        "development"
+      ],
+      "instruments": [
+        "bass",
+        "drums",
+        "electronic_instruments",
+        "guitar"
+      ],
+      "resource_types": [
+        "dataset"
+      ],
+      "topics": [
+        "rhythm",
+        "groove",
+        "annotation"
+      ],
+      "access_details": "Zenodossa erillinen annotations.zip (1,6 MB) ja FSL10K.zip (8,8 GB).",
+      "provenance": "Freesound-looppeja sekä ihmisannotaatioita, koneellista analyysia ja tekstimetadatasta johdettuja tietoja.",
+      "links": [
+        {
+          "url": "https://github.com/aframires/freesound-loop-annotator",
+          "label": "Annotointi- ja analyysikoodi"
+        }
+      ],
+      "verification": {
+        "page_reviewed": true,
+        "sample_opened": false,
+        "runtime_tested": false,
+        "limitations_fi": "Julkaisusivu tarkistettu, ZIP-tiedostoja ei avattu. Pieni annotaatiopaketti ei yksin korvaa loop-kohtaista lisenssimetadataa. Tarkistetussa mirdata-lukijaluettelossa ei ollut tämän aineiston lukijaa.",
+        "method": "primary_source_review",
+        "source_url": "https://zenodo.org/records/3967852",
+        "checked_at": "2026-12-09"
+      },
+      "relations": [
+        {
+          "type": "has_tool",
+          "target_id": "freesound-loop-annotator",
+          "evidence_url": "https://github.com/aframires/freesound-loop-annotator",
+          "verification_level": "documented",
+          "notes_fi": "Alkuperäinen annotointityökalu ja aineiston analyysi-/benchmark-koodi. Julkisen palvelun ylläpito on päättynyt; yhteys tarkoittaa saatavilla olevaa koodia.",
+          "checked_at": "2026-12-09"
+        }
+      ],
+      "data_url": "https://zenodo.org/records/3967852/files/annotations.zip?download=1"
+    },
+    {
+      "id": "mirdata",
+      "name": "mirdata",
+      "url": "https://github.com/mir-dataset-loaders/mirdata",
+      "category": "Musiikillinen haku & analyysi",
+      "genres": [],
+      "formats": [
+        "Python"
+      ],
+      "contents": [
+        "Metadata"
+      ],
+      "access": "Massalataus",
+      "rights_level": "Avoin",
+      "priority": 1,
+      "verified": true,
+      "scope": "Aineistokohtaiset lukijat ja annotaatiorajapinta",
+      "description": "Python-kirjasto musiikintutkimuksen aineistojen lataamiseen, tarkistamiseen ja annotaatioiden yhtenäiseen käsittelyyn. Dokumentoidut lukijat muun muassa GuitarSetille, Slakhille ja Groove MIDI Datasetille.",
+      "rights": "Kirjaston koodi: BSD-3-Clause. Aineistojen omat lisenssit säilyvät erillisinä.",
+      "checked_at": "2026-12-09",
+      "reference_url": "https://mirdata.readthedocs.io/en/stable/source/quick_reference.html",
+      "use_cases": [
+        "analysis",
+        "development"
+      ],
+      "instruments": [
+        "instrument_independent"
+      ],
+      "resource_types": [
+        "software_library"
+      ],
+      "topics": [
+        "annotation"
+      ],
+      "access_details": "Avoin lähdekoodi, Python-paketti ja virallinen API-dokumentaatio.",
+      "verification": {
+        "page_reviewed": true,
+        "sample_opened": false,
+        "runtime_tested": false,
+        "limitations_fi": "README, lisenssi, lukijaluettelo ja nimetyt lukijamoduulit tarkistettu; asennusta tai latausajoa ei tehty. Freesound One-Shot Percussive Sounds on eri aineisto kuin Freesound Loop Dataset. FSLD- tai FiloBass-lukijaa ei löytynyt tarkistetusta luettelosta.",
+        "method": "primary_source_review",
+        "source_url": "https://github.com/mir-dataset-loaders/mirdata",
+        "checked_at": "2026-12-09"
+      }
+    },
+    {
+      "id": "jams",
+      "name": "jams",
+      "url": "https://github.com/marl/jams",
+      "category": "Musiikillinen haku & analyysi",
+      "genres": [],
+      "formats": [
+        "Python",
+        "JSON",
+        "JAMS"
+      ],
+      "contents": [
+        "Metadata",
+        "analyysi"
+      ],
+      "access": "Massalataus",
+      "rights_level": "Avoin",
+      "priority": 1,
+      "verified": true,
+      "scope": "JSON-pohjainen annotaatioformaatti ja kirjasto",
+      "description": "JSON-pohjainen musiikkiannotaatioiden tiedostomuoto ja Python-kirjasto. Säilyttää useita annotaatioita, annotaattoreita ja metatietoja samassa tiedostossa.",
+      "rights": "Kirjaston koodi: ISC. Luettujen JAMS-aineistojen oikeudet eivät määräydy kirjaston lisenssistä.",
+      "checked_at": "2026-12-09",
+      "use_cases": [
+        "analysis",
+        "development"
+      ],
+      "instruments": [
+        "instrument_independent"
+      ],
+      "resource_types": [
+        "software_library"
+      ],
+      "topics": [
+        "annotation"
+      ],
+      "access_details": "Avoin lähdekoodi ja Python-paketti.",
+      "verification": {
+        "page_reviewed": true,
+        "sample_opened": false,
+        "runtime_tested": false,
+        "limitations_fi": "Virallinen dokumentaatio ja ChoCon lukuesimerkki tarkistettu; ei ajotestiä. Säilytä annotaation alkuperä ja aikayksikkö, erityisesti audio- ja nuottilähteitä yhdistettäessä.",
+        "method": "primary_source_review",
+        "source_url": "https://github.com/marl/jams",
+        "checked_at": "2026-12-09"
+      }
+    },
+    {
+      "id": "mir-eval",
+      "name": "mir_eval",
+      "url": "https://github.com/mir-evaluation/mir_eval",
+      "category": "Musiikillinen haku & analyysi",
+      "genres": [],
+      "formats": [
+        "Python"
+      ],
+      "contents": [
+        "analyysi"
+      ],
+      "access": "Massalataus",
+      "rights_level": "Avoin",
+      "priority": 1,
+      "verified": true,
+      "scope": "Vertailumittareita musiikkianalyysiin",
+      "description": "Python-kirjasto musiikkianalyysin vertailumittareihin, esimerkiksi nuotti-, sointu- ja beat-annotaatioiden arviointiin tunnettua vertailuaineistoa vasten.",
+      "rights": "Kirjaston koodi: MIT.",
+      "checked_at": "2026-12-09",
+      "reference_url": "https://github.com/mir-evaluation/mir_eval/blob/main/LICENSE.txt",
+      "use_cases": [
+        "analysis",
+        "development"
+      ],
+      "instruments": [
+        "instrument_independent"
+      ],
+      "resource_types": [
+        "software_library"
+      ],
+      "topics": [
+        "evaluation",
+        "annotation",
+        "chords",
+        "rhythm"
+      ],
+      "access_details": "Avoin lähdekoodi, Python-paketti ja moduulidokumentaatio.",
+      "verification": {
+        "page_reviewed": true,
+        "sample_opened": false,
+        "runtime_tested": false,
+        "limitations_fi": "Repositorion lisenssi ja keskeisten mittarien lähteet tarkistettu; ei ajotestiä. Mittarin tehtävä, toleranssit ja sointujen vastaavuustaso pitää ilmoittaa. Mittarit eivät yksin mittaa harjoituksen musiikillista mielekkyyttä.",
+        "method": "primary_source_review",
+        "source_url": "https://github.com/mir-evaluation/mir_eval",
+        "checked_at": "2026-12-09"
+      }
+    },
+    {
+      "id": "librosa",
+      "name": "librosa",
+      "url": "https://librosa.org/doc/latest/index.html",
+      "category": "Musiikillinen haku & analyysi",
+      "genres": [],
+      "formats": [
+        "Python"
+      ],
+      "contents": [
+        "analyysi"
+      ],
+      "access": "Massalataus",
+      "rights_level": "Avoin",
+      "priority": 1,
+      "verified": true,
+      "scope": "Äänisignaalin analyysi ja piirteiden laskenta",
+      "description": "Python-kirjasto äänisignaalin piirteiden, sävelten alukkeiden, tempon, chroman ja spektrogrammien tutkimiseen.",
+      "rights": "Kirjaston koodi: ISC.",
+      "checked_at": "2026-12-09",
+      "reference_url": "https://github.com/librosa/librosa/blob/main/LICENSE.md",
+      "use_cases": [
+        "analysis",
+        "development"
+      ],
+      "instruments": [
+        "instrument_independent"
+      ],
+      "resource_types": [
+        "software_library"
+      ],
+      "topics": [
+        "rhythm",
+        "harmony"
+      ],
+      "access_details": "Avoin lähdekoodi, Python-paketti ja viralliset esimerkit.",
+      "verification": {
+        "page_reviewed": true,
+        "sample_opened": false,
+        "runtime_tested": false,
+        "limitations_fi": "Viralliset dokumentaatiot ja lisenssi tarkistettu; ei asennus- tai ajotestiä. Ei sellaisenaan valmis virheetön sointu- tai nuotintunnistin kaikille instrumenteille.",
+        "method": "primary_source_review",
+        "source_url": "https://librosa.org/doc/latest/index.html",
+        "checked_at": "2026-12-09"
+      }
+    },
+    {
+      "id": "pretty-midi",
+      "name": "pretty_midi",
+      "url": "https://github.com/craffel/pretty-midi",
+      "category": "Musiikillinen haku & analyysi",
+      "genres": [],
+      "formats": [
+        "Python",
+        "MIDI"
+      ],
+      "contents": [
+        "analyysi",
+        "soitin"
+      ],
+      "access": "Massalataus",
+      "rights_level": "Avoin",
+      "priority": 1,
+      "verified": true,
+      "scope": "MIDI:n luku, muokkaus ja vienti",
+      "description": "MIDI-tiedostojen lukeminen, analyysi, muokkaaminen ja kirjoittaminen Pythonissa. Käsittelee nuottien ajat, voimakkuudet, instrumentit ja pitch bend -tiedot.",
+      "rights": "Kirjaston koodi: MIT. Käytettävän MIDI-aineiston oikeudet erikseen.",
+      "checked_at": "2026-12-09",
+      "use_cases": [
+        "analysis",
+        "development"
+      ],
+      "instruments": [
+        "instrument_independent"
+      ],
+      "resource_types": [
+        "software_library"
+      ],
+      "topics": [
+        "notation"
+      ],
+      "access_details": "Avoin lähdekoodi ja Python-paketti.",
+      "verification": {
+        "page_reviewed": true,
+        "sample_opened": false,
+        "runtime_tested": false,
+        "limitations_fi": "README ja esimerkit tarkistettu; ei ajotestiä. SoundFont-synteesi tarvitsee erillisen FluidSynth-ketjun. Kirjasto ei ole nuottigrafiikan tai Guitar Pro -tiedostojen yleislukija.",
+        "method": "primary_source_review",
+        "source_url": "https://github.com/craffel/pretty-midi",
+        "checked_at": "2026-12-09"
+      }
+    },
+    {
+      "id": "music21",
+      "name": "music21",
+      "url": "https://github.com/cuthbertLab/music21",
+      "category": "Musiikillinen haku & analyysi",
+      "genres": [],
+      "formats": [
+        "Python",
+        "MusicXML",
+        "MIDI"
+      ],
+      "contents": [
+        "analyysi",
+        "Soinnut"
+      ],
+      "access": "Massalataus",
+      "rights_level": "Ehdollinen",
+      "priority": 1,
+      "verified": true,
+      "scope": "Symbolisen musiikin analyysi ja muokkaus",
+      "description": "Symbolisen musiikin Python-työkalut sävelväleihin, transponointiin, sointuihin, harmoniaan ja nuottiaineiston käsittelyyn. Soveltuu harjoitusten ja leadsheet-analyysin rakentamiseen.",
+      "rights": "Koodi ja dokumentaatio: BSD-3-Clause. Mukana toimitettavalla korpuksella ja ulkoisilla osilla on erillisiä oikeuksia.",
+      "checked_at": "2026-12-09",
+      "reference_url": "https://music21.org/music21docs/usersGuide/usersGuide_01_installing.html",
+      "use_cases": [
+        "analysis",
+        "development"
+      ],
+      "instruments": [
+        "instrument_independent"
+      ],
+      "resource_types": [
+        "software_library"
+      ],
+      "topics": [
+        "notation",
+        "harmony",
+        "chords"
+      ],
+      "access_details": "Avoin lähdekoodi, Python-paketti ja laaja käyttöopas.",
+      "verification": {
+        "page_reviewed": true,
+        "sample_opened": false,
+        "runtime_tested": false,
+        "limitations_fi": "Virallinen repositorio ja käyttöopas tarkistettu; ei ajotestiä. Kirjaston lisenssiä ei saa siirtää automaattisesti sen sisältämiin nuotti- ja korpusmateriaaleihin.",
+        "method": "primary_source_review",
+        "source_url": "https://github.com/cuthbertLab/music21",
+        "checked_at": "2026-12-09"
+      }
+    },
+    {
+      "id": "partitura",
+      "name": "Partitura",
+      "url": "https://github.com/CPJKU/partitura",
+      "category": "Musiikillinen haku & analyysi",
+      "genres": [],
+      "formats": [
+        "Python",
+        "MusicXML",
+        "MIDI",
+        "MEI"
+      ],
+      "contents": [
+        "analyysi",
+        "Partituuri"
+      ],
+      "access": "Massalataus",
+      "rights_level": "Avoin",
+      "priority": 2,
+      "verified": true,
+      "scope": "Nuotti- ja esitysdatan käsittely",
+      "description": "Python-kirjasto nuottien ja esitysdatan käsittelyyn. MusicXML- ja MIDI-luku ja -vienti sekä muita tuontiformaatteja, kuten MEI ja Humdrum **kern.",
+      "rights": "Kirjaston koodi: Apache-2.0.",
+      "checked_at": "2026-12-09",
+      "reference_url": "https://github.com/CPJKU/partitura/blob/main/LICENSE",
+      "use_cases": [
+        "analysis",
+        "development"
+      ],
+      "instruments": [
+        "instrument_independent"
+      ],
+      "resource_types": [
+        "software_library"
+      ],
+      "topics": [
+        "notation",
+        "alignment"
+      ],
+      "access_details": "Avoin lähdekoodi ja Python-paketti.",
+      "verification": {
+        "page_reviewed": true,
+        "sample_opened": false,
+        "runtime_tested": false,
+        "limitations_fi": "Repositorion formaattituki ja lisenssi tarkistettu; ei ajotestiä. Toimii vertailu- ja kohdistustyön perustana, ei yksin valmiina automaattisena soiton arvioijana.",
+        "method": "primary_source_review",
+        "source_url": "https://github.com/CPJKU/partitura",
+        "checked_at": "2026-12-09"
+      }
+    },
+    {
+      "id": "pyguitarpro",
+      "name": "PyGuitarPro",
+      "url": "https://github.com/Perlence/PyGuitarPro",
+      "category": "Musiikillinen haku & analyysi",
+      "genres": [],
+      "formats": [
+        "Python",
+        "Guitar Pro"
+      ],
+      "contents": [
+        "soitin"
+      ],
+      "access": "Massalataus",
+      "rights_level": "Avoin",
+      "priority": 1,
+      "verified": true,
+      "scope": "GP3-, GP4- ja GP5-tiedostojen luku ja kirjoitus",
+      "description": "Python-kirjasto GP3-, GP4- ja GP5-tiedostojen lukemiseen, kirjoittamiseen ja muokkaamiseen.",
+      "rights": "Kirjaston koodi: LGPL-3.0-only.",
+      "checked_at": "2026-12-09",
+      "reference_url": "https://github.com/Perlence/PyGuitarPro/blob/master/pyproject.toml",
+      "use_cases": [
+        "analysis",
+        "development"
+      ],
+      "instruments": [
+        "bass",
+        "guitar"
+      ],
+      "resource_types": [
+        "software_library"
+      ],
+      "topics": [
+        "notation"
+      ],
+      "access_details": "Avoin lähdekoodi ja Python-paketti.",
+      "verification": {
+        "page_reviewed": true,
+        "sample_opened": false,
+        "runtime_tested": false,
+        "limitations_fi": "Pyproject ja DadaGP-ohje tarkistettu; ei ajotestiä. Tarkistetun projektitiedoston versio on 0.11, mutta DadaGP ohjeistaa käyttämään versiota 0.6. GP6/GP7-tukea ei luvata.",
+        "method": "primary_source_review",
+        "source_url": "https://github.com/Perlence/PyGuitarPro",
+        "checked_at": "2026-12-09"
+      }
+    },
+    {
+      "id": "fmp-notebooks",
+      "name": "FMP Notebooks",
+      "url": "https://www.audiolabs-erlangen.de/resources/MIR/FMP/C0/C0.html",
+      "category": "Musiikillinen haku & analyysi",
+      "genres": [],
+      "formats": [
+        "HTML",
+        "Jupyter Notebook"
+      ],
+      "contents": [
+        "analyysi"
+      ],
+      "access": "Verkkokäyttö",
+      "rights_level": "Ehdollinen",
+      "priority": 1,
+      "verified": true,
+      "scope": "Fundamentals of Music Processing -oppimateriaali",
+      "description": "Musiikinkäsittelyn oppimateriaali, joka yhdistää käsitteet, matemaattiset selitykset, kuvat ja ajettavat Python-notebookit. Tukee muun muassa chroman, sointujen, rytmin ja kohdistuksen opiskelua.",
+      "rights": "Notebookien tekstit ja kuvat: CC BY-NC-SA 4.0. libfmp-koodi: MIT. Ääninäytteiden oikeudet tarkistetaan erikseen.",
+      "checked_at": "2026-12-09",
+      "reference_url": "https://www.audiolabs-erlangen.de/resources/MIR/FMP/C0/C0.html",
+      "use_cases": [
+        "analysis",
+        "development"
+      ],
+      "instruments": [
+        "instrument_independent"
+      ],
+      "resource_types": [
+        "reference"
+      ],
+      "topics": [
+        "rhythm",
+        "chords",
+        "alignment"
+      ],
+      "access_details": "Verkossa luettava HTML-materiaali sekä ladattavat notebookit; käyttää libfmp-kirjastoa.",
+      "verification": {
+        "page_reviewed": true,
+        "sample_opened": false,
+        "runtime_tested": false,
+        "limitations_fi": "Oppimateriaalin esittely ja lisenssiosio tarkistettiin. Notebookeja ei avattu paikallisesti eikä ajettu.",
+        "method": "primary_source_review",
+        "source_url": "https://www.audiolabs-erlangen.de/resources/MIR/FMP/C0/C0.html",
+        "checked_at": "2026-12-09"
+      },
+      "relations": [
+        {
+          "type": "uses_library",
+          "target_id": "libfmp",
+          "evidence_url": "https://www.audiolabs-erlangen.de/resources/MIR/FMP/C0/C0.html",
+          "verification_level": "documented",
+          "notes_fi": "FMP Notebooks käyttää libfmp-kirjastoa. Oppimateriaalin CC BY-NC-SA 4.0 ja kirjaston MIT säilytetään erillisinä.",
+          "checked_at": "2026-12-09"
+        }
+      ]
+    },
+    {
+      "id": "libfmp",
+      "name": "libfmp",
+      "url": "https://github.com/groupmm/libfmp",
+      "category": "Musiikillinen haku & analyysi",
+      "genres": [],
+      "formats": [
+        "Python"
+      ],
+      "contents": [
+        "analyysi"
+      ],
+      "access": "Massalataus",
+      "rights_level": "Avoin",
+      "priority": 1,
+      "verified": true,
+      "scope": "FMP-oppimateriaalin Python-toteutukset",
+      "description": "FMP Notebooks -materiaalin musiikinkäsittelymenetelmiä tukeva Python-kirjasto. Tekee oppimateriaalin algoritmeista käytettäviä toteutuksia.",
+      "rights": "Kirjaston koodi: MIT. FMP-oppimateriaalin tekstit, kuvat ja äänet eivät saa tätä lisenssiä automaattisesti.",
+      "checked_at": "2026-12-09",
+      "reference_url": "https://github.com/groupmm/libfmp/blob/master/LICENSE",
+      "use_cases": [
+        "analysis",
+        "development"
+      ],
+      "instruments": [
+        "instrument_independent"
+      ],
+      "resource_types": [
+        "software_library"
+      ],
+      "topics": [
+        "rhythm",
+        "harmony",
+        "alignment"
+      ],
+      "access_details": "Avoin lähdekoodi ja Python-paketti.",
+      "verification": {
+        "page_reviewed": true,
+        "sample_opened": false,
+        "runtime_tested": false,
+        "limitations_fi": "README ja koodin lisenssi tarkistettiin. Kirjastoa ei asennettu eikä ajettu.",
+        "method": "primary_source_review",
+        "source_url": "https://github.com/groupmm/libfmp",
+        "checked_at": "2026-12-09"
+      }
+    },
+    {
+      "id": "sonic-visualiser",
+      "name": "Sonic Visualiser",
+      "url": "https://www.sonicvisualiser.org/",
+      "category": "Musiikillinen haku & analyysi",
+      "genres": [],
+      "formats": [
+        "ääni"
+      ],
+      "contents": [
+        "analyysi"
+      ],
+      "access": "Yksittäislataus",
+      "rights_level": "Avoin",
+      "priority": 1,
+      "verified": true,
+      "scope": "Äänitteiden katselu ja analyysi työpöydällä",
+      "description": "Windows-, macOS- ja Linux-työpöytäsovellus äänityksen, spektrogrammien, annotaatioiden ja analyysikerrosten tutkimiseen.",
+      "rights": "Ohjelmisto: GPL-2.0-or-later. Mahdollisilla liitännäisillä omat lisenssinsä.",
+      "checked_at": "2026-12-09",
+      "reference_url": "https://www.sonicvisualiser.org/download.html",
+      "use_cases": [
+        "practice",
+        "analysis"
+      ],
+      "instruments": [
+        "instrument_independent"
+      ],
+      "resource_types": [
+        "application"
+      ],
+      "topics": [
+        "annotation",
+        "rhythm"
+      ],
+      "access_details": "Maksuttomat työpöytälataukset ja avoin lähdekoodi. Vamp-analyysiliitännäiset asennetaan erikseen.",
+      "verification": {
+        "page_reviewed": true,
+        "sample_opened": false,
+        "runtime_tested": false,
+        "limitations_fi": "Virallinen sivusto ja latausohje tarkistettu; ohjelmaa ei asennettu. Kaikki analyysit eivät sisälly perusasennukseen, eikä sovellus ole VST/AU-liitännäisten host.",
+        "method": "primary_source_review",
+        "source_url": "https://www.sonicvisualiser.org/",
+        "checked_at": "2026-12-09"
+      }
+    },
+    {
+      "id": "basic-pitch",
+      "name": "Basic Pitch",
+      "url": "https://github.com/spotify/basic-pitch",
+      "category": "Musiikillinen haku & analyysi",
+      "genres": [],
+      "formats": [
+        "Python",
+        "ääni",
+        "MIDI"
+      ],
+      "contents": [
+        "Melodia",
+        "analyysi"
+      ],
+      "access": "Massalataus",
+      "rights_level": "Avoin",
+      "priority": 2,
+      "verified": true,
+      "scope": "Äänestä MIDI-luonnokseksi",
+      "description": "Työkalu audion muuttamiseen alustavaksi MIDI-transkriptioksi. Tukee moniäänisyyttä ja pitch bend -arvioita; tulosta voi käyttää korjattavana luonnoksena.",
+      "rights": "Repositorion koodi: Apache-2.0. Syöteäänitteiden ja niiden jatkokäytön oikeudet erikseen.",
+      "checked_at": "2026-12-09",
+      "use_cases": [
+        "analysis",
+        "development"
+      ],
+      "instruments": [
+        "instrument_independent"
+      ],
+      "resource_types": [
+        "application",
+        "software_library"
+      ],
+      "topics": [
+        "transcription"
+      ],
+      "access_details": "Avoin lähdekoodi ja paikallisesti ajettava Python-työkalu.",
+      "verification": {
+        "page_reviewed": true,
+        "sample_opened": false,
+        "runtime_tested": false,
+        "limitations_fi": "Virallinen README tarkistettu; mallia ei ajettu. Projekti kertoo työkalun toimivan parhaiten yhdellä instrumentilla kerrallaan. Soitinkohtaista tarkkuutta ei tämän kartoituksen yhteydessä mitattu.",
+        "method": "primary_source_review",
+        "source_url": "https://github.com/spotify/basic-pitch",
+        "checked_at": "2026-12-09"
+      }
+    },
+    {
+      "id": "idmt-smt-bass-single-track",
+      "name": "IDMT-SMT-Bass-Single-Track",
+      "url": "https://www.idmt.fraunhofer.de/en/publications/datasets/bass_lines.html",
+      "category": "Datasetit",
+      "genres": [],
+      "formats": [
+        "ZIP",
+        "ääni"
+      ],
+      "contents": [
+        "soitin",
+        "Metadata",
+        "analyysi"
+      ],
+      "access": "Massalataus",
+      "rights_level": "Rajoitettu",
+      "priority": 2,
+      "verified": true,
+      "scope": "17 bassolinjaa ja nuottikohtaiset annotaatiot",
+      "description": "17 bassolinjaa eri tyyleistä. Nuoteille on onset-, offset-, pitch-, kieli- ja nauhatiedot sekä näppäily- ja ilmaisutekniikoiden merkintöjä.",
+      "rights": "Aineisto on CC BY-NC-ND 4.0: nimeäminen, ei-kaupallisuus ja muunnelmien jakamisrajoitus.",
+      "checked_at": "2026-12-09",
+      "reference_url": "https://zenodo.org/records/7544099",
+      "use_cases": [
+        "analysis",
+        "development"
+      ],
+      "instruments": [
+        "electric_bass"
+      ],
+      "resource_types": [
+        "dataset"
+      ],
+      "topics": [
+        "technique",
+        "annotation",
+        "transcription"
+      ],
+      "access_details": "Virallisen sivun kautta ladattava aineisto Zenodossa.",
+      "provenance": "Esitetyt bassolinjat, joihin on liitetty nuotti- ja soittotekniikka-annotaatioita.",
+      "verification": {
+        "page_reviewed": true,
+        "sample_opened": false,
+        "runtime_tested": false,
+        "limitations_fi": "Fraunhoferin sisältö- ja lisenssitiedot tarkistettu; arkistoa ei ladattu. Zenodon avainsanojen perusteella ei oleteta kaikkien mainittujen formaattien sisältyvän pakettiin.",
+        "method": "primary_source_review",
+        "source_url": "https://www.idmt.fraunhofer.de/en/publications/datasets/bass_lines.html",
+        "checked_at": "2026-12-09"
+      },
+      "data_url": "https://zenodo.org/records/7544099/files/IDMT-SMT-BASS-SINGLE-TRACKS.zip?download=1"
+    },
+    {
+      "id": "filobass",
+      "name": "FiloBass",
+      "url": "https://aim-qmul.github.io/FiloBass/",
+      "category": "Datasetit",
+      "genres": [
+        "Jazz"
+      ],
+      "formats": [
+        "ZIP",
+        "Verkko"
+      ],
+      "contents": [
+        "soitin",
+        "analyysi"
+      ],
+      "access": "Massalataus",
+      "rights_level": "Rajoitettu",
+      "priority": 2,
+      "verified": true,
+      "scope": "Noin viisi tuntia jazzbassolinjoja",
+      "description": "Jazzbassolinjojen tutkimusaineisto, jossa on esitykseen kohdistettuja nuotinnoksia ja Soundslice-esikatseluja. Projektin mukaan kokonaisuus vastaa noin viittä tuntia ääntä.",
+      "rights": "Omat rajatut ehdot: vain ei-kaupallinen tutkimus, henkilö- ja tutkimusryhmäkohtainen ei-siirrettävä lupa. Aineistoa tai sen toisintamisen mahdollistavaa dataa ei saa julkaista tai jakaa kolmansille ilman kirjallista lupaa. Zenodo-tietueessa on lisäksi CC BY 4.0 -merkintä. Julkaisijan ilmoittamat ehdot ovat ristiriidassa, joten varmista käyttöoikeus aineiston ylläpitäjältä.",
+      "checked_at": "2026-12-09",
+      "reference_url": "https://zenodo.org/records/10069709",
+      "use_cases": [
+        "analysis",
+        "development"
+      ],
+      "instruments": [
+        "bass"
+      ],
+      "resource_types": [
+        "dataset"
+      ],
+      "topics": [
+        "alignment",
+        "transcription"
+      ],
+      "access_details": "Projektisivu ohjaa esikatseluihin ja aineistolataukseen. Käyttö on rajattu projektin tutkimusehdoissa.",
+      "provenance": "Nuotinnokset on kohdistettu jazzbasson esitysäänitteisiin.",
+      "verification": {
+        "page_reviewed": true,
+        "sample_opened": false,
+        "runtime_tested": false,
+        "limitations_fi": "Projektisivu ja sen käyttöehdot tarkistettu; aineistoarkistoa tai Soundslice-esimerkkejä ei avattu. Ei avoin CC-aineisto eikä oletusarvoinen vapaasti jaettavien harjoitusten lähde.",
+        "method": "primary_source_review",
+        "source_url": "https://aim-qmul.github.io/FiloBass/",
+        "checked_at": "2026-12-09"
+      }
+    },
+    {
+      "id": "freesound-loop-annotator",
+      "name": "Freesound Loop Annotator",
+      "url": "https://github.com/aframires/freesound-loop-annotator",
+      "category": "Musiikillinen haku & analyysi",
+      "genres": [],
+      "formats": [
+        "Verkko"
+      ],
+      "contents": [
+        "analyysi",
+        "Metadata"
+      ],
+      "access": "Massalataus",
+      "rights_level": "Avoin",
+      "priority": 2,
+      "verified": true,
+      "scope": "Paikallisesti ajettava annotointityökalu ja vertailukoodi",
+      "description": "Freesound Loop Datasetin alkuperäinen annotointityökalu ja siihen kuuluva analyysikoodi. Repositoriossa on paikallisesti pystytettävä verkkotyökalu sekä annotaatioiden vertailu- ja benchmark-skriptejä.",
+      "rights": "Koodi: Apache-2.0. Käsiteltävien Freesound-äänten lisenssit ovat loop-kohtaisia.",
+      "checked_at": "2026-12-09",
+      "reference_url": "https://aframires.github.io/freesound-loop-annotator/",
+      "use_cases": [
+        "analysis",
+        "development"
+      ],
+      "instruments": [
+        "instrument_independent"
+      ],
+      "resource_types": [
+        "application"
+      ],
+      "topics": [
+        "annotation",
+        "evaluation"
+      ],
+      "access_details": "Lähdekoodi on saatavilla GitHubissa paikallista käyttöä varten. Aiemman julkisen verkkopalvelun ylläpito on päättynyt.",
+      "verification": {
+        "page_reviewed": true,
+        "sample_opened": false,
+        "runtime_tested": false,
+        "limitations_fi": "README, koodin käyttötarkoitus ja julkisen palvelun ylläpitotieto tarkistettu. Palvelua ei käynnistetty eikä vanhan ohjelmiston nykyistä riippuvuusyhteensopivuutta kokeiltu.",
+        "method": "primary_source_review",
+        "source_url": "https://github.com/aframires/freesound-loop-annotator",
+        "checked_at": "2026-12-09"
+      }
+    },
+    {
+      "id": "open-music-theory",
+      "name": "Open Music Theory",
+      "url": "https://viva.pressbooks.pub/openmusictheory/",
+      "category": "Musiikillinen haku & analyysi",
+      "genres": [],
+      "formats": [
+        "Verkko",
+        "PDF",
+        "MuseScore"
+      ],
+      "contents": [
+        "analyysi",
+        "Soinnut",
+        "rakenne"
+      ],
+      "access": "Verkkokäyttö",
+      "rights_level": "Ehdollinen",
+      "priority": 1,
+      "verified": true,
+      "scope": "Musiikinteorian verkkokirja ja työkirjat",
+      "description": "Avoin musiikinteorian oppikirja: rytmi, harmonia ja jazz. PDF-työkirja ja digitaalisiin tehtäviin MuseScore-pohjia.",
+      "rights": "CC BY-SA 4.0, ellei osan yhteydessä ilmoiteta muuta; musiikkiesimerkkien poikkeukset tarkistettava.",
+      "checked_at": "2026-12-09",
+      "reference_url": "https://viva.pressbooks.pub/openmusictheory/chapter/digital-workbook/",
+      "use_cases": [
+        "practice",
+        "analysis"
+      ],
+      "instruments": [
+        "instrument_independent"
+      ],
+      "resource_types": [
+        "reference",
+        "exercise_collection"
+      ],
+      "topics": [
+        "rhythm",
+        "harmony",
+        "chords"
+      ],
+      "access_details": "Maksuton verkkokirja ja tehtävämateriaali.",
+      "links": [
+        {
+          "url": "https://viva.pressbooks.pub/openmusictheory/chapter/pdf-workbook/",
+          "label": "PDF-työkirjan sivu"
+        }
+      ],
+      "verification": {
+        "page_reviewed": true,
+        "sample_opened": false,
+        "runtime_tested": false,
+        "limitations_fi": "Digitaalinen työkirjasivu avattu. PDF-työkirja löytyi alkuperäissivun hakutuloksesta, mutta PDF:ää ei avattu.",
+        "method": "primary_source_review",
+        "source_url": "https://viva.pressbooks.pub/openmusictheory/chapter/digital-workbook/",
+        "checked_at": "2026-12-09"
+      }
+    },
+    {
+      "id": "alphatab",
+      "name": "alphaTab",
+      "url": "https://www.alphatab.net/",
+      "category": "Musiikillinen haku & analyysi",
+      "genres": [],
+      "formats": [
+        "Guitar Pro",
+        "MusicXML",
+        "SVG",
+        "API"
+      ],
+      "contents": [
+        "soitin",
+        "Partituuri"
+      ],
+      "access": "Massalataus",
+      "rights_level": "Avoin",
+      "priority": 1,
+      "verified": true,
+      "scope": "Nuotti- ja tabulatuurirenderöinti ja toisto",
+      "description": "Selaimeen upotettava nuotti- ja TAB-renderöinti sekä toisto. Dokumentoitu Guitar Pro 3–8- ja MusicXML-tuki.",
+      "rights": "Dokumentoidun version kirjastolisenssi on MPL-2.0. Käytettävän julkaisuversion ehdot ja syötenuottien oikeudet tarkistetaan erikseen.",
+      "checked_at": "2026-12-09",
+      "reference_url": "https://www.alphatab.net/docs/introduction",
+      "use_cases": [
+        "development",
+        "practice"
+      ],
+      "instruments": [
+        "electric_bass",
+        "electric_guitar",
+        "guitar"
+      ],
+      "resource_types": [
+        "software_library"
+      ],
+      "topics": [
+        "notation",
+        "technique"
+      ],
+      "access_details": "Avoin ohjelmistokirjasto; ei valmista harjoitusmateriaalikokoelmaa.",
+      "verification": {
+        "page_reviewed": true,
+        "sample_opened": false,
+        "runtime_tested": false,
+        "limitations_fi": "Virallinen dokumentaatio ja lisenssitieto tarkistettu. Formaattilukijoita tai toistoa ei ajettu.",
+        "method": "primary_source_review",
+        "source_url": "https://www.alphatab.net/docs/introduction",
+        "checked_at": "2026-12-09"
+      }
+    },
+    {
+      "id": "verovio",
+      "name": "Verovio",
+      "url": "https://github.com/rism-digital/verovio",
+      "category": "Musiikillinen haku & analyysi",
+      "genres": [],
+      "formats": [
+        "MEI",
+        "MusicXML",
+        "ABC",
+        "SVG",
+        "API"
+      ],
+      "contents": [
+        "Partituuri"
+      ],
+      "access": "Massalataus",
+      "rights_level": "Avoin",
+      "priority": 2,
+      "verified": true,
+      "scope": "Nuottien renderöinti verkkosivuille ja sovelluksiin",
+      "description": "Nuottien renderöinti SVG:ksi MEI-pohjalta; dokumentoituja tuonteja ovat MusicXML, Humdrum ja ABC. JavaScript- ja Python-rajapinnat.",
+      "rights": "Projektin README ilmoittaa LGPL-3.0-lisenssin; nuottiaineiston oikeudet erilliset.",
+      "checked_at": "2026-12-09",
+      "reference_url": "https://book.verovio.org/toolkit-reference/input-formats.html",
+      "use_cases": [
+        "development",
+        "analysis"
+      ],
+      "instruments": [
+        "instrument_independent"
+      ],
+      "resource_types": [
+        "software_library"
+      ],
+      "topics": [
+        "notation"
+      ],
+      "access_details": "Avoin ohjelmistokirjasto.",
+      "verification": {
+        "page_reviewed": true,
+        "sample_opened": false,
+        "runtime_tested": false,
+        "limitations_fi": "Virallinen projekti ja tuontiformaattien dokumentaatio tarkistettu; muunnosta tai SVG-renderöintiä ei ajettu.",
+        "method": "primary_source_review",
+        "source_url": "https://github.com/rism-digital/verovio",
+        "checked_at": "2026-12-09"
+      }
+    },
+    {
+      "id": "chordpro",
+      "name": "ChordPro",
+      "url": "https://www.chordpro.org/",
+      "category": "Musiikillinen haku & analyysi",
+      "genres": [],
+      "formats": [
+        "ChordPro",
+        "PDF"
+      ],
+      "contents": [
+        "Soinnut",
+        "sanoitus"
+      ],
+      "access": "Massalataus",
+      "rights_level": "Avoin",
+      "priority": 2,
+      "verified": true,
+      "scope": "Sointu- ja sanoituslappujen tuottaminen",
+      "description": "Tekstimuotoisista soinnuista ja sanoituksesta PDF-laululappuja ja laulukirjoja; transponointi ja sointukaaviot. Pelkkä sointulappu ei sisällä nuotinnettua melodiaa.",
+      "rights": "Artistic-2.0. Käsiteltävien sävellysten ja sanoitusten oikeudet erilliset.",
+      "checked_at": "2026-12-09",
+      "reference_url": "https://www.chordpro.org/chordpro/using-chordpro/",
+      "use_cases": [
+        "development",
+        "ensemble",
+        "practice"
+      ],
+      "instruments": [
+        "guitar",
+        "instrument_independent"
+      ],
+      "resource_types": [
+        "application"
+      ],
+      "topics": [
+        "notation",
+        "chords"
+      ],
+      "access_details": "Avoin komentorivityökalu.",
+      "links": [
+        {
+          "url": "https://github.com/ChordPro/chordpro",
+          "label": "Lähdekoodi"
+        },
+        {
+          "url": "https://github.com/ChordPro/chordpro/blob/master/LICENSE",
+          "label": "Ohjelmiston lisenssi"
+        }
+      ],
+      "verification": {
+        "page_reviewed": true,
+        "sample_opened": false,
+        "runtime_tested": false,
+        "limitations_fi": "Viralliset käyttöohjeet ja lisenssi tarkistettu. PDF-generointia ei ajettu.",
+        "method": "primary_source_review",
+        "source_url": "https://github.com/ChordPro/chordpro",
+        "checked_at": "2026-12-09"
+      }
+    },
+    {
+      "id": "tosky-educational-resources",
+      "name": "Tosky Records – Time Check ja Line for Lyons",
+      "url": "https://toskyrecords.com/educational-resources/",
+      "category": "Säestys & harjoittelu",
+      "genres": [
+        "Jazz"
+      ],
+      "formats": [
+        "Verkko",
+        "ääni",
+        "ZIP"
+      ],
+      "contents": [
+        "soitin",
+        "analyysi"
+      ],
+      "access": "Verkkokäyttö",
+      "rights_level": "Rajoitettu",
+      "priority": 2,
+      "verified": true,
+      "scope": "Selainharjoitus ja yhden kvartettiesityksen moniraitasessio",
+      "description": "Time Check on rytmisen ajoituksen selainharjoitus. Line for Lyons sisältää Marco Guidolotti Quartetin erilliset ääniraidat ja Pro Tools -session miksaus- ja masterointiharjoitteluun.",
+      "rights": "Time Checkin avointa ohjelmistolisenssiä ei varmistettu. Moniraidat on lisensoitu henkilökohtaiseen harjoitteluun ja opetukseen. Julkinen esittäminen, jakaminen, kaupallinen käyttö ja uudelleenlataus on kielletty.",
+      "checked_at": "2026-12-09",
+      "use_cases": [
+        "practice",
+        "analysis"
+      ],
+      "instruments": [
+        "mixed_ensemble"
+      ],
+      "resource_types": [
+        "application",
+        "dataset"
+      ],
+      "topics": [
+        "rhythm",
+        "groove"
+      ],
+      "access_details": "Time Checkin perustoiminto on julkinen. Lisätasot ja moniraitasession maksuton lataus edellyttävät sähköpostiosoitetta.",
+      "verification": {
+        "page_reviewed": true,
+        "sample_opened": false,
+        "runtime_tested": false,
+        "limitations_fi": "Julkaisijan resurssisivu ja pääsyehdot tarkistettiin. Harjoitusta ei ajettu, sähköpostia ei annettu eikä moniraitapakettia ladattu.",
+        "method": "primary_source_review",
+        "source_url": "https://toskyrecords.com/educational-resources/",
+        "checked_at": "2026-12-09"
+      }
     }
   ]
 }
