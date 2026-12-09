@@ -4,3 +4,4 @@ __pycache__/
 
 # Windows Mark of the Web metadata
 *:Zone.Identifier
+temp/
