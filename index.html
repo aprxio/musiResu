@@ -40,7 +40,7 @@ p { margin: .5rem 0; }
 .skip { position: absolute; top: .5rem; left: .5rem; transform: translateY(-200%); padding: .5rem; background: var(--surface); z-index: 3; }
 .skip:focus { transform: none; }
 
-.filters, .resource, .info, .panel, .empty {
+.filters, .resource, .info, .panel, .empty, .sidebar-panel {
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: .75rem;
@@ -109,6 +109,30 @@ button[aria-pressed="true"] { border-color: var(--accent); }
 .text-button { border: 0; background: transparent; color: var(--accent); text-decoration: underline; padding-block: .5rem; }
 .empty { text-align: center; }
 
+.catalog-layout { display: grid; gap: .75rem; margin-top: .85rem; }
+.catalog-main { min-width: 0; }
+.catalog-main > .toolbar { margin-top: 0; }
+.catalog-sidebar { display: grid; gap: .5rem; }
+.sidebar-panel { padding: .2rem .65rem; min-width: 0; }
+.sidebar-panel > summary { min-height: 2.75rem; padding-block: .6rem; }
+.desktop-category-label { display: none; }
+.category-links { list-style: none; margin: 0 0 .45rem; padding: 0; }
+.category-links a {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: .5rem;
+  padding: .45rem .4rem;
+  border-radius: .35rem;
+  font-size: .9rem;
+}
+.category-links a:hover { background: var(--soft); }
+.nav-count { flex-shrink: 0; color: var(--muted); font-variant-numeric: tabular-nums; }
+.content-shortcuts { display: flex; flex-wrap: wrap; gap: .35rem; }
+.other-content { margin: .45rem 0; }
+.other-content > summary { padding-block: .35rem; font-size: .875rem; }
+.other-content .field { margin-top: .35rem; }
+
 .resource-section { margin: 1.2rem 0 1.75rem; }
 .section-heading { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem; margin-bottom: .6rem; }
 .section-heading h2, .section-block h2 { font-size: clamp(1.2rem, 3vw, 1.5rem); }
@@ -134,6 +158,13 @@ button[aria-pressed="true"] { border-color: var(--accent); }
 .subtle { color: var(--muted); font-size: .9rem; }
 footer { border-top: 1px solid var(--line); padding-block: .75rem; }
 
+@media (min-width: 850px) {
+  .catalog-layout { grid-template-columns: 15rem minmax(0, 1fr); align-items: start; gap: 1.25rem; }
+  .catalog-sidebar { position: sticky; top: .85rem; max-height: calc(100vh - 1.7rem); overflow: auto; padding: .2rem; }
+  .desktop-category-label { display: inline; }
+  .mobile-category-label { display: none; }
+}
+
 @media (max-width: 600px) {
   .filter-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .search-field, .result-count { flex-basis: 100%; grid-column: 1 / -1; }
@@ -157,7 +188,8 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
 @media print {
   :root { color-scheme: light; --bg: white; --surface: white; --ink: black; --muted: #444; --line: #aaa; --hero: white; --hero-ink: black; }
   .hero p { color: #444; }
-  .skip, .js-only, .empty { display: none !important; }
+  .skip, .js-only, .empty, .catalog-sidebar { display: none !important; }
+  .catalog-layout { display: block; }
   .resource { break-inside: avoid; }
   .section-heading { break-after: avoid; }
 }
@@ -192,10 +224,6 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
         <summary>Lisäsuodattimet</summary>
         <div class="filter-grid advanced-grid">
           <div class="field">
-            <label for="content">Sisältö</label>
-            <select id="content"><option value="">Kaikki</option><option value="analyysi">analyysi</option><option value="Melodia">Melodia</option><option value="melodiahaku">melodiahaku</option><option value="Metadata">Metadata</option><option value="Partituuri">Partituuri</option><option value="rakenne">rakenne</option><option value="sanoitus">sanoitus</option><option value="Soinnut">Soinnut</option><option value="sointuhaku">sointuhaku</option><option value="soitin">soitin</option><option value="Soolo">Soolo</option><option value="sovitus">sovitus</option><option value="säestys">säestys</option></select>
-          </div>
-          <div class="field">
             <label for="access">Saatavuus</label>
             <select id="access"><option value="">Kaikki</option><option value="API / dump">API / dump</option><option value="Hakemisto">Hakemisto</option><option value="Hakemus">Hakemus</option><option value="Massalataus">Massalataus</option><option value="Osin ilmainen">Osin ilmainen</option><option value="Verkkokäyttö">Verkkokäyttö</option><option value="Yhteisö">Yhteisö</option><option value="Yksittäislataus">Yksittäislataus</option></select>
           </div>
@@ -228,28 +256,64 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
       </div>
     </div>
     <noscript><p>Voit selata lähteitä ja avata lisätiedot. Haku, suosikit ja vienti vaativat JavaScriptin.</p></noscript>
-    <div class="toolbar js-only">
-      <span class="result-count" id="result-count" role="status">90 lähdettä</span>
-      <div class="toolbar-actions">
-        <button aria-pressed="false" class="button" id="only-pins" type="button">Vain suosikit</button>
-        <button aria-pressed="false" class="button" id="compact" type="button">Tiivis näkymä</button>
-        <details class="export-menu">
-          <summary class="button">Vie tulokset</summary>
-          <div class="export-options">
-            <button type="button" id="export-json">JSON</button>
-            <button type="button" id="export-csv">CSV</button>
-          </div>
+    <div class="catalog-layout">
+      <aside class="catalog-sidebar" aria-label="Hakemiston aihealueet ja sisältö">
+        <details id="category-menu" class="sidebar-panel">
+          <summary><span class="desktop-category-label">Aihealueet</span><span class="mobile-category-label">Siirry aihealueeseen</span></summary>
+          <nav aria-label="Siirry aihealueeseen">
+            <ul class="category-links">
+<li><a href="#aihealue-datasetit">Datasetit<span class="nav-count">19</span></a></li>
+<li><a href="#aihealue-jazz-fakebook">Jazz &amp; fakebook<span class="nav-count">9</span></a></li>
+<li><a href="#aihealue-s%C3%A4estys-harjoittelu">Säestys &amp; harjoittelu<span class="nav-count">5</span></a></li>
+<li><a href="#aihealue-pop-rock-media">Pop, rock &amp; media<span class="nav-count">7</span></a></li>
+<li><a href="#aihealue-folk-etno">Folk &amp; etno<span class="nav-count">12</span></a></li>
+<li><a href="#aihealue-suomi">Suomi<span class="nav-count">9</span></a></li>
+<li><a href="#aihealue-laulu-virret-klassinen">Laulu, virret &amp; klassinen<span class="nav-count">8</span></a></li>
+<li><a href="#aihealue-historialliset-arkistot">Historialliset arkistot<span class="nav-count">7</span></a></li>
+<li><a href="#aihealue-hakemistot-metadata">Hakemistot &amp; metadata<span class="nav-count">6</span></a></li>
+<li><a href="#aihealue-musiikillinen-haku-analyysi">Musiikillinen haku &amp; analyysi<span class="nav-count">8</span></a></li>
+            </ul>
+          </nav>
         </details>
-      </div>
-    </div>
-    <details class="info"><summary>Poimintoja hakemistosta</summary><p><a href="https://github.com/00sapo/OpenEWLD" rel="noopener noreferrer" target="_blank">OpenEWLD <span aria-hidden="true">↗</span></a> · <a href="https://zenodo.org/records/7706751" rel="noopener noreferrer" target="_blank">ChoCo – Chord Corpus <span aria-hidden="true">↗</span></a> · <a href="https://effendi.me/jazz/" rel="noopener noreferrer" target="_blank">Modern Jazz Fake Book <span aria-hidden="true">↗</span></a> · <a href="https://abc.sourceforge.net/NMD/" rel="noopener noreferrer" target="_blank">Nottingham Music Database <span aria-hidden="true">↗</span></a> · <a href="https://www.jjazzlab.org/en/resources/" rel="noopener noreferrer" target="_blank">JJazzLab – song collections <span aria-hidden="true">↗</span></a> · <a href="https://dig-that-lick.hfm-weimar.de/similarity_search/" rel="noopener noreferrer" target="_blank">Dig That Lick – Pattern Similarity Search <span aria-hidden="true">↗</span></a> · <a href="https://www.hooktheory.com/trends" rel="noopener noreferrer" target="_blank">Hooktheory Trends <span aria-hidden="true">↗</span></a> · <a href="https://github.com/carey-bunks/Jazz-Chord-Progressions-Corpus" rel="noopener noreferrer" target="_blank">Jazz Chord Progressions Corpus <span aria-hidden="true">↗</span></a></p></details>
-    <div id="catalog">
-      <div class="empty" id="empty" hidden>
-        <p id="empty-message"></p>
-        <button class="button" id="empty-action" type="button">Tyhjennä rajaukset</button>
-      </div>
+        <details id="content-menu" class="sidebar-panel js-only">
+          <summary>Sisältö</summary>
+          <div class="content-shortcuts" role="group" aria-label="Sisällön pikavalinnat">
+<button type="button" class="button" aria-pressed="false" data-content-value="Melodia">Melodia</button>
+<button type="button" class="button" aria-pressed="false" data-content-value="Soinnut">Soinnut</button>
+<button type="button" class="button" aria-pressed="false" data-content-value="Partituuri">Partituuri</button>
+          </div>
+          <details class="other-content">
+            <summary>Lisää sisältötyyppejä</summary>
+            <div class="field">
+              <label for="content">Sisältötyyppi</label>
+              <select id="content"><option value="">Kaikki</option><option value="analyysi">analyysi</option><option value="Melodia">Melodia</option><option value="melodiahaku">melodiahaku</option><option value="Metadata">Metadata</option><option value="Partituuri">Partituuri</option><option value="rakenne">rakenne</option><option value="sanoitus">sanoitus</option><option value="Soinnut">Soinnut</option><option value="sointuhaku">sointuhaku</option><option value="soitin">soitin</option><option value="Soolo">Soolo</option><option value="sovitus">sovitus</option><option value="säestys">säestys</option></select>
+            </div>
+          </details>
+        </details>
+      </aside>
+      <div class="catalog-main">
+        <div class="toolbar js-only">
+          <span class="result-count" id="result-count" role="status">90 lähdettä</span>
+          <div class="toolbar-actions">
+            <button aria-pressed="false" class="button" id="only-pins" type="button">Vain suosikit</button>
+            <button aria-pressed="false" class="button" id="compact" type="button">Tiivis näkymä</button>
+            <details class="export-menu">
+              <summary class="button">Vie tulokset</summary>
+              <div class="export-options">
+                <button type="button" id="export-json">JSON</button>
+                <button type="button" id="export-csv">CSV</button>
+              </div>
+            </details>
+          </div>
+        </div>
+        <details class="info"><summary>Poimintoja hakemistosta</summary><p><a href="https://github.com/00sapo/OpenEWLD" rel="noopener noreferrer" target="_blank">OpenEWLD <span aria-hidden="true">↗</span></a> · <a href="https://zenodo.org/records/7706751" rel="noopener noreferrer" target="_blank">ChoCo – Chord Corpus <span aria-hidden="true">↗</span></a> · <a href="https://effendi.me/jazz/" rel="noopener noreferrer" target="_blank">Modern Jazz Fake Book <span aria-hidden="true">↗</span></a> · <a href="https://abc.sourceforge.net/NMD/" rel="noopener noreferrer" target="_blank">Nottingham Music Database <span aria-hidden="true">↗</span></a> · <a href="https://www.jjazzlab.org/en/resources/" rel="noopener noreferrer" target="_blank">JJazzLab – song collections <span aria-hidden="true">↗</span></a> · <a href="https://dig-that-lick.hfm-weimar.de/similarity_search/" rel="noopener noreferrer" target="_blank">Dig That Lick – Pattern Similarity Search <span aria-hidden="true">↗</span></a> · <a href="https://www.hooktheory.com/trends" rel="noopener noreferrer" target="_blank">Hooktheory Trends <span aria-hidden="true">↗</span></a> · <a href="https://github.com/carey-bunks/Jazz-Chord-Progressions-Corpus" rel="noopener noreferrer" target="_blank">Jazz Chord Progressions Corpus <span aria-hidden="true">↗</span></a></p></details>
+        <div id="catalog">
+          <div class="empty" id="empty" hidden>
+            <p id="empty-message"></p>
+            <button class="button" id="empty-action" type="button">Tyhjennä rajaukset</button>
+          </div>
 <section class="resource-section">
-  <div class="section-heading"><h2>Datasetit</h2><span class="count">19 lähdettä</span></div>
+  <div class="section-heading"><h2 id="aihealue-datasetit" tabindex="-1">Datasetit</h2><span class="count">19 lähdettä</span></div>
   <div class="cards">
 <article class="resource" id="r-openewld" data-resource-id="openewld">
   <div class="resource-main">
@@ -780,7 +844,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
   </div>
 </section>
 <section class="resource-section">
-  <div class="section-heading"><h2>Jazz &amp; fakebook</h2><span class="count">9 lähdettä</span></div>
+  <div class="section-heading"><h2 id="aihealue-jazz-fakebook" tabindex="-1">Jazz &amp; fakebook</h2><span class="count">9 lähdettä</span></div>
   <div class="cards">
 <article class="resource" id="r-openjazzbook" data-resource-id="openjazzbook">
   <div class="resource-main">
@@ -1032,7 +1096,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
   </div>
 </section>
 <section class="resource-section">
-  <div class="section-heading"><h2>Säestys &amp; harjoittelu</h2><span class="count">5 lähdettä</span></div>
+  <div class="section-heading"><h2 id="aihealue-säestys-harjoittelu" tabindex="-1">Säestys &amp; harjoittelu</h2><span class="count">5 lähdettä</span></div>
   <div class="cards">
 <article class="resource" id="r-impro-visor" data-resource-id="impro-visor">
   <div class="resource-main">
@@ -1176,7 +1240,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
   </div>
 </section>
 <section class="resource-section">
-  <div class="section-heading"><h2>Pop, rock &amp; media</h2><span class="count">7 lähdettä</span></div>
+  <div class="section-heading"><h2 id="aihealue-pop-rock-media" tabindex="-1">Pop, rock &amp; media</h2><span class="count">7 lähdettä</span></div>
   <div class="cards">
 <article class="resource" id="r-musescore-com" data-resource-id="musescore-com">
   <div class="resource-main">
@@ -1371,7 +1435,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
   </div>
 </section>
 <section class="resource-section">
-  <div class="section-heading"><h2>Folk &amp; etno</h2><span class="count">12 lähdettä</span></div>
+  <div class="section-heading"><h2 id="aihealue-folk-etno" tabindex="-1">Folk &amp; etno</h2><span class="count">12 lähdettä</span></div>
   <div class="cards">
 <article class="resource" id="r-abcnotation-com" data-resource-id="abcnotation-com">
   <div class="resource-main">
@@ -1704,7 +1768,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
   </div>
 </section>
 <section class="resource-section">
-  <div class="section-heading"><h2>Suomi</h2><span class="count">9 lähdettä</span></div>
+  <div class="section-heading"><h2 id="aihealue-suomi" tabindex="-1">Suomi</h2><span class="count">9 lähdettä</span></div>
   <div class="cards">
 <article class="resource" id="r-suomen-kansan-es-velm-t" data-resource-id="suomen-kansan-es-velm-t">
   <div class="resource-main">
@@ -1956,7 +2020,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
   </div>
 </section>
 <section class="resource-section">
-  <div class="section-heading"><h2>Laulu, virret &amp; klassinen</h2><span class="count">8 lähdettä</span></div>
+  <div class="section-heading"><h2 id="aihealue-laulu-virret-klassinen" tabindex="-1">Laulu, virret &amp; klassinen</h2><span class="count">8 lähdettä</span></div>
   <div class="cards">
 <article class="resource" id="r-hymnary-org" data-resource-id="hymnary-org">
   <div class="resource-main">
@@ -2179,7 +2243,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
   </div>
 </section>
 <section class="resource-section">
-  <div class="section-heading"><h2>Historialliset arkistot</h2><span class="count">7 lähdettä</span></div>
+  <div class="section-heading"><h2 id="aihealue-historialliset-arkistot" tabindex="-1">Historialliset arkistot</h2><span class="count">7 lähdettä</span></div>
   <div class="cards">
 <article class="resource" id="r-imslp-petrucci-music-library" data-resource-id="imslp-petrucci-music-library">
   <div class="resource-main">
@@ -2375,7 +2439,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
   </div>
 </section>
 <section class="resource-section">
-  <div class="section-heading"><h2>Hakemistot &amp; metadata</h2><span class="count">6 lähdettä</span></div>
+  <div class="section-heading"><h2 id="aihealue-hakemistot-metadata" tabindex="-1">Hakemistot &amp; metadata</h2><span class="count">6 lähdettä</span></div>
   <div class="cards">
 <article class="resource" id="r-musorepo" data-resource-id="musorepo">
   <div class="resource-main">
@@ -2545,7 +2609,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
   </div>
 </section>
 <section class="resource-section">
-  <div class="section-heading"><h2>Musiikillinen haku &amp; analyysi</h2><span class="count">8 lähdettä</span></div>
+  <div class="section-heading"><h2 id="aihealue-musiikillinen-haku-analyysi" tabindex="-1">Musiikillinen haku &amp; analyysi</h2><span class="count">8 lähdettä</span></div>
   <div class="cards">
 <article class="resource" id="r-dig-that-lick" data-resource-id="dig-that-lick">
   <div class="resource-main">
@@ -2773,6 +2837,8 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
 </article>
   </div>
 </section>
+        </div>
+      </div>
     </div>
 <section class="section-block" id="oikeudet">
 <h2>Käyttöoikeudet ja tarkistustila</h2>
@@ -2804,6 +2870,14 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
   const storageKey = 'ufb-pins-v1';
   const query = byId('query');
   const catalog = byId('catalog');
+  const categoryMenu = byId('category-menu');
+  const contentMenu = byId('content-menu');
+  const content = byId('content');
+  const contentShortcuts = [...contentMenu.querySelectorAll('[data-content-value]')];
+  const categoryLinks = new Map(
+    [...categoryMenu.querySelectorAll('a')].map(link => [decodeURIComponent(link.hash.slice(1)), link]),
+  );
+  const wideLayout = window.matchMedia('(min-width: 850px)');
   const favorites = byId('only-pins');
   const compact = byId('compact');
   const exportJson = byId('export-json');
@@ -2823,6 +2897,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
 
   const sections = [...catalog.querySelectorAll('.resource-section')].map(section => ({
     element: section,
+    sidebarLink: categoryLinks.get(section.querySelector('h2').id),
     count: section.querySelector('.count'),
     cards: [...section.querySelectorAll('.resource')].map(element => {
       const resource = byResourceId.get(element.dataset.resourceId);
@@ -2902,9 +2977,15 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
       }
       section.element.hidden = count === 0;
       section.count.textContent = count === 1 ? '1 lähde' : count + ' lähdettä';
+      section.sidebarLink.parentElement.hidden = count === 0;
+      section.sidebarLink.querySelector('.nav-count').textContent = count;
     }
 
     const noResults = shown.length === 0;
+    categoryMenu.hidden = noResults;
+    for (const button of contentShortcuts) {
+      button.setAttribute('aria-pressed', String(button.dataset.contentValue === content.value));
+    }
     const noFavorites = onlyPins && pins.size === 0;
     const pinCount = pins.size === 1 ? '1 suosikki' : pins.size + ' suosikkia';
     const resultCount = shown.length + ' / ' + resources.length + ' lähdettä · ' + pinCount;
@@ -2932,6 +3013,24 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
 
   query.addEventListener('input', render);
   for (const {control} of filters) control.addEventListener('change', render);
+  for (const button of contentShortcuts) {
+    button.addEventListener('click', () => {
+      const value = button.dataset.contentValue;
+      content.value = content.value === value ? '' : value;
+      render();
+    });
+  }
+  function updateSidebar() {
+    categoryMenu.open = wideLayout.matches;
+    contentMenu.open = wideLayout.matches;
+  }
+  wideLayout.addEventListener('change', updateSidebar);
+  categoryMenu.addEventListener('click', event => {
+    if (!wideLayout.matches && event.target.closest('a') &&
+        !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
+      categoryMenu.open = false;
+    }
+  });
   byId('reset').addEventListener('click', reset);
   emptyAction.addEventListener('click', () => {
     if (onlyPins && pins.size === 0) {
@@ -2996,6 +3095,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
     download('nuottiresurssit-valinta.csv', 'text/csv;charset=utf-8', '\uFEFF' + rows.join('\r\n'));
   });
 
+  updateSidebar();
   render();
   document.documentElement.classList.add('js');
 })();

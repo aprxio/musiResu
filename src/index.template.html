@@ -37,10 +37,6 @@
         <summary>Lisäsuodattimet</summary>
         <div class="filter-grid advanced-grid">
           <div class="field">
-            <label for="content">Sisältö</label>
-            <select id="content">@@OPTIONS_CONTENT@@</select>
-          </div>
-          <div class="field">
             <label for="access">Saatavuus</label>
             <select id="access">@@OPTIONS_ACCESS@@</select>
           </div>
@@ -73,27 +69,54 @@
       </div>
     </div>
     <noscript><p>Voit selata lähteitä ja avata lisätiedot. Haku, suosikit ja vienti vaativat JavaScriptin.</p></noscript>
-    <div class="toolbar js-only">
-      <span class="result-count" id="result-count" role="status">@@RESOURCE_COUNT@@ lähdettä</span>
-      <div class="toolbar-actions">
-        <button aria-pressed="false" class="button" id="only-pins" type="button">Vain suosikit</button>
-        <button aria-pressed="false" class="button" id="compact" type="button">Tiivis näkymä</button>
-        <details class="export-menu">
-          <summary class="button">Vie tulokset</summary>
-          <div class="export-options">
-            <button type="button" id="export-json">JSON</button>
-            <button type="button" id="export-csv">CSV</button>
-          </div>
+    <div class="catalog-layout">
+      <aside class="catalog-sidebar" aria-label="Hakemiston aihealueet ja sisältö">
+        <details id="category-menu" class="sidebar-panel">
+          <summary><span class="desktop-category-label">Aihealueet</span><span class="mobile-category-label">Siirry aihealueeseen</span></summary>
+          <nav aria-label="Siirry aihealueeseen">
+            <ul class="category-links">
+@@CATEGORY_LINKS@@
+            </ul>
+          </nav>
         </details>
-      </div>
-    </div>
-    @@FEATURED@@
-    <div id="catalog">
-      <div class="empty" id="empty" hidden>
-        <p id="empty-message"></p>
-        <button class="button" id="empty-action" type="button">Tyhjennä rajaukset</button>
-      </div>
+        <details id="content-menu" class="sidebar-panel js-only">
+          <summary>Sisältö</summary>
+          <div class="content-shortcuts" role="group" aria-label="Sisällön pikavalinnat">
+@@CONTENT_SHORTCUTS@@
+          </div>
+          <details class="other-content">
+            <summary>Lisää sisältötyyppejä</summary>
+            <div class="field">
+              <label for="content">Sisältötyyppi</label>
+              <select id="content">@@OPTIONS_CONTENT@@</select>
+            </div>
+          </details>
+        </details>
+      </aside>
+      <div class="catalog-main">
+        <div class="toolbar js-only">
+          <span class="result-count" id="result-count" role="status">@@RESOURCE_COUNT@@ lähdettä</span>
+          <div class="toolbar-actions">
+            <button aria-pressed="false" class="button" id="only-pins" type="button">Vain suosikit</button>
+            <button aria-pressed="false" class="button" id="compact" type="button">Tiivis näkymä</button>
+            <details class="export-menu">
+              <summary class="button">Vie tulokset</summary>
+              <div class="export-options">
+                <button type="button" id="export-json">JSON</button>
+                <button type="button" id="export-csv">CSV</button>
+              </div>
+            </details>
+          </div>
+        </div>
+        @@FEATURED@@
+        <div id="catalog">
+          <div class="empty" id="empty" hidden>
+            <p id="empty-message"></p>
+            <button class="button" id="empty-action" type="button">Tyhjennä rajaukset</button>
+          </div>
 @@CATALOG@@
+        </div>
+      </div>
     </div>
 <section class="section-block" id="oikeudet">
 <h2>Käyttöoikeudet ja tarkistustila</h2>
