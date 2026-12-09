@@ -6,6 +6,8 @@ Ilmaiset ja osittain ilmaiset nuotit, lead sheetit, fakebookit, MIDI-, ABC- ja M
 
 Avaa `index.html` selaimessa. Yhden sarakkeen hakemisto toimii paikallisesti ilman palvelinta, ulkoista JavaScriptiä tai verkkoseurantaa. Linkit vaativat verkkoyhteyden. Haku, suodatus, suosikit, tiivis näkymä ja JSON/CSV-vienti toimivat selaimessa.
 
+Valitse **Vie tulokset → Kirjanmerkit (HTML)**, niin saat näkyvät lähteet selaimeen tuotavana kirjanmerkkitiedostona. Lähteet ryhmitellään aihealueittain Nuottinokkaeläin-kansioon.
+
 ## Ylläpito
 
 - `data/resources.json`: varsinainen lähderekisteri, ainoa ylläpidettävä aineisto.
