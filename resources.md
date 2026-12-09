@@ -1,6 +1,6 @@
 # Nuottinokkaeläin – resurssihakemisto
 
-Päivitetty 9.12.2026 · 128 lähdettä · 10 aihealuetta
+Päivitetty 10.12.2026 · 126 lähdettä · 10 aihealuetta
 
 ## Datasetit
 
@@ -823,26 +823,6 @@ PDF-opetusarkisto kitaran komppaukseen, äänenkuljetukseen, harmoniaan ja walki
 - [Dokumentaatio / ehdot](<https://tedgreene.com/teaching/comping.asp>)
 - **Tarkistuksen laajuus** 9.12.2026 · Lähdesivu luettu kyllä, näyte avattu kyllä, käyttötesti tehty ei. Opetusindeksi ja comping-osio avattiin. Walking Bass and Walking Chords -esimerkki avautui nelisivuisena PDF:nä. Kaikki materiaali ei ole tablatuuria. [Tarkistuksen lähde](<https://tedgreene.com/teaching/default.asp>)
 
-### [TalkingBass – Lesson Map](<https://www.talkingbass.net/lessonmap/>)
-
-Sähköbasson käytännön oppitunteja ja harjoitusmateriaalia. Tarkistettu ilmainen walking-bass-tunti käsittelee I–vi–ii–V-kiertoa kahden fraasin avulla ja tarjoaa backing-versiot tempoissa 100, 120 ja 160 BPM.
-
-- **Genret** Jazz, funk, rock
-- **Formaatit** Verkko, ääni
-- **Sisältö** soitin, säestys
-- **Saatavuus** Osin ilmainen · Sähköbasson oppitunnit ja harjoitukset
-- **Käyttöehdot** Tarkistettava · Avointa uudelleenkäyttölisenssiä ei vahvistettu. Maksuttomat tunnit ja ostettavien kurssien aineistot on käsiteltävä erikseen.
-- **Prioriteetti** P1
-- **Tarkistustila** Tarkistettu 9.12.2026
-- **Käyttötavat** Harjoittele
-- **Soittimet** Sähköbasso
-- **Resurssityypit** Oppitunnit, Harjoitustaustat
-- **Aiheet** Soittotekniikka, Improvisaatio, Groove
-- **Pääsyehdot** Ilmaisia verkkotunteja ja erillisiä maksullisia kursseja. Joitakin ilmaisia e-kirjoja jäsenalueella. Tarkistetulla tunnilla on latauslinkki harjoitusmateriaaleihin.
-- [Dokumentaatio / ehdot](<https://www.talkingbass.net/frequently-asked-questions/>)
-- [Walking bass -harjoitus ja sitä vastaavat taustat](<https://www.talkingbass.net/how-to-actually-improvise-walking-bass-with-just-2-phrases/>)
-- **Tarkistuksen laajuus** 9.12.2026 · Lähdesivu luettu kyllä, näyte avattu ei, käyttötesti tehty ei. Oppituntikartta, esimerkkitunti ja FAQ avattiin. ZIP-paketin avaaminen ei onnistunut tarkistuksessa, ja ääniä ei kuunneltu. [Tarkistuksen lähde](<https://www.talkingbass.net/lessonmap/>)
-
 ### [Free Bass Transcriptions](<https://freebasstranscriptions.com/transcriptions/>)
 
 Soul-, funk-, pop- ja rock-bassolinjoja tavallisena nuottikirjoituksena. Esimerkkinä Joe Dartin basso-osuus Fearless Flyersin kappaleessa Ace of Aces.
@@ -862,25 +842,6 @@ Soul-, funk-, pop- ja rock-bassolinjoja tavallisena nuottikirjoituksena. Esimerk
 - [Dokumentaatio / ehdot](<https://freebasstranscriptions.com/terms/>)
 - [Ace of Aces -esimerkki](<https://freebasstranscriptions.com/transcriptions/fearless-flyers-ace-of-aces/>)
 - **Tarkistuksen laajuus** 9.12.2026 · Lähdesivu luettu kyllä, näyte avattu kyllä, käyttötesti tehty ei. Indeksi, kappalesivu ja käyttöehdot avattiin. Ace of Aces -PDF avautui kolmisivuisena. Transkription nuotillista virheettömyyttä ei verrattu äänitteeseen. [Tarkistuksen lähde](<https://freebasstranscriptions.com/transcriptions/>)
-
-### [Dan Hawkins – Online Bass Courses](<https://onlinebasscourses.com/freetools/>)
-
-Sähköbasson PDF-, tab/nuotti-, backing- ja rumpulooppiharjoituksia. Tarkistettu vuoden 2026 funk-tunti rakentaa bassolinjan rumpuloopin päälle ja käsittelee 16-osarytmiä, toistoa, taukoja ja sävelvalintoja.
-
-- **Genret** funk
-- **Formaatit** PDF, Verkko, ääni
-- **Sisältö** soitin, säestys
-- **Saatavuus** Osin ilmainen · Sähköbasson oppitunnit ja taustat
-- **Käyttöehdot** Tarkistettava · Avointa uudelleenkäyttölisenssiä ei vahvistettu. Tarkistetussa PDF:ssä on julkaisijan copyright-merkintä.
-- **Prioriteetti** P1
-- **Tarkistustila** Tarkistettu 9.12.2026
-- **Käyttötavat** Harjoittele
-- **Soittimet** Sähköbasso
-- **Resurssityypit** Oppitunnit, Harjoitustaustat
-- **Aiheet** Soittotekniikka, Rytmi, Groove
-- **Pääsyehdot** Ilmaisia verkkotunteja; koontisivun lataukset kuvataan maksuttoman tilauksen kautta saataviksi. Tarkistettu yksittäisen tunnin PDF avautui julkisesti. Myös maksullisia kursseja.
-- [Dokumentaatio / ehdot](<https://onlinebasscourses.com/lessons/groove-feel-timing-bass-guitar/building-a-killer-funk-bass-line-from-a-single-drum-loop/>)
-- **Tarkistuksen laajuus** 9.12.2026 · Lähdesivu luettu kyllä, näyte avattu kyllä, käyttötesti tehty ei. Koontisivu ja funk-esimerkkitunti avattiin. Tunnin PDF avautui kaksisivuisena. Backing-/rumpulooppia ei kuunneltu eikä koko latauskokoelman saatavuutta testattu. [Tarkistuksen lähde](<https://onlinebasscourses.com/freetools/>)
 
 ### [Flutetunes](<https://www.flutetunes.com/>)
 
