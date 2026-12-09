@@ -1,0 +1,25 @@
+name: Uusi tai korjattava resurssi
+description: Ehdota lähdettä tai korjaa hakemiston tietoja
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Lähteen nimi
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: URL
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Kuvaus ja formaatit
+      description: Genre, sisältö, saatavuus ja mahdolliset latausmuodot.
+  - type: textarea
+    id: rights
+    attributes:
+      label: Käyttöehdot ja viitteet
+      description: Linkki lisenssiin tai käyttöehtoihin, jos tiedossa.

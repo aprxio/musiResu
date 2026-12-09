@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Nuotti- ja musiikkidatalähteet: lead sheetit, fakebookit, MIDI, ABC, MusicXML, säestyskokoelmat ja musiikkidatasetit.">
+  <title>Nuottinokkaeläin | Nuotti- ja musiikkiresurssit</title>
+  <style>
+@@STYLE@@
+  </style>
+</head>
+<body>
+  <a class="skip" href="#hakemisto">Siirry hakemistoon</a>
+  <header class="hero">
+    <div class="wrap">
+      <h1>Nuottinokkaeläin</h1>
+      <p>Ilmaiset ja osittain ilmaiset nuotit, säestyskokoelmat ja musiikkidata.</p>
+    </div>
+  </header>
+  <main class="wrap" id="hakemisto" tabindex="-1">
+    <div class="filters js-only" role="search" aria-label="Resurssien haku ja suodatus">
+      <div class="filter-grid">
+        <div class="field search-field">
+          <label for="query">Hae lähteitä</label>
+          <input id="query" type="search" placeholder="Esim. folk ABC tai jazz MusicXML">
+        </div>
+        <div class="field">
+          <label for="category">Aihealue</label>
+          <select id="category">@@OPTIONS_CATEGORY@@</select>
+        </div>
+        <div class="field">
+          <label for="format">Formaatti</label>
+          <select id="format">@@OPTIONS_FORMAT@@</select>
+        </div>
+      </div>
+      <details class="more-filters">
+        <summary>Lisäsuodattimet</summary>
+        <div class="filter-grid advanced-grid">
+          <div class="field">
+            <label for="content">Sisältö</label>
+            <select id="content">@@OPTIONS_CONTENT@@</select>
+          </div>
+          <div class="field">
+            <label for="access">Saatavuus</label>
+            <select id="access">@@OPTIONS_ACCESS@@</select>
+          </div>
+          <div class="field">
+            <label for="rights">Oikeustaso</label>
+            <select id="rights">@@OPTIONS_RIGHTS@@</select>
+          </div>
+          <div class="field">
+            <label for="priority">Prioriteetti</label>
+            <select id="priority">
+              <option value="">Kaikki</option>
+              <option value="1">P1 · erityisen hyödyllinen</option>
+              <option value="2">P2 · täydentävä</option>
+              <option value="3">P3 · myöhemmin tutkittava</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="verification">Tarkistustila</label>
+            <select id="verification">
+              <option value="">Kaikki</option>
+              <option value="true">Tarkistettu</option>
+              <option value="false">Tarkistettava</option>
+            </select>
+          </div>
+        </div>
+      </details>
+      <div id="active-filters" class="active-filters" role="group" aria-label="Aktiiviset rajaukset" hidden>
+        <div id="filter-chips" class="chips"></div>
+        <button id="reset" class="text-button" type="button">Tyhjennä rajaukset</button>
+      </div>
+    </div>
+    <noscript><p>Voit selata lähteitä ja avata lisätiedot. Haku, suosikit ja vienti vaativat JavaScriptin.</p></noscript>
+    <div class="toolbar js-only">
+      <span class="result-count" id="result-count" role="status">@@RESOURCE_COUNT@@ lähdettä</span>
+      <div class="toolbar-actions">
+        <button aria-pressed="false" class="button" id="only-pins" type="button">Vain suosikit</button>
+        <button aria-pressed="true" class="button" id="compact" type="button">Tiivis näkymä</button>
+        <details class="export-menu">
+          <summary class="button">Vie tulokset</summary>
+          <div class="export-options">
+            <button type="button" id="export-json">JSON</button>
+            <button type="button" id="export-csv">CSV</button>
+          </div>
+        </details>
+      </div>
+    </div>
+    @@FEATURED@@
+    <div id="catalog">
+      <div class="empty" id="empty" hidden>
+        <p id="empty-message"></p>
+        <button class="button" id="empty-action" type="button">Tyhjennä rajaukset</button>
+      </div>
+@@CATALOG@@
+    </div>
+<section class="section-block" id="oikeudet">
+<h2>Käyttöoikeudet ja tarkistustila</h2>
+<p>Ilmainen kuunneltava tai ladattava nuotti ei ole sama asia kuin avoin musiikkidata. Myös public domain -sävellyksen uudempi sovitus tai digitointi voi olla suojattu. Yhdysvaltain public domain -merkintää ei pidä tulkita automaattisesti Suomen/EU:n oikeustilaksi.</p>
+<div class="rights-info">
+<article class="panel"><h3>Neljä oikeustasoa hakemistossa</h3><ul><li><strong>Avoin:</strong> lähteellä ilmoitettu laaja avoin lupa/CC0. Tarkista silti sisältökohtaiset oikeudet.</li><li><strong>Ehdollinen:</strong> avoin osa-aineisto, attribuutio, NC/SA/ODbL, alueellinen public domain tai kohdekohtainen lisenssi.</li><li><strong>Tarkistettava:</strong> maksuton käyttö tai lataus mahdollinen, mutta uudelleenkäytön lupa ei ole varmistunut.</li><li><strong>Rajoitettu:</strong> esimerkiksi tutkimushakemus tai opetuskäyttö. Ei automaattista importointia julkiseen palveluun.</li></ul><p>Nämä luokat ovat hakemiston suuntaa-antavia luokituksia, eivät oikeudellisia arvioita yksittäisistä teoksista.</p></article>
+</div>
+<p class="subtle">Lähdekohtaiset käyttöoikeusviitteet ovat korttien yhteydessä. Kortin tarkistuspäivä kertoo, milloin lähteen sivu tai ensisijainen dokumentti avattiin tai löytyi haussa. Se ei tarkoita jokaisen tiedoston, latauslinkin tai teoksen oikeuksien tarkastusta. Muut linkit ovat jatkokartoituksen ehdokkaita.</p>
+</section>
+    <footer>
+      <p>@@RESOURCE_COUNT@@ lähdettä · @@CATEGORY_COUNT@@ aihealuetta · @@VERIFIED_COUNT@@ tarkistettu · Päivitetty @@DATE_FI@@</p>
+      <p>Hakemisto toimii paikallisesti. Lähteiden avaaminen vaatii verkkoyhteyden.</p>
+      <nav aria-label="Hakemiston linkit">
+        <a href="#hakemisto">Takaisin hakemistoon</a>
+        <a href="#oikeudet">Käyttöoikeudet</a>
+        <a href="data/resources.json">Lähderekisteri (JSON)</a>
+      </nav>
+    </footer>
+  </main>
+  <script id="catalog-data" type="application/json">@@DATA@@</script>
+  <script>
+@@SCRIPT@@
+  </script>
+</body>
+</html>
