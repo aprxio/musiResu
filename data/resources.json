@@ -3604,6 +3604,45 @@
       }
     },
     {
+      "id": "rhythm-bass",
+      "name": "Rhythm Bass",
+      "url": "https://sams.fi/rhythm_bass/",
+      "category": "Säestys & harjoittelu",
+      "genres": [
+        "soul",
+        "blues",
+        "funk"
+      ],
+      "formats": [
+        "Nuotti"
+      ],
+      "contents": [
+        "soitin"
+      ],
+      "access": "Salasanasuojattu",
+      "rights_level": "Rajoitettu",
+      "priority": 2,
+      "verified": false,
+      "scope": "Soul- ja muun rytmimusiikin bassotranskriptioita henkilökohtaiseen käyttöön",
+      "description": "Sähköbasson soul-, blues- ja funk-bassolinjoja tavallisina nuotteina.",
+      "rights": "Kokoelma on tarkoitettu henkilökohtaiseen käyttöön. Jatkokäytön oikeuksia ei ole varmistettu.",
+      "use_cases": [
+        "practice"
+      ],
+      "instruments": [
+        "electric_bass"
+      ],
+      "resource_types": [
+        "transcription_collection"
+      ],
+      "topics": [
+        "transcription",
+        "sight_reading"
+      ],
+      "access_details": "Sivusto on salasanalla suojattu.",
+      "provenance": "Käyttäjän kuvauksen mukaan kokoelma sisältää osittaisen peilin Pierre Vergerin FreeBassPart-arkistosta."
+    },
+    {
       "id": "flutetunes",
       "name": "Flutetunes",
       "url": "https://www.flutetunes.com/",

@@ -1,6 +1,6 @@
 # Nuottinokkaeläin – resurssihakemisto
 
-Päivitetty 10.12.2026 · 129 lähdettä · 10 aihealuetta
+Päivitetty 10.12.2026 · 130 lähdettä · 10 aihealuetta
 
 ## Datasetit
 
@@ -900,6 +900,24 @@ Vanhoissa kirjoituksissa on bassolinjoja, nuottikuvia ja harjoitteluvinkkejä. R
 - **Pääsyehdot** Blogi on maksuton. Osa vanhoista nuottilinkeistä voi olla vanhentunut.
 - [Ron Carterin blueslinjan analyysi](<https://bassoridiculoso.blogspot.com/2013/12/ron-carter-playing-blues-in-f-analyzed.html>)
 - **Tarkistuksen laajuus** 10.12.2026 · Lähdesivu luettu kyllä, näyte avattu ei, käyttötesti tehty ei. Etusivu ja Ron Carter -artikkeli avattiin. Artikkelin vanhaa Dropbox-nuottia ja etusivun erillistä nuottikuvaa ei saatu avattua. [Tarkistuksen lähde](<https://bassoridiculoso.blogspot.com/>)
+
+### [Rhythm Bass](<https://sams.fi/rhythm_bass/>)
+
+Sähköbasson soul-, blues- ja funk-bassolinjoja tavallisina nuotteina.
+
+- **Genret** soul, blues, funk
+- **Formaatit** Nuotti
+- **Sisältö** soitin
+- **Saatavuus** Salasanasuojattu · Soul- ja muun rytmimusiikin bassotranskriptioita henkilökohtaiseen käyttöön
+- **Käyttöehdot** Rajoitettu · Kokoelma on tarkoitettu henkilökohtaiseen käyttöön. Jatkokäytön oikeuksia ei ole varmistettu.
+- **Prioriteetti** P2
+- **Tarkistustila** Tarkistettava linkki
+- **Käyttötavat** Harjoittelu
+- **Soittimet** Sähköbasso
+- **Resurssityypit** Transkriptiokokoelma
+- **Aiheet** Transkriptio, Prima vista
+- **Pääsyehdot** Sivusto on salasanalla suojattu.
+- **Aineiston alkuperä** Käyttäjän kuvauksen mukaan kokoelma sisältää osittaisen peilin Pierre Vergerin FreeBassPart-arkistosta.
 
 ### [Flutetunes](<https://www.flutetunes.com/>)
 
