@@ -1,6 +1,6 @@
 # Nuottinokkaeläin – resurssihakemisto
 
-Päivitetty 10.12.2026 · 130 lähdettä · 10 aihealuetta
+Päivitetty 10.12.2026 · 133 lähdettä · 10 aihealuetta
 
 ## Datasetit
 
@@ -239,6 +239,71 @@ Ihmisen soittamia rumpugrooveja ja fillejä MIDI-muodossa. CSV-metadatassa on ty
 - [Dokumentaatio / ehdot](<https://magenta.withgoogle.com/datasets/groove#license>)
 - [Raakadata](<https://storage.googleapis.com/magentadata/datasets/groove/groove-v1.0.0-midionly.zip>)
 - **Lukija** [mirdata](<https://github.com/mir-dataset-loaders/mirdata>) · lukija groove\_midi · aineistoversio 1.0.0 · Dokumentoitu 9.12.2026. Ihmisen soittama MIDI ja siihen liittyvä syntetisoitu kit-ääni erotetaan sisällön alkuperää kuvailtaessa. · [Lähde](<https://mirdata.readthedocs.io/en/stable/_modules/mirdata/datasets/groove_midi.html>)
+- **Johdannaisaineisto** [MEI-GMD](<https://github.com/florento/MEI-GMD>) · aineistoversio 1.0.0-midionly · Dokumentoitu 10.12.2026. README nimeää lähdepaketin ja kuvaa MIDI-tiedostojen automaattisen muunnoksen MEI-nuotinnoksiksi. · [Lähde](<https://github.com/florento/MEI-GMD#readme>)
+
+### [Lucerne Groove Library](<https://osf.io/sfwcg/>)
+
+Aineistoon kuuluu 13 MIDI-pohjaista rakennemittaria, äänianalyysimittareita ja kuulijoiden arvioita muun muassa halusta liikkua musiikin mukana. Tutkijoiden esimerkkijaossa mikroajoitus oli tiukka (&lt; 10 ms) 42 kuviossa, keskitasoa (10–20 ms) 347 kuviossa ja väljä (&gt; 20 ms) 55 kuviossa. Jakauma antaa vertailukohdan Groovesaukon mikroajoitussäätimelle.
+
+- **Genret** pop, rock, funk
+- **Formaatit** MIDI, WAV, RPP
+- **Sisältö** soitin, Metadata, analyysi
+- **Saatavuus** Tarkistettava · 444 kahdeksan tahdin basso- ja rumpukuviota sekä mittaus- ja kuunteluaineisto
+- **Käyttöehdot** Tarkistettava · Tutkimusartikkelin lisenssi on CC BY 4.0. OSF-aineiston lisenssiä ei pystytty varmistamaan.
+- **Prioriteetti** P1
+- **Tarkistustila** Tarkistettu 10.12.2026
+- **Käyttötavat** Analyysi, Kehitys
+- **Soittimet** Sähköbasso, Rummut
+- **Resurssityypit** Aineisto
+- **Aiheet** Rytmi, Groove, Synkopointi, Arviointimittarit
+- **Pääsyehdot** Artikkeli ilmoittaa MIDI-, WAV- ja REAPER-projektitiedostot (RPP) saataville OSF:ssä. OSF-projektin tiedostot ja mahdolliset pääsyehdot jäivät tarkistamatta.
+- **Aineiston alkuperä** Bechtold ym. rekonstruoivat basson ja rumpujen yhteissoiton levytetyistä populaarimusiikkikatkelmista. Kuuntelukokeet tehtiin rekonstruoiduilla ääninäytteillä. Tutkimusartikkeli julkaistiin 5.5.2026.
+- [Dokumentaatio / ehdot](<https://link.springer.com/article/10.3758/s13428-026-02989-z>)
+- **Tarkistuksen laajuus** 10.12.2026 · Lähdesivu luettu kyllä, näyte avattu ei, käyttötesti tehty ei. Artikkelin menetelmät, mikroajoitusjakauma ja artikkelin lisenssi tarkistettiin. Menetelmäosio kuvaa 10 MIR Toolboxilla mitattua äänipiirrettä, ja tulososio raportoi 11 äänimittaria. OSF-sivu ei avautunut, joten tiedostoja, aineistoversiota ja aineiston lisenssiä ei tarkistettu. [Tarkistuksen lähde](<https://link.springer.com/article/10.3758/s13428-026-02989-z>)
+
+### [MEI-GMD](<https://github.com/florento/MEI-GMD>)
+
+Rumpukuvioiden ja fillien automaattiset nuotinnokset soveltuvat rytmirakenteen tarkasteluun ja selainnuotinnoksen kokeiluun Veroviolla. Projekti merkitsee epäonnistuneen tahdin punaisella koko tahdin tauolla.
+
+- **Formaatit** MEI, MIDI, PDF
+- **Sisältö** soitin, rakenne
+- **Saatavuus** Massalataus · Groove MIDI Datasetin 1.0.0-midionly-paketista nuotinnettu rumpuaineisto
+- **Käyttöehdot** Käyttöehdoin · MEI-GMD-repositoriossa on CC0 1.0 -merkintä. Alkuperäisen Groove MIDI Datasetin CC BY 4.0 -attribuutio on huomioitava jatkokäytössä.
+- **Prioriteetti** P1
+- **Tarkistustila** Tarkistettu 10.12.2026
+- **Käyttötavat** Harjoittelu, Analyysi, Kehitys
+- **Soittimet** Rummut
+- **Resurssityypit** Aineisto, Transkriptiokokoelma
+- **Aiheet** Rytmi, Groove, Nuotinnus, Transkriptio
+- **Pääsyehdot** GitHubin main-haarassa on nuotinnoksia ja niitä vastaavia lähde-MIDI-tiedostoja. Tarkistettu nuottiesimerkki ilmoittaa formaattiversioksi MEI 5.0+basic.
+- **Aineiston alkuperä** Ihmisen soittamien GMD-rumpuraitojen MIDI muunnettiin nuotinnoksiksi qparse/TSM-työkalulla. Alkuperäiset MIDI-tapahtumat tarjoavat vertailukohdan esityksen ajoitukselle.
+- [Dokumentaatio / ehdot](<https://github.com/florento/MEI-GMD#readme>)
+- [Jazz-swing-kuvio MIDI-, MEI- ja PDF-muodossa](<https://github.com/florento/MEI-GMD/tree/main/D10S1_001>)
+- [Lähdeaineiston CC BY 4.0 -lisenssi](<https://magenta.withgoogle.com/datasets/groove#license>)
+- **Tarkistuksen laajuus** 10.12.2026 · Lähdesivu luettu kyllä, näyte avattu kyllä, käyttötesti tehty ei. README, repositorion lisenssimerkintä, lähdeaineiston lisenssi ja yksittäinen Agostini-nuotinnoksen MEI-tiedosto tarkistettiin. Muunnosta tai Verovio-renderöintiä ei ajettu. [Tarkistuksen lähde](<https://github.com/florento/MEI-GMD#readme>)
+- **Lähdeaineisto** [Groove MIDI Dataset](<https://magenta.withgoogle.com/datasets/groove>) · aineistoversio 1.0.0-midionly · Dokumentoitu 10.12.2026. README nimeää lähdepaketin ja kuvaa MIDI-tiedostojen automaattisen muunnoksen MEI-nuotinnoksiksi. · [Lähde](<https://github.com/florento/MEI-GMD#readme>)
+
+### [MAST Rhythm Dataset](<https://zenodo.org/records/7243752>)
+
+Kokelaiden rytmisuorituksia ja raadin vertailusuorituksia automaattisen arvioinnin kehittämiseen. Versio 1.0 sisältää äänitteet ja tiedostonimiin kirjatut hyväksytty–hylätty-arviot. Versio 1.1 lisää kolmen arvioijan neliportaiset arviot erillisinä tekstitiedostoina.
+
+- **Formaatit** M4A, ZIP, TXT
+- **Sisältö** Metadata, analyysi
+- **Saatavuus** Massalataus · 3 721 äänitiedostoa, 40 rytmikuviota, vertailusuorituksia ja arvioita
+- **Käyttöehdot** Käyttöehdoin · Zenodo merkitsee sekä äänitteet (v1.0) että annotaatiot (v1.1) CC BY 4.0 -lisenssillä. Nimeä lähde jatkokäytössä.
+- **Prioriteetti** P2
+- **Tarkistustila** Tarkistettu 10.12.2026
+- **Käyttötavat** Analyysi, Kehitys
+- **Soittimet** Soittimesta riippumaton
+- **Resurssityypit** Aineisto
+- **Aiheet** Rytmi, Annotointi, Arviointimittarit
+- **Pääsyehdot** Zenodo v1.1 (24.10.2022) sisältää annotaatiot. Äänitteiden M4A-paketti on Zenodossa versiossa 1.0 (1.4.2019).
+- **Aineiston alkuperä** Baysalin ja Bozkurtin aineiston äänitteet on poimittu Turkin konservatorioiden pääsykokeista vuosilta 2015–2016. Kokeissa kokelaat toistivat raadin soittamia rytmikuvioita.
+- [Dokumentaatio / ehdot](<https://zenodo.org/records/7243752#rights>)
+- [Raakadata](<https://zenodo.org/records/2620357/files/MAST_rhy_m4a.zip?download=1>)
+- [Versio 1.0 – äänitteet ja alkuperäiset julkaisutiedot](<https://zenodo.org/records/2620357>)
+- [Versio 1.1 – arviointitiedoston esikatselu](<https://zenodo.org/records/7243752/preview/annotator1.txt?include_deleted=0>)
+- **Tarkistuksen laajuus** 10.12.2026 · Lähdesivu luettu kyllä, näyte avattu kyllä, käyttötesti tehty ei. Molemmat Zenodon versiot ja niiden lisenssimerkinnät tarkistettiin. Yhden annotaatiotiedoston esikatselu avattiin. Äänitepakettia ei ladattu eikä arviointimenetelmää testattu. [Tarkistuksen lähde](<https://zenodo.org/records/7243752>)
 
 ### [GuitarSet](<https://zenodo.org/records/3371780>)
 

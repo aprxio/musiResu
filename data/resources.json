@@ -612,6 +612,201 @@
       ]
     },
     {
+      "id": "lucerne-groove-library",
+      "name": "Lucerne Groove Library",
+      "url": "https://osf.io/sfwcg/",
+      "category": "Datasetit",
+      "genres": [
+        "pop",
+        "rock",
+        "funk"
+      ],
+      "formats": [
+        "MIDI",
+        "WAV",
+        "RPP"
+      ],
+      "contents": [
+        "soitin",
+        "Metadata",
+        "analyysi"
+      ],
+      "access": "Tarkistettava",
+      "rights_level": "Tarkistettava",
+      "priority": 1,
+      "verified": true,
+      "scope": "444 kahdeksan tahdin basso- ja rumpukuviota sekä mittaus- ja kuunteluaineisto",
+      "description": "Aineistoon kuuluu 13 MIDI-pohjaista rakennemittaria, äänianalyysimittareita ja kuulijoiden arvioita muun muassa halusta liikkua musiikin mukana. Tutkijoiden esimerkkijaossa mikroajoitus oli tiukka (< 10 ms) 42 kuviossa, keskitasoa (10–20 ms) 347 kuviossa ja väljä (> 20 ms) 55 kuviossa. Jakauma antaa vertailukohdan Groovesaukon mikroajoitussäätimelle.",
+      "rights": "Tutkimusartikkelin lisenssi on CC BY 4.0. OSF-aineiston lisenssiä ei pystytty varmistamaan.",
+      "reference_url": "https://link.springer.com/article/10.3758/s13428-026-02989-z",
+      "checked_at": "2026-12-10",
+      "use_cases": [
+        "analysis",
+        "development"
+      ],
+      "instruments": [
+        "electric_bass",
+        "drums"
+      ],
+      "resource_types": [
+        "dataset"
+      ],
+      "topics": [
+        "rhythm",
+        "groove",
+        "syncopation",
+        "evaluation"
+      ],
+      "access_details": "Artikkeli ilmoittaa MIDI-, WAV- ja REAPER-projektitiedostot (RPP) saataville OSF:ssä. OSF-projektin tiedostot ja mahdolliset pääsyehdot jäivät tarkistamatta.",
+      "provenance": "Bechtold ym. rekonstruoivat basson ja rumpujen yhteissoiton levytetyistä populaarimusiikkikatkelmista. Kuuntelukokeet tehtiin rekonstruoiduilla ääninäytteillä. Tutkimusartikkeli julkaistiin 5.5.2026.",
+      "verification": {
+        "page_reviewed": true,
+        "sample_opened": false,
+        "runtime_tested": false,
+        "limitations_fi": "Artikkelin menetelmät, mikroajoitusjakauma ja artikkelin lisenssi tarkistettiin. Menetelmäosio kuvaa 10 MIR Toolboxilla mitattua äänipiirrettä, ja tulososio raportoi 11 äänimittaria. OSF-sivu ei avautunut, joten tiedostoja, aineistoversiota ja aineiston lisenssiä ei tarkistettu.",
+        "method": "primary_source_review",
+        "source_url": "https://link.springer.com/article/10.3758/s13428-026-02989-z",
+        "checked_at": "2026-12-10"
+      }
+    },
+    {
+      "id": "mei-gmd",
+      "name": "MEI-GMD",
+      "url": "https://github.com/florento/MEI-GMD",
+      "category": "Datasetit",
+      "genres": [],
+      "formats": [
+        "MEI",
+        "MIDI",
+        "PDF"
+      ],
+      "contents": [
+        "soitin",
+        "rakenne"
+      ],
+      "access": "Massalataus",
+      "rights_level": "Ehdollinen",
+      "priority": 1,
+      "verified": true,
+      "scope": "Groove MIDI Datasetin 1.0.0-midionly-paketista nuotinnettu rumpuaineisto",
+      "description": "Rumpukuvioiden ja fillien automaattiset nuotinnokset soveltuvat rytmirakenteen tarkasteluun ja selainnuotinnoksen kokeiluun Veroviolla. Projekti merkitsee epäonnistuneen tahdin punaisella koko tahdin tauolla.",
+      "rights": "MEI-GMD-repositoriossa on CC0 1.0 -merkintä. Alkuperäisen Groove MIDI Datasetin CC BY 4.0 -attribuutio on huomioitava jatkokäytössä.",
+      "reference_url": "https://github.com/florento/MEI-GMD#readme",
+      "checked_at": "2026-12-10",
+      "use_cases": [
+        "practice",
+        "analysis",
+        "development"
+      ],
+      "instruments": [
+        "drums"
+      ],
+      "resource_types": [
+        "dataset",
+        "transcription_collection"
+      ],
+      "topics": [
+        "rhythm",
+        "groove",
+        "notation",
+        "transcription"
+      ],
+      "access_details": "GitHubin main-haarassa on nuotinnoksia ja niitä vastaavia lähde-MIDI-tiedostoja. Tarkistettu nuottiesimerkki ilmoittaa formaattiversioksi MEI 5.0+basic.",
+      "provenance": "Ihmisen soittamien GMD-rumpuraitojen MIDI muunnettiin nuotinnoksiksi qparse/TSM-työkalulla. Alkuperäiset MIDI-tapahtumat tarjoavat vertailukohdan esityksen ajoitukselle.",
+      "links": [
+        {
+          "url": "https://github.com/florento/MEI-GMD/tree/main/D10S1_001",
+          "label": "Jazz-swing-kuvio MIDI-, MEI- ja PDF-muodossa"
+        },
+        {
+          "url": "https://magenta.withgoogle.com/datasets/groove#license",
+          "label": "Lähdeaineiston CC BY 4.0 -lisenssi"
+        }
+      ],
+      "verification": {
+        "page_reviewed": true,
+        "sample_opened": true,
+        "runtime_tested": false,
+        "limitations_fi": "README, repositorion lisenssimerkintä, lähdeaineiston lisenssi ja yksittäinen Agostini-nuotinnoksen MEI-tiedosto tarkistettiin. Muunnosta tai Verovio-renderöintiä ei ajettu.",
+        "method": "primary_source_review",
+        "source_url": "https://github.com/florento/MEI-GMD#readme",
+        "checked_at": "2026-12-10"
+      },
+      "relations": [
+        {
+          "type": "derived_from",
+          "target_id": "groove-midi-dataset",
+          "dataset_version": "1.0.0-midionly",
+          "evidence_url": "https://github.com/florento/MEI-GMD#readme",
+          "verification_level": "documented",
+          "notes_fi": "README nimeää lähdepaketin ja kuvaa MIDI-tiedostojen automaattisen muunnoksen MEI-nuotinnoksiksi.",
+          "checked_at": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "id": "mast-rhythm-dataset",
+      "name": "MAST Rhythm Dataset",
+      "url": "https://zenodo.org/records/7243752",
+      "category": "Datasetit",
+      "genres": [],
+      "formats": [
+        "M4A",
+        "ZIP",
+        "TXT"
+      ],
+      "contents": [
+        "Metadata",
+        "analyysi"
+      ],
+      "access": "Massalataus",
+      "rights_level": "Ehdollinen",
+      "priority": 2,
+      "verified": true,
+      "scope": "3 721 äänitiedostoa, 40 rytmikuviota, vertailusuorituksia ja arvioita",
+      "description": "Kokelaiden rytmisuorituksia ja raadin vertailusuorituksia automaattisen arvioinnin kehittämiseen. Versio 1.0 sisältää äänitteet ja tiedostonimiin kirjatut hyväksytty–hylätty-arviot. Versio 1.1 lisää kolmen arvioijan neliportaiset arviot erillisinä tekstitiedostoina.",
+      "rights": "Zenodo merkitsee sekä äänitteet (v1.0) että annotaatiot (v1.1) CC BY 4.0 -lisenssillä. Nimeä lähde jatkokäytössä.",
+      "reference_url": "https://zenodo.org/records/7243752#rights",
+      "checked_at": "2026-12-10",
+      "data_url": "https://zenodo.org/records/2620357/files/MAST_rhy_m4a.zip?download=1",
+      "use_cases": [
+        "analysis",
+        "development"
+      ],
+      "instruments": [
+        "instrument_independent"
+      ],
+      "resource_types": [
+        "dataset"
+      ],
+      "topics": [
+        "rhythm",
+        "annotation",
+        "evaluation"
+      ],
+      "access_details": "Zenodo v1.1 (24.10.2022) sisältää annotaatiot. Äänitteiden M4A-paketti on Zenodossa versiossa 1.0 (1.4.2019).",
+      "provenance": "Baysalin ja Bozkurtin aineiston äänitteet on poimittu Turkin konservatorioiden pääsykokeista vuosilta 2015–2016. Kokeissa kokelaat toistivat raadin soittamia rytmikuvioita.",
+      "links": [
+        {
+          "url": "https://zenodo.org/records/2620357",
+          "label": "Versio 1.0 – äänitteet ja alkuperäiset julkaisutiedot"
+        },
+        {
+          "url": "https://zenodo.org/records/7243752/preview/annotator1.txt?include_deleted=0",
+          "label": "Versio 1.1 – arviointitiedoston esikatselu"
+        }
+      ],
+      "verification": {
+        "page_reviewed": true,
+        "sample_opened": true,
+        "runtime_tested": false,
+        "limitations_fi": "Molemmat Zenodon versiot ja niiden lisenssimerkinnät tarkistettiin. Yhden annotaatiotiedoston esikatselu avattiin. Äänitepakettia ei ladattu eikä arviointimenetelmää testattu.",
+        "method": "primary_source_review",
+        "source_url": "https://zenodo.org/records/7243752",
+        "checked_at": "2026-12-10"
+      }
+    },
+    {
       "id": "guitarset",
       "name": "GuitarSet",
       "url": "https://zenodo.org/records/3371780",
