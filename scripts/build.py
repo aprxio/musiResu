@@ -23,8 +23,8 @@ FACETS = {
 }
 LABELS = {
     'use_cases': {
-        'practice': 'Harjoittele', 'ensemble': 'Soita bändissä',
-        'analysis': 'Analysoi', 'development': 'Kehitä',
+        'practice': 'Harjoittelu', 'ensemble': 'Yhteissoitto',
+        'analysis': 'Analyysi', 'development': 'Kehitys',
     },
     'instruments': {
         'recorder': 'Nokkahuilu', 'recorder_alto': 'Alttonokkahuilu',
@@ -57,6 +57,8 @@ LABELS = {
         'voice_leading': 'Äänenkuljetus',
     },
 }
+RIGHTS_LABELS = {'Ehdollinen': 'Käyttöehdoin'}
+COMBINED_USE_CASE_LABEL = 'Analyysi tai kehitys'
 METADATA_LABELS = {
     'use_cases': 'Käyttötavat', 'instruments': 'Soittimet',
     'resource_types': 'Resurssityypit', 'topics': 'Aiheet',
@@ -302,6 +304,7 @@ def card(resource, relations):
     metadata = ''.join(f'\n        <dt>{esc(label)}</dt><dd>{esc(value)}</dd>'
                        for label, value in rows.items())
     use_case_meta = f'\n    <span><strong>Käyttötavat</strong> <span class="use-case-meta">{esc(uses)}</span></span>' if uses else ''
+    rights_level = resource['rights_level']
     verification = ''
     if info := resource.get('verification'):
         source = link(info['source_url'], 'Tarkistuksen lähde')
@@ -324,7 +327,7 @@ def card(resource, relations):
   </div>
   <div class="resource-meta">
     <span><strong>Saatavuus</strong> {esc(resource['access'])}</span>
-    <span><strong>Käyttöoikeus</strong> {esc(resource['rights_level'])}</span>
+    <span><strong>Käyttöoikeus</strong> {esc(RIGHTS_LABELS.get(rights_level, rights_level))}</span>
     <span class="status">{status}</span>{use_case_meta}
   </div>
   <details class="resource-details" open>
@@ -408,9 +411,17 @@ def build(doc):
         section_ids.add(section_id)
         name = esc(category)
         count = len(group)
-        category_links.append(
-            f'<li><a href="#{quote(section_id)}">{name}<span class="nav-count">{count}</span></a></li>'
-        )
+        links = '\n'.join(f'<li data-resource-link="{esc(resource["id"])}">{link(resource["url"], resource["name"])}</li>'
+                          for resource in group)
+        category_links.append(f'''<li data-category="{esc(section_id)}">
+  <details class="link-category">
+    <summary>{name} <span class="nav-count">{count}</span></summary>
+    <a class="category-jump" href="#{quote(section_id)}">Siirry aihealueeseen</a>
+    <ul class="resource-links">
+{links}
+    </ul>
+  </details>
+</li>''')
         cards = '\n'.join(card(resource, related[resource['id']]) for resource in group)
         sections.append(f'''<section class="resource-section">
   <div class="section-heading"><h2 id="{esc(section_id)}" tabindex="-1">{name}</h2><span class="count">{count} lähdettä</span></div>
@@ -433,13 +444,14 @@ def build(doc):
         'DATE_FI': format_date(doc['updated_at']),
         'FEATURED': featured_section,
         'CATEGORY_LINKS': '\n'.join(category_links),
+        'CONDITIONAL_RIGHTS_LABEL': esc(RIGHTS_LABELS['Ehdollinen']),
         'CATALOG': '\n'.join(sections),
         'STYLE': (source / 'styles.css').read_text(encoding='utf-8'),
         'SCRIPT': (source / 'catalog.js').read_text(encoding='utf-8'),
         'DATA': json.dumps(embedded, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c'),
     }
     for control, field in FACETS.items():
-        labels = LABELS.get(field, {})
+        labels = RIGHTS_LABELS if field == 'rights_level' else LABELS.get(field, {})
         values = list(groups) if control == 'category' else sorted(
             {value for resource in data for value in facet_values(resource, field)},
             key=lambda value: labels.get(value, value).casefold(),
@@ -447,13 +459,14 @@ def build(doc):
         options = ''.join(f'<option value="{esc(value)}">{esc(labels.get(value, value))}</option>' for value in values)
         replacements[f'OPTIONS_{control.upper().replace("-", "_")}'] = '<option value="">Kaikki</option>' + options
         if control == 'use-case':
+            shortcuts = [('practice', labels['practice']), ('ensemble', labels['ensemble']),
+                         ('analysis-development', COMBINED_USE_CASE_LABEL)]
             replacements['USE_CASE_SHORTCUTS'] = '\n'.join(
-                f'<button type="button" class="button" aria-pressed="false" data-use-case="{value}">{label}</button>'
-                for value, label in [('practice', 'Harjoittele'), ('ensemble', 'Soita bändissä'),
-                                     ('analysis-development', 'Analysoi &amp; kehitä')]
+                f'<button type="button" class="button" aria-pressed="false" data-use-case="{value}">{esc(label)}</button>'
+                for value, label in shortcuts
             ) if values else ''
             if 'analysis' in values or 'development' in values:
-                union_option = '<option value="analysis-development">Analyysi tai kehitys</option>'
+                union_option = f'<option value="analysis-development">{esc(COMBINED_USE_CASE_LABEL)}</option>'
                 replacements['OPTIONS_USE_CASE'] += union_option
         if control == 'content':
             replacements['CONTENT_SHORTCUTS'] = '\n'.join(
@@ -498,9 +511,11 @@ def build_markdown(doc):
             access = markdown_text(resource['access'])
             scope = markdown_text(resource['scope'])
             rights = markdown_text(resource['rights'])
+            rights_level = resource['rights_level']
+            rights_label = markdown_text(RIGHTS_LABELS.get(rights_level, rights_level))
             lines.extend((
                 f'- **Saatavuus** {access} · {scope}',
-                f'- **Käyttöehdot** {resource["rights_level"]} · {rights}',
+                f'- **Käyttöehdot** {rights_label} · {rights}',
                 f'- **Prioriteetti** P{resource["priority"]}',
             ))
             status = f'Tarkistettu {format_date(resource["checked_at"])}' if resource['verified'] else 'Tarkistettava linkki'

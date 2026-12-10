@@ -12,10 +12,10 @@ Valmiita yksiäänisiä lead sheetejä, sointumerkit ja metatietokanta. Tärkein
 - **Formaatit** MusicXML, MXL, SQLite, TXT, CSV
 - **Sisältö** Melodia, Soinnut, Metadata, sanoitus
 - **Saatavuus** Massalataus · EWLD:n PD-osajoukko
-- **Käyttöehdot** Ehdollinen · Nuotit ja sanat tarkoitettu public domain -aineistoksi; osa metadataa CC BY-NC 3.0, osa CC0, muu MIT. Tarkista teoskohtaisesti.
+- **Käyttöehdot** Käyttöehdoin · Nuotit ja sanat tarkoitettu public domain -aineistoksi; osa metadataa CC BY-NC 3.0, osa CC0, muu MIT. Tarkista teoskohtaisesti.
 - **Prioriteetti** P1
 - **Tarkistustila** Tarkistettu 9.12.2026
-- **Käyttötavat** Harjoittele, Soita bändissä, Analysoi, Kehitä
+- **Käyttötavat** Harjoittelu, Yhteissoitto, Analyysi, Kehitys
 - **Resurssityypit** Aineisto, Lead sheet -kokoelma
 - **Aiheet** Soinnut, Ohjelmisto
 - [Dokumentaatio / ehdot](<https://github.com/00sapo/OpenEWLD#licenses>)
@@ -41,10 +41,10 @@ Yhtenäistetty harmoninen aineisto 18 lähteestä; sopii progressiohakuun, soint
 - **Formaatit** JAMS, RDF, CSV
 - **Sisältö** Soinnut, Metadata, rakenne
 - **Saatavuus** Massalataus · 20 086 JAMS-tiedostoa (v1.0)
-- **Käyttöehdot** Ehdollinen · Valtaosa CC BY 4.0; JAAH, CASD ja Mozart Piano Sonata CC BY-NC-SA 4.0. Säilytä alikokoelman lisenssi.
+- **Käyttöehdot** Käyttöehdoin · Valtaosa CC BY 4.0; JAAH, CASD ja Mozart Piano Sonata CC BY-NC-SA 4.0. Säilytä alikokoelman lisenssi.
 - **Prioriteetti** P1
 - **Tarkistustila** Tarkistettu 9.12.2026
-- **Käyttötavat** Analysoi, Kehitä
+- **Käyttötavat** Analyysi, Kehitys
 - **Resurssityypit** Aineisto
 - **Aiheet** Annotointi, Harmonia, Soinnut
 - [Dokumentaatio / ehdot](<https://github.com/smashub/choco>)
@@ -70,10 +70,10 @@ Suurikokoinen MIDI-korpus; sisältää virheellisiä tiedostoja, epävarmoja nim
 - **Formaatit** MIDI, JSON, HDF5
 - **Sisältö** Melodia, säestys, Metadata
 - **Saatavuus** Massalataus · 176 581 MIDIä; 45 129 kohdistettua
-- **Käyttöehdot** Ehdollinen · Kokoelma CC BY 4.0; yksittäisten transkriptioiden ja sävellysten oikeudet eivät automaattisesti selviä sillä.
+- **Käyttöehdot** Käyttöehdoin · Kokoelma CC BY 4.0; yksittäisten transkriptioiden ja sävellysten oikeudet eivät automaattisesti selviä sillä.
 - **Prioriteetti** P2
 - **Tarkistustila** Tarkistettu 9.12.2026
-- **Käyttötavat** Analysoi, Kehitä
+- **Käyttötavat** Analyysi, Kehitys
 - **Resurssityypit** Aineisto
 - **Aiheet** Kohdistus
 - [Slakh-projektisivu](<https://www.slakh.com/>)
@@ -100,10 +100,10 @@ Jazzsoolojen fraasit, ajoitus ja harmoniakonteksti. Ei ensisijaisesti teemojen n
 - **Formaatit** SQLite, MIDI
 - **Sisältö** Soolo, Soinnut, Metadata
 - **Saatavuus** Massalataus · 456 soolotranskriptiota (v2.1)
-- **Käyttöehdot** Ehdollinen · Tietokanta ODbL; huomioi attribuutio ja johdettujen tietokantojen ehdot sekä teosoikeudet.
+- **Käyttöehdot** Käyttöehdoin · Tietokanta ODbL; huomioi attribuutio ja johdettujen tietokantojen ehdot sekä teosoikeudet.
 - **Prioriteetti** P2
 - **Tarkistustila** Tarkistettu 9.12.2026
-- **Käyttötavat** Analysoi, Kehitä
+- **Käyttötavat** Analyysi, Kehitys
 - **Resurssityypit** Aineisto, Transkriptiokokoelma
 - **Aiheet** Transkriptio, Improvisaatio
 - [Dokumentaatio / ehdot](<https://jazzomat.hfm-weimar.de/dbformat/dboverview.html>)
@@ -153,10 +153,10 @@ Roomalaisnumeroin analysoitua tonaalista musiikkia; hyvä funktionaalisen analyy
 - **Formaatit** RomanText, Metadata
 - **Sisältö** Soinnut, Metadata
 - **Saatavuus** Massalataus · Useita harmonia-alikorpuksia
-- **Käyttöehdot** Ehdollinen · Tarkista kunkin osakorpuksen lisenssi.
+- **Käyttöehdot** Käyttöehdoin · Tarkista kunkin osakorpuksen lisenssi.
 - **Prioriteetti** P2
 - **Tarkistustila** Tarkistettava linkki
-- **Käyttötavat** Analysoi, Kehitä
+- **Käyttötavat** Analyysi, Kehitys
 - **Resurssityypit** Aineisto
 - **Aiheet** Harmonia
 
@@ -168,7 +168,7 @@ Weimar Jazz Database -johdannainen; valmis tahtikohtainen harmoniadata ilman nuo
 - **Formaatit** CSV, JSON
 - **Sisältö** Soinnut, rakenne, Metadata
 - **Saatavuus** Massalataus · 93 sointukarttaa
-- **Käyttöehdot** Ehdollinen · ODbL 1.0; attribuutio ja share-alike tietokannalle.
+- **Käyttöehdot** Käyttöehdoin · ODbL 1.0; attribuutio ja share-alike tietokannalle.
 - **Prioriteetti** P2
 - **Tarkistustila** Tarkistettu 9.12.2026
 
@@ -193,10 +193,10 @@ Brasilialaisen choron sointumerkit, kestot, paikalliset sävellajit, fraasit ja 
 - **Formaatit** CSV, ZIP
 - **Sisältö** Soinnut, rakenne, analyysi
 - **Saatavuus** Massalataus · Koottu CSV ja kappalekohtaiset transkriptiot
-- **Käyttöehdot** Ehdollinen · Linkitetty Zenodo-versio v1.3.3 on CC BY-NC-SA 4.0. Alkuperäisen Zenodo-tietueen 8229125 lisenssimerkintä on CC BY-SA 4.0. Tarkista ehdot käytettävästä versiosta.
+- **Käyttöehdot** Käyttöehdoin · Linkitetty Zenodo-versio v1.3.3 on CC BY-NC-SA 4.0. Alkuperäisen Zenodo-tietueen 8229125 lisenssimerkintä on CC BY-SA 4.0. Tarkista ehdot käytettävästä versiosta.
 - **Prioriteetti** P1
 - **Tarkistustila** Tarkistettu 9.12.2026
-- **Käyttötavat** Analysoi, Kehitä
+- **Käyttötavat** Analyysi, Kehitys
 - **Resurssityypit** Aineisto
 - **Aiheet** Harmonia, Soinnut
 - [Dokumentaatio / ehdot](<https://zenodo.org/records/21219604>)
@@ -211,10 +211,10 @@ Jazzstandardien soinnut sekä niiden tahti- ja iskupaikat. JSON-tiedostossa on a
 - **Formaatit** JSON
 - **Sisältö** Soinnut, rakenne, analyysi
 - **Saatavuus** Massalataus · iReal Pro -sointujaksot ja hierarkkiset harmoniapuut
-- **Käyttöehdot** Ehdollinen · GitHubin aineistolisenssi on CC BY-NC-SA 4.0. Zenodon artikkeli (tietue 4245406) on erikseen CC BY 4.0.
+- **Käyttöehdot** Käyttöehdoin · GitHubin aineistolisenssi on CC BY-NC-SA 4.0. Zenodon artikkeli (tietue 4245406) on erikseen CC BY 4.0.
 - **Prioriteetti** P1
 - **Tarkistustila** Tarkistettu 9.12.2026
-- **Käyttötavat** Analysoi, Kehitä
+- **Käyttötavat** Analyysi, Kehitys
 - **Resurssityypit** Aineisto
 - **Aiheet** Harmonia, Soinnut
 - [Dokumentaatio / ehdot](<https://github.com/DCMLab/JazzHarmonyTreebank/blob/master/LICENSE.md>)
@@ -228,10 +228,10 @@ Ihmisen soittamia rumpugrooveja ja fillejä MIDI-muodossa. CSV-metadatassa on ty
 - **Formaatit** MIDI, CSV, ZIP, ääni, WAV
 - **Sisältö** soitin, säestys, Metadata
 - **Saatavuus** Massalataus · 1 150 MIDI-tiedostoa, noin 13,6 tuntia
-- **Käyttöehdot** Ehdollinen · Google julkaisee aineiston CC BY 4.0 -lisenssillä. Nimeä lähde jatkokäytössä.
+- **Käyttöehdot** Käyttöehdoin · Google julkaisee aineiston CC BY 4.0 -lisenssillä. Nimeä lähde jatkokäytössä.
 - **Prioriteetti** P1
 - **Tarkistustila** Tarkistettu 9.12.2026
-- **Käyttötavat** Analysoi, Kehitä, Harjoittele
+- **Käyttötavat** Analyysi, Kehitys, Harjoittelu
 - **Soittimet** Rummut
 - **Resurssityypit** Aineisto
 - **Aiheet** Rytmi, Groove
@@ -248,10 +248,10 @@ JAMS-annotaatioissa on aikakohdistettuja sävelkorkeuksia, kieliä ja nauhoja, s
 - **Formaatit** JAMS, ZIP, ääni
 - **Sisältö** soitin, Melodia, Soinnut, Metadata
 - **Saatavuus** Massalataus · Akustisen kitaran äänitykset ja erillinen annotaatiopaketti
-- **Käyttöehdot** Ehdollinen · Zenodon aineistoversion 1.1.0 lisenssi on CC BY 4.0. Tietue luettelee myös tunnettuja annotaatiovirheitä.
+- **Käyttöehdot** Käyttöehdoin · Zenodon aineistoversion 1.1.0 lisenssi on CC BY 4.0. Tietue luettelee myös tunnettuja annotaatiovirheitä.
 - **Prioriteetti** P1
 - **Tarkistustila** Tarkistettu 9.12.2026
-- **Käyttötavat** Analysoi, Kehitä
+- **Käyttötavat** Analyysi, Kehitys
 - **Soittimet** Kitara
 - **Resurssityypit** Aineisto
 - **Aiheet** Annotointi, Kohdistus, Soinnut, Soittotekniikka
@@ -268,10 +268,10 @@ Soolojazzpianon automaattiset MIDI-transkriptiot kahdella transkriptiomallilla. 
 - **Formaatit** MIDI, ZIP, transkriptio
 - **Sisältö** soitin, Soolo
 - **Saatavuus** Massalataus · 2 777 soolojazzpianoesitystä, kaksi MIDI-pakettia
-- **Käyttöehdot** Ehdollinen · Zenodon MIDI-aineisto on CC BY-NC 4.0. Lähtöäänitteiden ja sävellysten oikeudet tarkistetaan erikseen.
+- **Käyttöehdot** Käyttöehdoin · Zenodon MIDI-aineisto on CC BY-NC 4.0. Lähtöäänitteiden ja sävellysten oikeudet tarkistetaan erikseen.
 - **Prioriteetti** P2
 - **Tarkistustila** Tarkistettu 9.12.2026
-- **Käyttötavat** Analysoi, Kehitä
+- **Käyttötavat** Analyysi, Kehitys
 - **Soittimet** Piano
 - **Resurssityypit** Aineisto
 - **Aiheet** Transkriptio
@@ -289,7 +289,7 @@ Guitar Pro -tabulatuurien ja tokenijonojen kaksisuuntainen muunnin. Repossa on G
 - **Käyttöehdot** Rajoitettu · Muuntimen ohjelmakoodilla on MIT-lisenssi. Varsinaisen aineiston käyttöehdot selvitetään pääsyä pyydettäessä.
 - **Prioriteetti** P2
 - **Tarkistustila** Tarkistettu 9.12.2026
-- **Käyttötavat** Analysoi, Kehitä
+- **Käyttötavat** Analyysi, Kehitys
 - **Soittimet** Kitara
 - **Resurssityypit** Aineisto, Sovellus
 - **Aiheet** Nuotinnus, Transkriptio
@@ -303,10 +303,10 @@ Slakh2100-aineiston ensimmäiset 20 kappaletta: erilliset synteettiset soitinrai
 - **Formaatit** MIDI, WAV, TAR.GZ
 - **Sisältö** soitin, Metadata
 - **Saatavuus** Massalataus · 20 kappaletta, audio 16 kHz
-- **Käyttöehdot** Ehdollinen · Zenodon julkaisema aineisto: CC BY 4.0. Nimeä lähde.
+- **Käyttöehdot** Käyttöehdoin · Zenodon julkaisema aineisto: CC BY 4.0. Nimeä lähde.
 - **Prioriteetti** P1
 - **Tarkistustila** Tarkistettu 9.12.2026
-- **Käyttötavat** Analysoi, Kehitä
+- **Käyttötavat** Analyysi, Kehitys
 - **Soittimet** Basso (tarkentamaton), Rummut, Elektroniset soittimet, Kitara, Piano
 - **Resurssityypit** Aineisto
 - **Aiheet** Kohdistus, Soitinerottelu, Transkriptio
@@ -325,10 +325,10 @@ Lakh MIDI v0.1:stä tuotettu moniraitainen synteettinen audio- ja MIDI-aineisto.
 - **Formaatit** MIDI, FLAC, TAR.GZ
 - **Sisältö** soitin, Metadata
 - **Saatavuus** Massalataus · 2 100 alkuperäistä kappaletta, reduxissa 1 710 käytettävää kappaletta
-- **Käyttöehdot** Ehdollinen · Aineisto: CC BY 4.0.
+- **Käyttöehdot** Käyttöehdoin · Aineisto: CC BY 4.0.
 - **Prioriteetti** P2
 - **Tarkistustila** Tarkistettu 9.12.2026
-- **Käyttötavat** Analysoi, Kehitä
+- **Käyttötavat** Analyysi, Kehitys
 - **Soittimet** Basso (tarkentamaton), Rummut, Elektroniset soittimet, Kitara, Piano
 - **Resurssityypit** Aineisto
 - **Aiheet** Kohdistus, Soitinerottelu, Transkriptio
@@ -348,10 +348,10 @@ Lakh MIDI v0.1:stä tuotettu moniraitainen synteettinen audio- ja MIDI-aineisto.
 - **Formaatit** WAV, JSON, ZIP
 - **Sisältö** soitin, Metadata, analyysi
 - **Saatavuus** Massalataus · 9 455 looppia ja erillinen annotaatiopaketti
-- **Käyttöehdot** Ehdollinen · Zenodon julkaisutietueessa on CC BY 4.0 -merkintä. Äänitteiden Creative Commons -lisenssit ovat loop-kohtaisia ja ne on kirjattu FSL10K-paketin metadata.json-tiedostoon.
+- **Käyttöehdot** Käyttöehdoin · Zenodon julkaisutietueessa on CC BY 4.0 -merkintä. Äänitteiden Creative Commons -lisenssit ovat loop-kohtaisia ja ne on kirjattu FSL10K-paketin metadata.json-tiedostoon.
 - **Prioriteetti** P1
 - **Tarkistustila** Tarkistettu 9.12.2026
-- **Käyttötavat** Analysoi, Kehitä
+- **Käyttötavat** Analyysi, Kehitys
 - **Soittimet** Basso (tarkentamaton), Rummut, Elektroniset soittimet, Kitara
 - **Resurssityypit** Aineisto
 - **Aiheet** Rytmi, Groove, Annotointi
@@ -373,7 +373,7 @@ Lakh MIDI v0.1:stä tuotettu moniraitainen synteettinen audio- ja MIDI-aineisto.
 - **Käyttöehdot** Rajoitettu · Aineisto on CC BY-NC-ND 4.0: nimeäminen, ei-kaupallisuus ja muunnelmien jakamisrajoitus.
 - **Prioriteetti** P2
 - **Tarkistustila** Tarkistettu 9.12.2026
-- **Käyttötavat** Analysoi, Kehitä
+- **Käyttötavat** Analyysi, Kehitys
 - **Soittimet** Sähköbasso
 - **Resurssityypit** Aineisto
 - **Aiheet** Soittotekniikka, Annotointi, Transkriptio
@@ -394,7 +394,7 @@ Jazzbassolinjojen tutkimusaineisto, jossa on esitykseen kohdistettuja nuotinnoks
 - **Käyttöehdot** Rajoitettu · Omat rajatut ehdot: vain ei-kaupallinen tutkimus, henkilö- ja tutkimusryhmäkohtainen ei-siirrettävä lupa. Aineistoa tai sen toisintamisen mahdollistavaa dataa ei saa julkaista tai jakaa kolmansille ilman kirjallista lupaa. Zenodo-tietueessa on lisäksi CC BY 4.0 -merkintä. Julkaisijan ilmoittamat ehdot ovat ristiriidassa, joten varmista käyttöoikeus aineiston ylläpitäjältä.
 - **Prioriteetti** P2
 - **Tarkistustila** Tarkistettu 9.12.2026
-- **Käyttötavat** Analysoi, Kehitä
+- **Käyttötavat** Analyysi, Kehitys
 - **Soittimet** Basso (tarkentamaton)
 - **Resurssityypit** Aineisto
 - **Aiheet** Kohdistus, Transkriptio
@@ -416,7 +416,7 @@ Jazzteemojen, soolojen ja vaihtoehtoisten nuottien yhteisöarkisto. Hyvä kappal
 - **Käyttöehdot** Tarkistettava · Ilmainen opetuskäyttöön tarkoitettu arkisto; ei osoitus uudelleenjulkaisuluvasta.
 - **Prioriteetti** P2
 - **Tarkistustila** Tarkistettu 9.12.2026
-- **Käyttötavat** Harjoittele, Soita bändissä
+- **Käyttötavat** Harjoittelu, Yhteissoitto
 - **Resurssityypit** Lead sheet -kokoelma
 - **Aiheet** Ohjelmisto
 
@@ -443,7 +443,7 @@ Ilmaisia standardeja, selaimessa transponointi, kuuntelu ja kuvana tallentaminen
 - **Käyttöehdot** Tarkistettava · Palvelun ilmainen käyttö ei anna yleistä bulk- tai uudelleenjakeluoikeutta.
 - **Prioriteetti** P2
 - **Tarkistustila** Tarkistettu 9.12.2026
-- **Käyttötavat** Harjoittele, Soita bändissä
+- **Käyttötavat** Harjoittelu, Yhteissoitto
 - **Resurssityypit** Lead sheet -kokoelma
 - **Aiheet** Ohjelmisto
 
@@ -455,7 +455,7 @@ Varhaisia jazzstandardeja ja uusia lead sheet -nuotinnoksia; hyvä PD-lähtöain
 - **Formaatit** Lead sheet
 - **Sisältö** Melodia, Soinnut
 - **Saatavuus** Yksittäislataus · 52 kappaletta tarkistushetkellä
-- **Käyttöehdot** Ehdollinen · Public domain Yhdysvalloissa; Suomen/EU:n suoja-aika voi olla eri. Tarkista tekijät ja sovitus.
+- **Käyttöehdot** Käyttöehdoin · Public domain Yhdysvalloissa; Suomen/EU:n suoja-aika voi olla eri. Tarkista tekijät ja sovitus.
 - **Prioriteetti** P1
 - **Tarkistustila** Tarkistettu 9.12.2026
 
@@ -467,7 +467,7 @@ Perinteisten joululaulujen jazzharmonisointeja C-, Bb-, Eb- ja bassoavaimelle. M
 - **Formaatit** PDF, MuseScore, ZIP
 - **Sisältö** Melodia, Soinnut
 - **Saatavuus** Massalataus · Kokonainen fakebook
-- **Käyttöehdot** Ehdollinen · Sovituskokoelma CC BY-NC-SA 4.0; tarkista sävellysoikeudet Suomessa.
+- **Käyttöehdot** Käyttöehdoin · Sovituskokoelma CC BY-NC-SA 4.0; tarkista sävellysoikeudet Suomessa.
 - **Prioriteetti** P1
 - **Tarkistustila** Tarkistettu 9.12.2026
 
@@ -495,7 +495,7 @@ Italialaisten jazzartistien originaalisävellysten lead sheetit, joissa on teema
 - **Käyttöehdot** Tarkistettava · ADEIDJ:n kirja on maksuton ladata. Julkaisusivun mukaan kustantajat omistavat sävellysten oikeudet ja teokset on otettu kirjaan luvalla. Yleistä uudelleenkäyttölisenssiä ei ilmoiteta.
 - **Prioriteetti** P1
 - **Tarkistustila** Tarkistettu 9.12.2026
-- **Käyttötavat** Harjoittele, Soita bändissä
+- **Käyttötavat** Harjoittelu, Yhteissoitto
 - **Resurssityypit** Lead sheet -kokoelma
 - **Aiheet** Ohjelmisto
 - **Pääsyehdot** Kirja on ladattavissa maksutta ilman sähköpostiosoitetta.
@@ -511,10 +511,10 @@ Uusia melodioita jazzstandardien harmonioiden pohjalta. Julkaisijan indeksoidust
 - **Formaatit** PDF, Lead sheet
 - **Sisältö** Melodia, Soinnut
 - **Saatavuus** Yksittäislataus · Teoskohtaisia jazz-lead sheetejä
-- **Käyttöehdot** Ehdollinen · Teokset lisensoidaan tekijäkohtaisesti. Esimerkki-PDF:n merkintä on CC BY-SA 4.0. Info-sivun erillinen CC BY-SA 4.0 -merkintä koskee sivuston omaa sisältöä.
+- **Käyttöehdot** Käyttöehdoin · Teokset lisensoidaan tekijäkohtaisesti. Esimerkki-PDF:n merkintä on CC BY-SA 4.0. Info-sivun erillinen CC BY-SA 4.0 -merkintä koskee sivuston omaa sisältöä.
 - **Prioriteetti** P2
 - **Tarkistustila** Tarkistettu 9.12.2026
-- **Käyttötavat** Harjoittele, Soita bändissä
+- **Käyttötavat** Harjoittelu, Yhteissoitto
 - **Resurssityypit** Lead sheet -kokoelma
 - **Aiheet** Harmonia, Ohjelmisto
 - [Dokumentaatio / ehdot](<https://contrafact.altervista.org/info.php>)
@@ -531,7 +531,7 @@ UNT:n Jazz Studies -yhtyeiden käyttämiä partituureja ja stemmoja 1960-luvun l
 - **Käyttöehdot** Tarkistettava · Katso käyttöehdot ja oikeudet kunkin kohteen omista tiedoista. Kokoelman kattavaa uudelleenkäyttölupaa tai yhteistä PDF-latausta ei varmistettu.
 - **Prioriteetti** P2
 - **Tarkistustila** Tarkistettu 9.12.2026
-- **Käyttötavat** Soita bändissä, Analysoi
+- **Käyttötavat** Yhteissoitto, Analyysi
 - **Soittimet** Big band
 - **Resurssityypit** Partituurit ja stemmat
 - **Aiheet** Ohjelmisto
@@ -545,10 +545,10 @@ Säveltäjän oma kokoelma lead sheetejä, partituureja, stemmoja ja kuunteluesi
 - **Formaatit** PDF, Lead sheet, ääni
 - **Sisältö** Melodia, Soinnut, Partituuri, soitin
 - **Saatavuus** Yksittäislataus · Sävellykset ja yhtyenootit kappaleittain
-- **Käyttöehdot** Ehdollinen · Tekijä sallii musiikkinsa maksuttoman käytön ja pyytää esitykset ilmoitettavaksi käyttäjän tekijänoikeusjärjestölle. Yleistä avointa uudelleenjakelu- tai muokkauslisenssiä ei varmistettu.
+- **Käyttöehdot** Käyttöehdoin · Tekijä sallii musiikkinsa maksuttoman käytön ja pyytää esitykset ilmoitettavaksi käyttäjän tekijänoikeusjärjestölle. Yleistä avointa uudelleenjakelu- tai muokkauslisenssiä ei varmistettu.
 - **Prioriteetti** P1
 - **Tarkistustila** Tarkistettu 9.12.2026
-- **Käyttötavat** Soita bändissä, Harjoittele, Analysoi
+- **Käyttötavat** Yhteissoitto, Harjoittelu, Analyysi
 - **Soittimet** Basso (tarkentamaton), Rummut, Kitara, Piano, Saksofoni, Pasuuna, Trumpetti, Laulu
 - **Resurssityypit** Lead sheet -kokoelma, Partituurit ja stemmat
 - **Aiheet** Ohjelmisto, Yhtyeharjoittelu
@@ -566,7 +566,7 @@ Don Sicklerin palvelu tarjoaa jazzin lead sheetejä, transkriptioita, sovituksia
 - **Käyttöehdot** Rajoitettu · Julkaisijan kaupallista nuotti- ja äänisisältöä. Yleistä avointa lisenssiä tai uudelleenjakeluoikeutta ei varmistettu.
 - **Prioriteetti** P1
 - **Tarkistustila** Tarkistettu 9.12.2026
-- **Käyttötavat** Soita bändissä, Harjoittele, Analysoi
+- **Käyttötavat** Yhteissoitto, Harjoittelu, Analyysi
 - **Soittimet** Basso (tarkentamaton), Rummut, Kitara, Piano, Saksofoni, Trumpetti, Laulu
 - **Resurssityypit** Lead sheet -kokoelma, Transkriptiokokoelma, Harjoitustaustat
 - **Aiheet** Ohjelmisto, Transkriptio
@@ -585,7 +585,7 @@ Buster Birchin kahdeksan originaalisävellyksen joustavat bändisovitukset. Tarj
 - **Käyttöehdot** Tarkistettava · Tekijä tarjoaa sovitukset maksutta kirjautuneille. Yleistä avointa uudelleenjakelu- tai aineistolisenssiä ei varmistettu.
 - **Prioriteetti** P1
 - **Tarkistustila** Tarkistettu 9.12.2026
-- **Käyttötavat** Soita bändissä, Harjoittele
+- **Käyttötavat** Yhteissoitto, Harjoittelu
 - **Soittimet** Sekakokoonpano, Rytmisektio
 - **Resurssityypit** Partituurit ja stemmat
 - **Aiheet** Yhtyeharjoittelu, Ohjelmisto
@@ -603,7 +603,7 @@ Tekijän omia combo-, lead sheet- ja suurempia sovituksia. Starting Now tarjoaa 
 - **Käyttöehdot** Tarkistettava · Tekijän julkaisema nuottikatalogi. Maksuttomuudesta tai muokattavasta tiedostomuodosta ei päätellä avointa lisenssiä; yleistä uudelleenjakelulupaa ei varmistettu.
 - **Prioriteetti** P2
 - **Tarkistustila** Tarkistettu 9.12.2026
-- **Käyttötavat** Soita bändissä, Harjoittele, Analysoi
+- **Käyttötavat** Yhteissoitto, Harjoittelu, Analyysi
 - **Soittimet** Basso (tarkentamaton), Rummut, Kitara, Piano, Saksofoni, Pasuuna, Trumpetti
 - **Resurssityypit** Lead sheet -kokoelma, Partituurit ja stemmat
 - **Aiheet** Yhtyeharjoittelu, Ohjelmisto
@@ -623,7 +623,7 @@ Cross-Fade- ja Neutral Zone -teosten sivut yhdistävät säveltäjän oman harmo
 - **Käyttöehdot** Tarkistettava · Tekijän julkaisemaa opetuksellista sisältöä. Yleistä avointa lisenssiä ei varmistettu.
 - **Prioriteetti** P2
 - **Tarkistustila** Tarkistettu 9.12.2026
-- **Käyttötavat** Soita bändissä, Analysoi
+- **Käyttötavat** Yhteissoitto, Analyysi
 - **Soittimet** Basso (tarkentamaton), Rummut, Sekakokoonpano, Saksofoni
 - **Resurssityypit** Tietolähde
 - **Aiheet** Rytmi, Harmonia, Yhtyeharjoittelu
@@ -642,10 +642,10 @@ Lead sheet -pohjainen improvisaatio ja tyylisäestys. Repo sisältää esimerkke
 - **Formaatit** LS, MIDI
 - **Sisältö** Melodia, Soinnut, säestys
 - **Saatavuus** Massalataus · Ohjelma ja esimerkkikokoelma
-- **Käyttöehdot** Ehdollinen · Ohjelman lisenssi ja kappale-esimerkkien oikeudet erikseen.
+- **Käyttöehdot** Käyttöehdoin · Ohjelman lisenssi ja kappale-esimerkkien oikeudet erikseen.
 - **Prioriteetti** P1
 - **Tarkistustila** Tarkistettava linkki
-- **Käyttötavat** Harjoittele, Analysoi, Kehitä
+- **Käyttötavat** Harjoittelu, Analyysi, Kehitys
 - **Resurssityypit** Sovellus
 - **Aiheet** Improvisaatio, Harmonia
 - [Dokumentaatio / ehdot](<https://www.cs.hmc.edu/~keller/jazz/improvisor/>)
@@ -661,7 +661,7 @@ Essential Playlists tuo satoja kappaleita kerralla. Ei nuottimelodiaa. iReal-sov
 - **Käyttöehdot** Tarkistettava · Ilmaiset käyttäjäjaot; lisenssiä bulk-jatkokäytölle ei oleteta.
 - **Prioriteetti** P1
 - **Tarkistustila** Tarkistettu 9.12.2026
-- **Käyttötavat** Harjoittele, Soita bändissä
+- **Käyttötavat** Harjoittelu, Yhteissoitto
 - **Resurssityypit** Tietolähde
 - **Aiheet** Komppaus, Soinnut
 - [Dokumentaatio / ehdot](<https://www.irealpro.com/forums>)
@@ -677,7 +677,7 @@ Valmiita iReal-pohjaisia kappalekokoelmia sekä artistikohtaisia settejä. Hyvä
 - **Käyttöehdot** Tarkistettava · Ohjelmiston avoimuus ei koske automaattisesti jaettujen kappaleiden oikeuksia.
 - **Prioriteetti** P1
 - **Tarkistustila** Tarkistettu 9.12.2026
-- **Käyttötavat** Harjoittele, Soita bändissä
+- **Käyttötavat** Harjoittelu, Yhteissoitto
 - **Resurssityypit** Harjoitustaustat
 - **Aiheet** Komppaus
 - [Dokumentaatio / ehdot](<https://www.jjazzlab.org/>)
@@ -715,10 +715,10 @@ Nokkahuiluyhtyeen partituureja ja stemmoja sekä synteettisiä Sibelius-harjoitu
 - **Formaatit** Nuotti, MP3
 - **Sisältö** Partituuri, soitin, säestys
 - **Saatavuus** Yksittäislataus · Nuotit ja Sibelius-taustat teoksittain
-- **Käyttöehdot** Ehdollinen · Sivuston mukaan teokset ovat tekijänoikeuden ulkopuolella tai mukana elävien säveltäjien luvalla. Tarkista kunkin edition oikeudet käyttötarkoituksesi ja maasi mukaan.
+- **Käyttöehdot** Käyttöehdoin · Sivuston mukaan teokset ovat tekijänoikeuden ulkopuolella tai mukana elävien säveltäjien luvalla. Tarkista kunkin edition oikeudet käyttötarkoituksesi ja maasi mukaan.
 - **Prioriteetti** P1
 - **Tarkistustila** Tarkistettu 9.12.2026
-- **Käyttötavat** Harjoittele, Soita bändissä
+- **Käyttötavat** Harjoittelu, Yhteissoitto
 - **Soittimet** Nokkahuilu, Alttonokkahuilu, Bassonokkahuilu, Sopraanonokkahuilu, Tenorinokkahuilu
 - **Resurssityypit** Partituurit ja stemmat, Harjoitustaustat
 - **Aiheet** Yhtyeharjoittelu, Ohjelmisto
@@ -738,7 +738,7 @@ Nokkahuilukonsortin nuotteja ja selainmikseri oman stemman mykistämiseen. Sivus
 - **Käyttöehdot** Tarkistettava · Avointa uudelleenkäyttölisenssiä ei vahvistettu. Maksuton esimerkki ei tarkoita lupaa nuottien uudelleenjulkaisuun tai dataset-käyttöön.
 - **Prioriteetti** P1
 - **Tarkistustila** Tarkistettu 9.12.2026
-- **Käyttötavat** Harjoittele, Soita bändissä
+- **Käyttötavat** Harjoittelu, Yhteissoitto
 - **Soittimet** Nokkahuilu
 - **Resurssityypit** Partituurit ja stemmat, Harjoitustaustat
 - **Aiheet** Yhtyeharjoittelu, Prima vista
@@ -758,7 +758,7 @@ Vanhan musiikin MIDI-harjoitustiedostoja ja nuottilinkkejä. Alton konkreettinen
 - **Käyttöehdot** Tarkistettava · Kokoelman avointa lisenssiä ei vahvistettu. MIDI-tiedostojen ja erikseen linkitettyjen nuottieditioiden oikeudet on tarkistettava erikseen.
 - **Prioriteetti** P1
 - **Tarkistustila** Tarkistettu 9.12.2026
-- **Käyttötavat** Harjoittele, Soita bändissä
+- **Käyttötavat** Harjoittelu, Yhteissoitto
 - **Soittimet** Nokkahuilu, Alttonokkahuilu, Viola da gamba
 - **Resurssityypit** Harjoitustaustat
 - **Aiheet** Yhtyeharjoittelu, Ohjelmisto
@@ -777,7 +777,7 @@ Nokkahuilun PDF-nuotit ja stemmat, vaikeustasot, kokoonpanot sekä play-along-ve
 - **Käyttöehdot** Rajoitettu · Jäsenyys antaa sivun ilmoittaman käyttömahdollisuuden, mutta avointa lisenssiä tai lupaa aineiston uudelleenjakamiseen ei vahvistettu.
 - **Prioriteetti** P2
 - **Tarkistustila** Tarkistettu 9.12.2026
-- **Käyttötavat** Harjoittele, Soita bändissä
+- **Käyttötavat** Harjoittelu, Yhteissoitto
 - **Soittimet** Nokkahuilu, Alttonokkahuilu, Bassonokkahuilu, Sopraanonokkahuilu, Tenorinokkahuilu
 - **Resurssityypit** Nuottikirjasto, Harjoitustaustat
 - **Aiheet** Yhtyeharjoittelu, Ohjelmisto
@@ -796,7 +796,7 @@ Käytännön jazz-funk-komppausta: synkopoituja rytmejä, kolmisävelisiä voici
 - **Käyttöehdot** Tarkistettava · Avointa uudelleenkäyttölisenssiä ei vahvistettu. Julkinen verkkotunti ei sellaisenaan osoita lupaa aineiston uudelleenjulkaisuun tai dataset-käyttöön.
 - **Prioriteetti** P1
 - **Tarkistustila** Tarkistettu 9.12.2026
-- **Käyttötavat** Harjoittele
+- **Käyttötavat** Harjoittelu
 - **Soittimet** Sähkökitara, Kitara
 - **Resurssityypit** Oppitunnit
 - **Aiheet** Komppaus, Synkopointi, Groove, Soittotekniikka
@@ -815,7 +815,7 @@ PDF-opetusarkisto kitaran komppaukseen, äänenkuljetukseen, harmoniaan ja walki
 - **Käyttöehdot** Tarkistettava · Avointa uudelleenjulkaisulisenssiä ei vahvistettu. Osa sovituksista perustuu muiden sävellyksiin, joiden oikeudet on huomioitava erikseen.
 - **Prioriteetti** P1
 - **Tarkistustila** Tarkistettu 9.12.2026
-- **Käyttötavat** Harjoittele
+- **Käyttötavat** Harjoittelu
 - **Soittimet** Sähkökitara, Kitara
 - **Resurssityypit** Oppitunnit, Harjoituskokoelma
 - **Aiheet** Komppaus, Äänenkuljetus, Harmonia
@@ -834,7 +834,7 @@ Soul-, funk-, pop- ja rock-bassolinjoja tavallisena nuottikirjoituksena. Esimerk
 - **Käyttöehdot** Rajoitettu · Ehdot sallivat henkilökohtaisen harjoittelun ja sivuille linkittämisen. Uudelleenjulkaisu, muualle lataaminen ja myynti on kielletty. Sävellysten oikeudet ovat erillisiä.
 - **Prioriteetti** P1
 - **Tarkistustila** Tarkistettu 9.12.2026
-- **Käyttötavat** Harjoittele
+- **Käyttötavat** Harjoittelu
 - **Soittimet** Sähköbasso
 - **Resurssityypit** Transkriptiokokoelma
 - **Aiheet** Transkriptio, Prima vista
@@ -854,7 +854,7 @@ Poikkihuilun nuotteja, asteikkoja, arpeggioita, moodeja ja duettoja. Teossivuill
 - **Käyttöehdot** Rajoitettu · Käyttöehdot sallivat linkittämisen HTML-sivuille. PDF-, kuva- ja äänitiedostojen suoralinkitykseen tarvitaan lupa. Tarkista aineistokohtaiset oikeudet.
 - **Prioriteetti** P2
 - **Tarkistustila** Tarkistettu 9.12.2026
-- **Käyttötavat** Harjoittele, Soita bändissä
+- **Käyttötavat** Harjoittelu, Yhteissoitto
 - **Soittimet** Poikkihuilu
 - **Resurssityypit** Nuottikirjasto, Harjoituskokoelma
 - **Aiheet** Asteikot, Soittotekniikka, Prima vista, Ohjelmisto
@@ -874,7 +874,7 @@ Time Check on rytmisen ajoituksen selainharjoitus. Line for Lyons sisältää Ma
 - **Käyttöehdot** Rajoitettu · Time Checkin avointa ohjelmistolisenssiä ei varmistettu. Moniraidat on lisensoitu henkilökohtaiseen harjoitteluun ja opetukseen. Julkinen esittäminen, jakaminen, kaupallinen käyttö ja uudelleenlataus on kielletty.
 - **Prioriteetti** P2
 - **Tarkistustila** Tarkistettu 9.12.2026
-- **Käyttötavat** Harjoittele, Analysoi
+- **Käyttötavat** Harjoittelu, Analyysi
 - **Soittimet** Sekakokoonpano
 - **Resurssityypit** Sovellus, Aineisto
 - **Aiheet** Rytmi, Groove
@@ -991,7 +991,7 @@ Erillinen raakadatavarasto sävelmille ja asetuksille; vahva tunniste- ja variaa
 - **Formaatit** ABC, CSV, JSON
 - **Sisältö** Melodia, Metadata
 - **Saatavuus** Massalataus · Yhteisön sävelmäversiot
-- **Käyttöehdot** Ehdollinen · ODbL + nimenomainen LLM-käytön kielto (rajattu saavutettavuuspoikkeus). Pidä poissa LLM/RAG-polusta ilman erillistä lupaa.
+- **Käyttöehdot** Käyttöehdoin · ODbL + nimenomainen LLM-käytön kielto (rajattu saavutettavuuspoikkeus). Pidä poissa LLM/RAG-polusta ilman erillistä lupaa.
 - **Prioriteetti** P1
 - **Tarkistustila** Tarkistettu 9.12.2026
 - [Dokumentaatio / ehdot](<https://github.com/adactio/TheSession-data/blob/main/LICENSE.md>)
@@ -1041,7 +1041,7 @@ Nuotti, raaka ABC ja säädettävä toisto. Paul Hardy -kokoelmassa yli 700 säv
 - **Formaatit** ABC, MIDI, Verkkonuotti
 - **Sisältö** Melodia, Soinnut, soitin
 - **Saatavuus** Verkkokäyttö · Useita tunebookeja
-- **Käyttöehdot** Ehdollinen · Paul Hardy -kokoelma CC BY-NC-SA; muut kokoelmat tarkistettava erikseen.
+- **Käyttöehdot** Käyttöehdoin · Paul Hardy -kokoelma CC BY-NC-SA; muut kokoelmat tarkistettava erikseen.
 - **Prioriteetti** P1
 - **Tarkistustila** Tarkistettu 9.12.2026
 - [Dokumentaatio / ehdot](<https://www.tunesource.net/about>)
@@ -1117,7 +1117,7 @@ Svenskt visarkivin haettava kokoelma ruotsalaisia pelimannivihkoja ja muita säv
 - **Käyttöehdot** Rajoitettu · Arkisto sallii haun, lataamisen ja tulostamisen henkilökohtaiseen käyttöön. Sen mukaan digikuvien ja tietokannan oikeudet ovat Statens musikverketillä, ja julkaiseminen vaatii Svenskt visarkivin luvan.
 - **Prioriteetti** P1
 - **Tarkistustila** Tarkistettu 9.12.2026
-- **Käyttötavat** Harjoittele, Analysoi
+- **Käyttötavat** Harjoittelu, Analyysi
 - **Resurssityypit** Nuottikirjasto
 - **Aiheet** Ohjelmisto
 - [Dokumentaatio / ehdot](<https://katalog.visarkiv.se/lib/views/fmk/Default.aspx?item=182>)
@@ -1145,7 +1145,7 @@ Vanhoja laulukirjoja, nuottipainatteita ja aikakauslehtiä. OCR/OMR voi olla tar
 - **Formaatit** PDF, Kuva, Metadata
 - **Sisältö** Melodia, Partituuri, Metadata
 - **Saatavuus** Verkkokäyttö · Digitoituja julkaisuja
-- **Käyttöehdot** Ehdollinen · Kohdekohtainen saatavuus ja oikeusmerkintä.
+- **Käyttöehdot** Käyttöehdoin · Kohdekohtainen saatavuus ja oikeusmerkintä.
 - **Prioriteetti** P2
 - **Tarkistustila** Tarkistettava linkki
 
@@ -1157,7 +1157,7 @@ Arkisto- ja kirjastolähteiden yhdistäminen; Finna API metatietojen hakemiseen.
 - **Formaatit** Metadata, Kuva, PDF, API
 - **Sisältö** Metadata, Partituuri, Melodia
 - **Saatavuus** Hakemisto · Kansallinen hakupalvelu
-- **Käyttöehdot** Ehdollinen · API- ja kohdekohtaiset käyttöehdot; metatieto ja tiedosto eri oikeustasoja.
+- **Käyttöehdot** Käyttöehdoin · API- ja kohdekohtaiset käyttöehdot; metatieto ja tiedosto eri oikeustasoja.
 - **Prioriteetti** P1
 - **Tarkistustila** Tarkistettava linkki
 - [Dokumentaatio / ehdot](<https://api.finna.fi/>)
@@ -1170,7 +1170,7 @@ Julkaisuja ja nuottiaineistoja eri organisaatioilta. Kohdekohtaiset pysyvät tun
 - **Formaatit** PDF, Kuva, Metadata
 - **Sisältö** Partituuri, Metadata
 - **Saatavuus** Verkkokäyttö · Digitaalisia kokoelmia
-- **Käyttöehdot** Ehdollinen · Katso käyttöoikeusmerkintä kohteesta.
+- **Käyttöehdot** Käyttöehdoin · Katso käyttöoikeusmerkintä kohteesta.
 - **Prioriteetti** P2
 - **Tarkistustila** Tarkistettava linkki
 
@@ -1185,7 +1185,7 @@ Etsi Nuottiarkku-, pelimanni- ja opetusaineistoja; kotimaisen jam-repertuaarin l
 - **Käyttöehdot** Tarkistettava · Ehdot alkuperäisen aineiston mukaan.
 - **Prioriteetti** P1
 - **Tarkistustila** Tarkistettava linkki
-- **Käyttötavat** Harjoittele, Soita bändissä
+- **Käyttötavat** Harjoittelu, Yhteissoitto
 - **Resurssityypit** Tietolähde
 - **Aiheet** Ohjelmisto
 
@@ -1224,7 +1224,7 @@ Suomalaisen pelimannirepertuaarin nuottiarkisto. Artun polkasta on tarjolla esim
 - **Käyttöehdot** Tarkistettava · Nuotit ovat kappalekohtaisina latauslinkkeinä. Yhteistä uudelleenkäyttölisenssiä ei varmistettu.
 - **Prioriteetti** P1
 - **Tarkistustila** Tarkistettu 9.12.2026
-- **Käyttötavat** Harjoittele, Soita bändissä
+- **Käyttötavat** Harjoittelu, Yhteissoitto
 - **Soittimet** Kitara, Sekakokoonpano
 - **Resurssityypit** Nuottikirjasto
 - **Aiheet** Ohjelmisto
@@ -1242,7 +1242,7 @@ Pelimanni- ja jaminuotteja voi hakea nimellä tai selata sävellajin, tanssilaji
 - **Käyttöehdot** Tarkistettava · Nuottipankin yhteistä lisenssiä tai kaikkien nuottien tiedostomuotoa ei varmistettu. Tarkista ehdot kustakin nuotista.
 - **Prioriteetti** P1
 - **Tarkistustila** Tarkistettu 9.12.2026
-- **Käyttötavat** Harjoittele, Soita bändissä
+- **Käyttötavat** Harjoittelu, Yhteissoitto
 - **Resurssityypit** Nuottikirjasto
 - **Aiheet** Ohjelmisto
 - [Dokumentaatio / ehdot](<https://www.kamupeda.fi/linkit>)
@@ -1257,7 +1257,7 @@ Erota sävelmä ja teksti toisistaan; hyödyllinen myös uusien harmonisointien 
 - **Formaatit** Nuotti, MIDI, Metadata
 - **Sisältö** Melodia, sanoitus, Partituuri, soitin
 - **Saatavuus** Osin ilmainen · Laaja virsi- ja sävelmähakemisto
-- **Käyttöehdot** Ehdollinen · Teksti-, sävelmä- ja nuottikohtaiset oikeustiedot.
+- **Käyttöehdot** Käyttöehdoin · Teksti-, sävelmä- ja nuottikohtaiset oikeustiedot.
 - **Prioriteetti** P2
 - **Tarkistustila** Tarkistettava linkki
 
@@ -1281,7 +1281,7 @@ Useita stemmoja ja sävellyksiä, joista voi erottaa melodialinjan. Oikeusmerkin
 - **Formaatit** PDF, MIDI, nuotinnuslähde
 - **Sisältö** Partituuri, sanoitus, Melodia
 - **Saatavuus** Yksittäislataus · Laaja kuoronuottiarkisto
-- **Käyttöehdot** Ehdollinen · Tarkista CPDL-lisenssi ja tekijäkohtaiset ehdot.
+- **Käyttöehdot** Käyttöehdoin · Tarkista CPDL-lisenssi ja tekijäkohtaiset ehdot.
 - **Prioriteetti** P2
 - **Tarkistustila** Tarkistettava linkki
 
@@ -1309,7 +1309,7 @@ Moniäänisen nuotin, stemmojen ja harmonian automaattisen käsittelyn vertailuk
 - **Käyttöehdot** Avoin · Repo ilmoittaa CC0; tarkista kohdekohtaiset oikeudet.
 - **Prioriteetti** P2
 - **Tarkistustila** Tarkistettu 9.12.2026
-- **Käyttötavat** Harjoittele, Soita bändissä, Analysoi
+- **Käyttötavat** Harjoittelu, Yhteissoitto, Analyysi
 - **Resurssityypit** Partituurit ja stemmat
 - **Aiheet** Yhtyeharjoittelu
 
@@ -1321,7 +1321,7 @@ Sävellysten lähdekoodi, hyvä laadukkaan PDF:n ja MIDI:n vertailuun.
 - **Formaatit** PDF, MIDI, LilyPond
 - **Sisältö** Partituuri, Melodia, säestys
 - **Saatavuus** Yksittäislataus · Rakenteista nuottiaineistoa
-- **Käyttöehdot** Ehdollinen · Nuottikohtainen lisenssi tai public domain; tarkista lainkäyttöalue.
+- **Käyttöehdot** Käyttöehdoin · Nuottikohtainen lisenssi tai public domain; tarkista lainkäyttöalue.
 - **Prioriteetti** P1
 - **Tarkistustila** Tarkistettava linkki
 
@@ -1333,7 +1333,7 @@ Nuotteja ja äänitteitä; hyviä teostunnisteita ja instrumenttihakuja.
 - **Formaatit** PDF, Metadata
 - **Sisältö** Partituuri, Melodia
 - **Saatavuus** Osin ilmainen · Klassinen nuottikirjasto
-- **Käyttöehdot** Ehdollinen · Sivuston latausrajat ja kohteen oikeudet vaihtelevat.
+- **Käyttöehdot** Käyttöehdoin · Sivuston latausrajat ja kohteen oikeudet vaihtelevat.
 - **Prioriteetti** P2
 - **Tarkistustila** Tarkistettava linkki
 
@@ -1345,10 +1345,10 @@ Nokkahuilulle ja erilaisille yhtyeille tarkoitettu nuottiluettelo. Free-merkityt
 - **Formaatit** PDF, Nuotti
 - **Sisältö** Partituuri, soitin, sovitus
 - **Saatavuus** Osin ilmainen · Nokkahuilunuotteja eri kokoonpanoille
-- **Käyttöehdot** Ehdollinen · Dolmetsch pyytää mainitsemaan lähteen Free-merkittyjen nuottien konsertti- ja äänityskäytössä. Tarkista teoskohtaiset ehdot muuhun käyttöön. Metodin käyttöoikeudet ovat erilliset, ja sen avointa lisenssiä ei varmistettu.
+- **Käyttöehdot** Käyttöehdoin · Dolmetsch pyytää mainitsemaan lähteen Free-merkittyjen nuottien konsertti- ja äänityskäytössä. Tarkista teoskohtaiset ehdot muuhun käyttöön. Metodin käyttöoikeudet ovat erilliset, ja sen avointa lisenssiä ei varmistettu.
 - **Prioriteetti** P2
 - **Tarkistustila** Tarkistettu 9.12.2026
-- **Käyttötavat** Harjoittele, Soita bändissä
+- **Käyttötavat** Harjoittelu, Yhteissoitto
 - **Soittimet** Nokkahuilu, Alttonokkahuilu, Sopraanonokkahuilu, Bassonokkahuilu
 - **Resurssityypit** Nuottikirjasto, Partituurit ja stemmat, Oppitunnit, Harjoituskokoelma
 - **Aiheet** Yhtyeharjoittelu, Soittotekniikka, Ohjelmisto
@@ -1369,7 +1369,7 @@ Historialliset nuottipainokset, vanhat lauluvihkot ja laulukokoelmat; OMR-pilott
 - **Formaatit** PDF, Kuva, Metadata
 - **Sisältö** Partituuri, Melodia, Metadata
 - **Saatavuus** Osin ilmainen · Suuri nuottiarkisto
-- **Käyttöehdot** Ehdollinen · Tarkista teoksen, painoksen ja maan oikeustila; osa palveluista rajoitettu.
+- **Käyttöehdot** Käyttöehdoin · Tarkista teoksen, painoksen ja maan oikeustila; osa palveluista rajoitettu.
 - **Prioriteetti** P2
 - **Tarkistustila** Tarkistettava linkki
 
@@ -1381,7 +1381,7 @@ Hae song folio, community songbook, dance band album, melody edition. Käytä la
 - **Formaatit** PDF, Kuva, Metadata
 - **Sisältö** Partituuri, Melodia, Metadata
 - **Saatavuus** Verkkokäyttö · Digitoituja nuottikirjoja
-- **Käyttöehdot** Ehdollinen · Kohdekohtainen oikeustila; lainaus ei ole bulk-latauslupa.
+- **Käyttöehdot** Käyttöehdoin · Kohdekohtainen oikeustila; lainaus ei ole bulk-latauslupa.
 - **Prioriteetti** P2
 - **Tarkistustila** Tarkistettava linkki
 
@@ -1393,7 +1393,7 @@ Hae historiallisia populaarilauluja, sheet music -kokoelmia ja tekijätietoja.
 - **Formaatit** PDF, Kuva, Metadata, API
 - **Sisältö** Partituuri, Metadata
 - **Saatavuus** Verkkokäyttö · Historiallisia nuottipainoksia
-- **Käyttöehdot** Ehdollinen · Kohteiden rights advisory ja alueellinen suoja-aika.
+- **Käyttöehdot** Käyttöehdoin · Kohteiden rights advisory ja alueellinen suoja-aika.
 - **Prioriteetti** P1
 - **Tarkistustila** Tarkistettava linkki
 - [Dokumentaatio / ehdot](<https://www.loc.gov/apis/>)
@@ -1406,7 +1406,7 @@ Historiallisia populaarilauluja, kansikuvia ja nuottijulkaisuja.
 - **Formaatit** Kuva, PDF, Metadata
 - **Sisältö** Partituuri, Metadata
 - **Saatavuus** Verkkokäyttö · 1850–1920
-- **Käyttöehdot** Ehdollinen · Katso kohteen oikeusmerkintä ja digitointiehdot.
+- **Käyttöehdot** Käyttöehdoin · Katso kohteen oikeusmerkintä ja digitointiehdot.
 - **Prioriteetti** P2
 - **Tarkistustila** Tarkistettava linkki
 
@@ -1418,7 +1418,7 @@ Vanhojen songbookien ja musiikkikirjojen luettelointi ja mahdollinen kokoteksti.
 - **Formaatit** Kuva, PDF, Metadata
 - **Sisältö** Partituuri, Metadata
 - **Saatavuus** Osin ilmainen · Digitoituja kirjoja
-- **Käyttöehdot** Ehdollinen · Pääsy voi riippua sijainnista, kirjautumisesta ja oikeustilasta.
+- **Käyttöehdot** Käyttöehdoin · Pääsy voi riippua sijainnista, kirjautumisesta ja oikeustilasta.
 - **Prioriteetti** P3
 - **Tarkistustila** Tarkistettava linkki
 
@@ -1430,7 +1430,7 @@ Hyvä metatieto- ja oikeusmerkintäpalvelu; linkit alkuperäisiin kokoelmiin.
 - **Formaatit** Metadata, Kuva, IIIF, API
 - **Sisältö** Metadata, Partituuri
 - **Saatavuus** Hakemisto · Monen arkiston aineistot
-- **Käyttöehdot** Ehdollinen · Metadata ja digitaaliset objektit erillisiä oikeustasoja.
+- **Käyttöehdot** Käyttöehdoin · Metadata ja digitaaliset objektit erillisiä oikeustasoja.
 - **Prioriteetti** P2
 - **Tarkistustila** Tarkistettava linkki
 - [Dokumentaatio / ehdot](<https://pro.europeana.eu/page/apis>)
@@ -1443,7 +1443,7 @@ Ranskalaisia nuottijulkaisuja, kansanlauluja ja salonkimusiikkia.
 - **Formaatit** PDF, Kuva, IIIF, Metadata
 - **Sisältö** Partituuri, Metadata
 - **Saatavuus** Verkkokäyttö · BnF:n digikokoelma
-- **Käyttöehdot** Ehdollinen · Tarkista BnF:n ehdot ja kaupallisen uudelleenkäytön rajoitukset.
+- **Käyttöehdot** Käyttöehdoin · Tarkista BnF:n ehdot ja kaupallisen uudelleenkäytön rajoitukset.
 - **Prioriteetti** P2
 - **Tarkistustila** Tarkistettava linkki
 
@@ -1481,7 +1481,7 @@ MBID-tunnisteet, säveltäjät, teos–äänite-suhteet ja vaihtoehtoiset nimet.
 - **Formaatit** JSON, XML, dump, API
 - **Sisältö** Metadata
 - **Saatavuus** API / dump · Teokset, artistit, äänitteet
-- **Käyttöehdot** Ehdollinen · Tarkista ydindatan ja lisädatan erilliset lisenssit sekä API-rajoitukset.
+- **Käyttöehdot** Käyttöehdoin · Tarkista ydindatan ja lisädatan erilliset lisenssit sekä API-rajoitukset.
 - **Prioriteetti** P1
 - **Tarkistustila** Tarkistettava linkki
 - [Dokumentaatio / ehdot](<https://musicbrainz.org/doc/MusicBrainz_API>)
@@ -1507,7 +1507,7 @@ Erittäin hyödyllinen alkuperäisteoksen ja cover-versioiden yhdistämisessä. 
 - **Formaatit** Verkko, API
 - **Sisältö** Metadata
 - **Saatavuus** Verkkokäyttö · Teokset ja coverit
-- **Käyttöehdot** Ehdollinen · API- ja metatietolisenssi tarkistettava; EWLD:n mukana osa CC BY-NC 3.0.
+- **Käyttöehdot** Käyttöehdoin · API- ja metatietolisenssi tarkistettava; EWLD:n mukana osa CC BY-NC 3.0.
 - **Prioriteetti** P2
 - **Tarkistustila** Tarkistettava linkki
 
@@ -1519,7 +1519,7 @@ Levyjen, tyylien, artistien ja julkaisujen täydentävä metadata; ei teosnuotte
 - **Formaatit** API, dump
 - **Sisältö** Metadata
 - **Saatavuus** API / dump · Julkaisut ja artistit
-- **Käyttöehdot** Ehdollinen · Erota avoin data rajoitetuista kentistä ja noudata API-ehtoja.
+- **Käyttöehdot** Käyttöehdoin · Erota avoin data rajoitetuista kentistä ja noudata API-ehtoja.
 - **Prioriteetti** P2
 - **Tarkistustila** Tarkistettava linkki
 - [Dokumentaatio / ehdot](<https://data.discogs.com/>)
@@ -1612,10 +1612,10 @@ Maksuttomassa incipit-haussa voi etsiä melodian alulla transponoinnista riippum
 - **Formaatit** Verkko, API, JSON, XML, Metadata
 - **Sisältö** melodiahaku, Metadata
 - **Saatavuus** API / dump · Historiallisten musiikkilähteiden luettelo, melodian alkuun perustuva haku ja dataviennit
-- **Käyttöehdot** Ehdollinen · RISM:n luettelodata on CC BY 3.0 Unported. Linkitettyjen nuottikuvien käyttöehdot tarkistetaan kuvat julkaisseelta arkistolta tai kirjastolta.
+- **Käyttöehdot** Käyttöehdoin · RISM:n luettelodata on CC BY 3.0 Unported. Linkitettyjen nuottikuvien käyttöehdot tarkistetaan kuvat julkaisseelta arkistolta tai kirjastolta.
 - **Prioriteetti** P1
 - **Tarkistustila** Tarkistettu 9.12.2026
-- **Käyttötavat** Analysoi, Kehitä
+- **Käyttötavat** Analyysi, Kehitys
 - **Resurssityypit** Sovellus, Tietolähde
 - **Aiheet** Ohjelmisto
 - [Dokumentaatio / ehdot](<https://rism.online/docs/api/incipit-search/>)
@@ -1632,7 +1632,7 @@ Hae soittamalla melodia mikrofoniin tai selaimessa hakusanalla. Palvelu vertaa s
 - **Käyttöehdot** Tarkistettava · Verkkohaku on palvelun mukaan maksuton. Hakutulosten nuottien yleistä uudelleenkäyttö- tai massalatauslupaa ei varmistettu.
 - **Prioriteetti** P1
 - **Tarkistustila** Tarkistettu 9.12.2026
-- **Käyttötavat** Harjoittele, Analysoi
+- **Käyttötavat** Harjoittelu, Analyysi
 - **Resurssityypit** Sovellus
 - **Aiheet** Ohjelmisto
 - [Dokumentaatio / ehdot](<https://www.tunepal.org/tunepal/instructions.html>)
@@ -1647,7 +1647,7 @@ Python-kirjasto musiikintutkimuksen aineistojen lataamiseen, tarkistamiseen ja a
 - **Käyttöehdot** Avoin · Kirjaston koodi: BSD-3-Clause. Aineistojen omat lisenssit säilyvät erillisinä.
 - **Prioriteetti** P1
 - **Tarkistustila** Tarkistettu 9.12.2026
-- **Käyttötavat** Analysoi, Kehitä
+- **Käyttötavat** Analyysi, Kehitys
 - **Soittimet** Soittimesta riippumaton
 - **Resurssityypit** Ohjelmistokirjasto
 - **Aiheet** Annotointi
@@ -1669,7 +1669,7 @@ JSON-pohjainen musiikkiannotaatioiden tiedostomuoto ja Python-kirjasto. Säilytt
 - **Käyttöehdot** Avoin · Kirjaston koodi: ISC. Luettujen JAMS-aineistojen oikeudet eivät määräydy kirjaston lisenssistä.
 - **Prioriteetti** P1
 - **Tarkistustila** Tarkistettu 9.12.2026
-- **Käyttötavat** Analysoi, Kehitä
+- **Käyttötavat** Analyysi, Kehitys
 - **Soittimet** Soittimesta riippumaton
 - **Resurssityypit** Ohjelmistokirjasto
 - **Aiheet** Annotointi
@@ -1687,7 +1687,7 @@ Python-kirjasto musiikkianalyysin vertailumittareihin, esimerkiksi nuotti-, soin
 - **Käyttöehdot** Avoin · Kirjaston koodi: MIT.
 - **Prioriteetti** P1
 - **Tarkistustila** Tarkistettu 9.12.2026
-- **Käyttötavat** Analysoi, Kehitä
+- **Käyttötavat** Analyysi, Kehitys
 - **Soittimet** Soittimesta riippumaton
 - **Resurssityypit** Ohjelmistokirjasto
 - **Aiheet** Arviointimittarit, Annotointi, Soinnut, Rytmi
@@ -1705,7 +1705,7 @@ Python-kirjasto äänisignaalin piirteiden, sävelten alukkeiden, tempon, chroma
 - **Käyttöehdot** Avoin · Kirjaston koodi: ISC.
 - **Prioriteetti** P1
 - **Tarkistustila** Tarkistettu 9.12.2026
-- **Käyttötavat** Analysoi, Kehitä
+- **Käyttötavat** Analyysi, Kehitys
 - **Soittimet** Soittimesta riippumaton
 - **Resurssityypit** Ohjelmistokirjasto
 - **Aiheet** Rytmi, Harmonia
@@ -1723,7 +1723,7 @@ MIDI-tiedostojen lukeminen, analyysi, muokkaaminen ja kirjoittaminen Pythonissa.
 - **Käyttöehdot** Avoin · Kirjaston koodi: MIT. Käytettävän MIDI-aineiston oikeudet erikseen.
 - **Prioriteetti** P1
 - **Tarkistustila** Tarkistettu 9.12.2026
-- **Käyttötavat** Analysoi, Kehitä
+- **Käyttötavat** Analyysi, Kehitys
 - **Soittimet** Soittimesta riippumaton
 - **Resurssityypit** Ohjelmistokirjasto
 - **Aiheet** Nuotinnus
@@ -1737,10 +1737,10 @@ Symbolisen musiikin Python-työkalut sävelväleihin, transponointiin, sointuihi
 - **Formaatit** Python, MusicXML, MIDI
 - **Sisältö** analyysi, Soinnut
 - **Saatavuus** Massalataus · Symbolisen musiikin analyysi ja muokkaus
-- **Käyttöehdot** Ehdollinen · Koodi ja dokumentaatio: BSD-3-Clause. Mukana toimitettavalla korpuksella ja ulkoisilla osilla on erillisiä oikeuksia.
+- **Käyttöehdot** Käyttöehdoin · Koodi ja dokumentaatio: BSD-3-Clause. Mukana toimitettavalla korpuksella ja ulkoisilla osilla on erillisiä oikeuksia.
 - **Prioriteetti** P1
 - **Tarkistustila** Tarkistettu 9.12.2026
-- **Käyttötavat** Analysoi, Kehitä
+- **Käyttötavat** Analyysi, Kehitys
 - **Soittimet** Soittimesta riippumaton
 - **Resurssityypit** Ohjelmistokirjasto
 - **Aiheet** Nuotinnus, Harmonia, Soinnut
@@ -1758,7 +1758,7 @@ Python-kirjasto nuottien ja esitysdatan käsittelyyn. MusicXML- ja MIDI-luku ja 
 - **Käyttöehdot** Avoin · Kirjaston koodi: Apache-2.0.
 - **Prioriteetti** P2
 - **Tarkistustila** Tarkistettu 9.12.2026
-- **Käyttötavat** Analysoi, Kehitä
+- **Käyttötavat** Analyysi, Kehitys
 - **Soittimet** Soittimesta riippumaton
 - **Resurssityypit** Ohjelmistokirjasto
 - **Aiheet** Nuotinnus, Kohdistus
@@ -1776,7 +1776,7 @@ Python-kirjasto GP3-, GP4- ja GP5-tiedostojen lukemiseen, kirjoittamiseen ja muo
 - **Käyttöehdot** Avoin · Kirjaston koodi: LGPL-3.0-only.
 - **Prioriteetti** P1
 - **Tarkistustila** Tarkistettu 9.12.2026
-- **Käyttötavat** Analysoi, Kehitä
+- **Käyttötavat** Analyysi, Kehitys
 - **Soittimet** Basso (tarkentamaton), Kitara
 - **Resurssityypit** Ohjelmistokirjasto
 - **Aiheet** Nuotinnus
@@ -1792,10 +1792,10 @@ Musiikinkäsittelyn oppimateriaali, joka yhdistää käsitteet, matemaattiset se
 - **Formaatit** HTML, Jupyter Notebook
 - **Sisältö** analyysi
 - **Saatavuus** Verkkokäyttö · Fundamentals of Music Processing -oppimateriaali
-- **Käyttöehdot** Ehdollinen · Notebookien tekstit ja kuvat: CC BY-NC-SA 4.0. libfmp-koodi: MIT. Ääninäytteiden oikeudet tarkistetaan erikseen.
+- **Käyttöehdot** Käyttöehdoin · Notebookien tekstit ja kuvat: CC BY-NC-SA 4.0. libfmp-koodi: MIT. Ääninäytteiden oikeudet tarkistetaan erikseen.
 - **Prioriteetti** P1
 - **Tarkistustila** Tarkistettu 9.12.2026
-- **Käyttötavat** Analysoi, Kehitä
+- **Käyttötavat** Analyysi, Kehitys
 - **Soittimet** Soittimesta riippumaton
 - **Resurssityypit** Tietolähde
 - **Aiheet** Rytmi, Soinnut, Kohdistus
@@ -1814,7 +1814,7 @@ FMP Notebooks -materiaalin musiikinkäsittelymenetelmiä tukeva Python-kirjasto.
 - **Käyttöehdot** Avoin · Kirjaston koodi: MIT. FMP-oppimateriaalin tekstit, kuvat ja äänet eivät saa tätä lisenssiä automaattisesti.
 - **Prioriteetti** P1
 - **Tarkistustila** Tarkistettu 9.12.2026
-- **Käyttötavat** Analysoi, Kehitä
+- **Käyttötavat** Analyysi, Kehitys
 - **Soittimet** Soittimesta riippumaton
 - **Resurssityypit** Ohjelmistokirjasto
 - **Aiheet** Rytmi, Harmonia, Kohdistus
@@ -1833,7 +1833,7 @@ Windows-, macOS- ja Linux-työpöytäsovellus äänityksen, spektrogrammien, ann
 - **Käyttöehdot** Avoin · Ohjelmisto: GPL-2.0-or-later. Mahdollisilla liitännäisillä omat lisenssinsä.
 - **Prioriteetti** P1
 - **Tarkistustila** Tarkistettu 9.12.2026
-- **Käyttötavat** Harjoittele, Analysoi
+- **Käyttötavat** Harjoittelu, Analyysi
 - **Soittimet** Soittimesta riippumaton
 - **Resurssityypit** Sovellus
 - **Aiheet** Annotointi, Rytmi
@@ -1851,7 +1851,7 @@ Työkalu audion muuttamiseen alustavaksi MIDI-transkriptioksi. Tukee moniäänis
 - **Käyttöehdot** Avoin · Repositorion koodi: Apache-2.0. Syöteäänitteiden ja niiden jatkokäytön oikeudet erikseen.
 - **Prioriteetti** P2
 - **Tarkistustila** Tarkistettu 9.12.2026
-- **Käyttötavat** Analysoi, Kehitä
+- **Käyttötavat** Analyysi, Kehitys
 - **Soittimet** Soittimesta riippumaton
 - **Resurssityypit** Sovellus, Ohjelmistokirjasto
 - **Aiheet** Transkriptio
@@ -1868,7 +1868,7 @@ Freesound Loop Datasetin alkuperäinen annotointityökalu ja siihen kuuluva anal
 - **Käyttöehdot** Avoin · Koodi: Apache-2.0. Käsiteltävien Freesound-äänten lisenssit ovat loop-kohtaisia.
 - **Prioriteetti** P2
 - **Tarkistustila** Tarkistettu 9.12.2026
-- **Käyttötavat** Analysoi, Kehitä
+- **Käyttötavat** Analyysi, Kehitys
 - **Soittimet** Soittimesta riippumaton
 - **Resurssityypit** Sovellus
 - **Aiheet** Annotointi, Arviointimittarit
@@ -1884,10 +1884,10 @@ Avoin musiikinteorian oppikirja: rytmi, harmonia ja jazz. PDF-työkirja ja digit
 - **Formaatit** Verkko, PDF, MuseScore
 - **Sisältö** analyysi, Soinnut, rakenne
 - **Saatavuus** Verkkokäyttö · Musiikinteorian verkkokirja ja työkirjat
-- **Käyttöehdot** Ehdollinen · CC BY-SA 4.0, ellei osan yhteydessä ilmoiteta muuta; musiikkiesimerkkien poikkeukset tarkistettava.
+- **Käyttöehdot** Käyttöehdoin · CC BY-SA 4.0, ellei osan yhteydessä ilmoiteta muuta; musiikkiesimerkkien poikkeukset tarkistettava.
 - **Prioriteetti** P1
 - **Tarkistustila** Tarkistettu 9.12.2026
-- **Käyttötavat** Harjoittele, Analysoi
+- **Käyttötavat** Harjoittelu, Analyysi
 - **Soittimet** Soittimesta riippumaton
 - **Resurssityypit** Tietolähde, Harjoituskokoelma
 - **Aiheet** Rytmi, Harmonia, Soinnut
@@ -1906,7 +1906,7 @@ Selaimeen upotettava nuotti- ja TAB-renderöinti sekä toisto. Dokumentoitu Guit
 - **Käyttöehdot** Avoin · Dokumentoidun version kirjastolisenssi on MPL-2.0. Käytettävän julkaisuversion ehdot ja syötenuottien oikeudet tarkistetaan erikseen.
 - **Prioriteetti** P1
 - **Tarkistustila** Tarkistettu 9.12.2026
-- **Käyttötavat** Kehitä, Harjoittele
+- **Käyttötavat** Kehitys, Harjoittelu
 - **Soittimet** Sähköbasso, Sähkökitara, Kitara
 - **Resurssityypit** Ohjelmistokirjasto
 - **Aiheet** Nuotinnus, Soittotekniikka
@@ -1924,7 +1924,7 @@ Nuottien renderöinti SVG:ksi MEI-pohjalta; dokumentoituja tuonteja ovat MusicXM
 - **Käyttöehdot** Avoin · Projektin README ilmoittaa LGPL-3.0-lisenssin; nuottiaineiston oikeudet erilliset.
 - **Prioriteetti** P2
 - **Tarkistustila** Tarkistettu 9.12.2026
-- **Käyttötavat** Kehitä, Analysoi
+- **Käyttötavat** Kehitys, Analyysi
 - **Soittimet** Soittimesta riippumaton
 - **Resurssityypit** Ohjelmistokirjasto
 - **Aiheet** Nuotinnus
@@ -1942,7 +1942,7 @@ Tekstimuotoisista soinnuista ja sanoituksesta PDF-laululappuja ja laulukirjoja; 
 - **Käyttöehdot** Avoin · Artistic-2.0. Käsiteltävien sävellysten ja sanoitusten oikeudet erilliset.
 - **Prioriteetti** P2
 - **Tarkistustila** Tarkistettu 9.12.2026
-- **Käyttötavat** Kehitä, Soita bändissä, Harjoittele
+- **Käyttötavat** Kehitys, Yhteissoitto, Harjoittelu
 - **Soittimet** Kitara, Soittimesta riippumaton
 - **Resurssityypit** Sovellus
 - **Aiheet** Nuotinnus, Soinnut

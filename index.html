@@ -19,9 +19,9 @@
   --hero-ink: #f7f5eb;
   --focus: #ae6315;
   --sticky-inset: .5rem;
-  --filter-height: 0px;
+  --controls-height: 0px;
   --mobile-sidebar-height: 0px;
-  --sidebar-top: calc(var(--sticky-inset) + var(--filter-height) + .5rem);
+  --sidebar-top: calc(var(--sticky-inset) + var(--controls-height) + .5rem);
   font-family: system-ui, sans-serif;
   scroll-padding-top: calc(var(--sidebar-top) + var(--mobile-sidebar-height) + .5rem);
 }
@@ -51,15 +51,18 @@ p { margin: .5rem 0; }
   padding: .9rem;
 }
 
-.filters {
+.catalog-controls {
   position: sticky;
   top: var(--sticky-inset);
   z-index: 4;
+  margin-top: 1rem;
+  background: var(--bg);
+  box-shadow: 0 -.5rem var(--bg);
+}
+.filters {
   max-height: 45vh;
   max-height: 45dvh;
   overflow: auto;
-  margin-top: 1rem;
-  box-shadow: 0 -.5rem var(--bg);
 }
 .filter-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: .75rem; }
 .advanced-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); margin-top: .5rem; }
@@ -86,7 +89,7 @@ summary { color: var(--accent); font-weight: 650; }
   gap: .45rem .75rem;
 }
 
-.toolbar { justify-content: space-between; margin-block: .85rem; }
+.toolbar { justify-content: space-between; padding-block: .5rem; }
 .toolbar-actions { gap: .4rem; }
 .result-count, .count, .status, footer { color: var(--muted); font-size: .875rem; }
 .button, .pin, .chip, .export-options button {
@@ -124,7 +127,6 @@ button[aria-pressed="true"] { border-color: var(--accent); }
 
 .catalog-layout { display: grid; gap: .75rem; margin-top: .85rem; }
 .catalog-main { min-width: 0; }
-.catalog-main > .toolbar { margin-top: 0; }
 .catalog-sidebar {
   position: sticky;
   top: var(--sidebar-top);
@@ -142,19 +144,18 @@ button[aria-pressed="true"] { border-color: var(--accent); }
 .sidebar-panel { padding: .2rem .65rem; min-width: 0; }
 .sidebar-panel[open] { grid-column: 1 / -1; }
 .sidebar-panel > summary { min-height: 2.75rem; padding-block: .6rem; }
-.desktop-category-label { display: none; }
 .category-links { list-style: none; margin: 0 0 .45rem; padding: 0; }
-.category-links a {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: .5rem;
-  padding: .45rem .4rem;
+.link-category > summary {
+  padding: .35rem .4rem;
   border-radius: .35rem;
   font-size: .9rem;
+  overflow-wrap: anywhere;
 }
-.category-links a:hover { background: var(--soft); }
-.nav-count { flex-shrink: 0; color: var(--muted); font-variant-numeric: tabular-nums; }
+.link-category > summary:hover { background: var(--soft); }
+.nav-count { color: var(--muted); font-size: .8rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.category-jump { display: inline-block; margin: .25rem .4rem; font-size: .8rem; }
+.resource-links { margin: .15rem 0 .5rem; padding-inline-start: 1.6rem; font-size: .875rem; }
+.resource-links li + li { margin-top: .25rem; }
 .content-shortcuts { display: flex; flex-wrap: wrap; gap: .35rem; }
 .use-case-shortcuts { margin-top: .65rem; }
 .use-case-shortcuts:empty { display: none; }
@@ -188,14 +189,14 @@ button[aria-pressed="true"] { border-color: var(--accent); }
 footer { border-top: 1px solid var(--line); padding-block: .75rem; }
 
 @media (min-width: 850px) {
-  .catalog-layout { grid-template-columns: 15rem minmax(0, 1fr); align-items: start; gap: 1.25rem; }
+  .catalog-layout { grid-template-columns: minmax(0, 1fr) 15rem; align-items: start; gap: 1.25rem; }
+  .catalog-main { grid-area: 1 / 1; }
   .catalog-sidebar {
+    grid-area: 1 / 2;
     grid-template-columns: 1fr;
     max-height: calc(100vh - var(--sidebar-top) - var(--sticky-inset));
     max-height: calc(100dvh - var(--sidebar-top) - var(--sticky-inset));
   }
-  .desktop-category-label { display: inline; }
-  .mobile-category-label { display: none; }
 }
 
 @media (max-width: 849px) {
@@ -205,8 +206,20 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
 @media (max-width: 600px) {
   .filter-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .search-field, .result-count { flex-basis: 100%; grid-column: 1 / -1; }
-  .toolbar-actions { row-gap: .35rem; }
-  .export-options { right: auto; left: 0; }
+  .toolbar-actions {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: 100%;
+    gap: .35rem;
+  }
+  .toolbar-actions .button {
+    padding-inline: .3rem;
+    text-align: center;
+  }
+  .export-menu { position: static; }
+  .export-menu > summary { height: 100%; align-content: center; }
+  .export-options { min-width: min(100%, 12rem); }
 }
 
 @media (prefers-color-scheme: dark) {
@@ -242,90 +255,303 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
     </div>
   </header>
   <main class="wrap" id="hakemisto" tabindex="-1">
-    <div class="filters js-only" role="search" aria-label="Resurssien haku ja suodatus">
-      <div class="filter-grid">
-        <div class="field search-field">
-          <label for="query">Hae lähteitä</label>
-          <input id="query" type="search" placeholder="Esim. folk ABC tai jazz MusicXML">
+    <div class="catalog-controls js-only">
+      <div class="filters" role="search" aria-label="Resurssien haku ja suodatus">
+        <div class="filter-grid">
+          <div class="field search-field">
+            <label for="query">Hae lähteitä</label>
+            <input id="query" type="search" placeholder="Esim. folk ABC tai jazz MusicXML">
+          </div>
+          <div class="field">
+            <label for="category">Aihealue</label>
+            <select id="category"><option value="">Kaikki</option><option value="Datasetit">Datasetit</option><option value="Jazz &amp; fakebook">Jazz &amp; fakebook</option><option value="Säestys &amp; harjoittelu">Säestys &amp; harjoittelu</option><option value="Pop, rock &amp; media">Pop, rock &amp; media</option><option value="Folk &amp; etno">Folk &amp; etno</option><option value="Suomi">Suomi</option><option value="Laulu, virret &amp; klassinen">Laulu, virret &amp; klassinen</option><option value="Historialliset arkistot">Historialliset arkistot</option><option value="Hakemistot &amp; metadata">Hakemistot &amp; metadata</option><option value="Musiikillinen haku &amp; analyysi">Musiikillinen haku &amp; analyysi</option></select>
+          </div>
+          <div class="field">
+            <label for="format">Formaatti</label>
+            <select id="format"><option value="">Kaikki</option><option value="ABC">ABC</option><option value="API">API</option><option value="BIAB">BIAB</option><option value="ChordPro">ChordPro</option><option value="CSV">CSV</option><option value="dump">dump</option><option value="FLAC">FLAC</option><option value="GIF">GIF</option><option value="Guitar Pro">Guitar Pro</option><option value="HDF5">HDF5</option><option value="HTML">HTML</option><option value="IIIF">IIIF</option><option value="iReal">iReal</option><option value="JAMS">JAMS</option><option value="JPG">JPG</option><option value="JSON">JSON</option><option value="Jupyter Notebook">Jupyter Notebook</option><option value="Kuva">Kuva</option><option value="Lead sheet">Lead sheet</option><option value="LilyPond">LilyPond</option><option value="Linkit">Linkit</option><option value="LS">LS</option><option value="MEI">MEI</option><option value="Metadata">Metadata</option><option value="MGU">MGU</option><option value="MIDI">MIDI</option><option value="MP3">MP3</option><option value="MuseScore">MuseScore</option><option value="MusicXML">MusicXML</option><option value="MXL">MXL</option><option value="nuotinnuslähde">nuotinnuslähde</option><option value="Nuotti">Nuotti</option><option value="PDF">PDF</option><option value="Piano roll">Piano roll</option><option value="Python">Python</option><option value="rakenteinen data">rakenteinen data</option><option value="RDF">RDF</option><option value="RomanText">RomanText</option><option value="Scorch">Scorch</option><option value="SGU">SGU</option><option value="SNG">SNG</option><option value="sointukartta">sointukartta</option><option value="SPARQL">SPARQL</option><option value="SQLite">SQLite</option><option value="suhteellinen notaatio">suhteellinen notaatio</option><option value="SVG">SVG</option><option value="tapahtumadata">tapahtumadata</option><option value="TAR.GZ">TAR.GZ</option><option value="teksti">teksti</option><option value="transkriptio">transkriptio</option><option value="TXT">TXT</option><option value="Verkko">Verkko</option><option value="Verkkonuotti">Verkkonuotti</option><option value="WAV">WAV</option><option value="XML">XML</option><option value="ZIP">ZIP</option><option value="ääni">ääni</option></select>
+          </div>
         </div>
-        <div class="field">
-          <label for="category">Aihealue</label>
-          <select id="category"><option value="">Kaikki</option><option value="Datasetit">Datasetit</option><option value="Jazz &amp; fakebook">Jazz &amp; fakebook</option><option value="Säestys &amp; harjoittelu">Säestys &amp; harjoittelu</option><option value="Pop, rock &amp; media">Pop, rock &amp; media</option><option value="Folk &amp; etno">Folk &amp; etno</option><option value="Suomi">Suomi</option><option value="Laulu, virret &amp; klassinen">Laulu, virret &amp; klassinen</option><option value="Historialliset arkistot">Historialliset arkistot</option><option value="Hakemistot &amp; metadata">Hakemistot &amp; metadata</option><option value="Musiikillinen haku &amp; analyysi">Musiikillinen haku &amp; analyysi</option></select>
+        <div class="content-shortcuts use-case-shortcuts" role="group" aria-label="Käyttöpolut">
+<button type="button" class="button" aria-pressed="false" data-use-case="practice">Harjoittelu</button>
+<button type="button" class="button" aria-pressed="false" data-use-case="ensemble">Yhteissoitto</button>
+<button type="button" class="button" aria-pressed="false" data-use-case="analysis-development">Analyysi tai kehitys</button>
         </div>
-        <div class="field">
-          <label for="format">Formaatti</label>
-          <select id="format"><option value="">Kaikki</option><option value="ABC">ABC</option><option value="API">API</option><option value="BIAB">BIAB</option><option value="ChordPro">ChordPro</option><option value="CSV">CSV</option><option value="dump">dump</option><option value="FLAC">FLAC</option><option value="GIF">GIF</option><option value="Guitar Pro">Guitar Pro</option><option value="HDF5">HDF5</option><option value="HTML">HTML</option><option value="IIIF">IIIF</option><option value="iReal">iReal</option><option value="JAMS">JAMS</option><option value="JPG">JPG</option><option value="JSON">JSON</option><option value="Jupyter Notebook">Jupyter Notebook</option><option value="Kuva">Kuva</option><option value="Lead sheet">Lead sheet</option><option value="LilyPond">LilyPond</option><option value="Linkit">Linkit</option><option value="LS">LS</option><option value="MEI">MEI</option><option value="Metadata">Metadata</option><option value="MGU">MGU</option><option value="MIDI">MIDI</option><option value="MP3">MP3</option><option value="MuseScore">MuseScore</option><option value="MusicXML">MusicXML</option><option value="MXL">MXL</option><option value="nuotinnuslähde">nuotinnuslähde</option><option value="Nuotti">Nuotti</option><option value="PDF">PDF</option><option value="Piano roll">Piano roll</option><option value="Python">Python</option><option value="rakenteinen data">rakenteinen data</option><option value="RDF">RDF</option><option value="RomanText">RomanText</option><option value="Scorch">Scorch</option><option value="SGU">SGU</option><option value="SNG">SNG</option><option value="sointukartta">sointukartta</option><option value="SPARQL">SPARQL</option><option value="SQLite">SQLite</option><option value="suhteellinen notaatio">suhteellinen notaatio</option><option value="SVG">SVG</option><option value="tapahtumadata">tapahtumadata</option><option value="TAR.GZ">TAR.GZ</option><option value="teksti">teksti</option><option value="transkriptio">transkriptio</option><option value="TXT">TXT</option><option value="Verkko">Verkko</option><option value="Verkkonuotti">Verkkonuotti</option><option value="WAV">WAV</option><option value="XML">XML</option><option value="ZIP">ZIP</option><option value="ääni">ääni</option></select>
+        <details class="more-filters">
+          <summary>Lisäsuodattimet</summary>
+          <div class="filter-grid advanced-grid">
+            <div class="field">
+              <label for="use-case">Käyttötapa</label>
+              <select id="use-case"><option value="">Kaikki</option><option value="analysis">Analyysi</option><option value="practice">Harjoittelu</option><option value="development">Kehitys</option><option value="ensemble">Yhteissoitto</option><option value="analysis-development">Analyysi tai kehitys</option></select>
+            </div>
+            <div class="field">
+              <label for="instrument">Soitin</label>
+              <select id="instrument"><option value="">Kaikki</option><option value="recorder_alto">Alttonokkahuilu</option><option value="bass">Basso (tarkentamaton)</option><option value="recorder_bass">Bassonokkahuilu</option><option value="big_band">Big band</option><option value="electronic_instruments">Elektroniset soittimet</option><option value="guitar">Kitara</option><option value="voice">Laulu</option><option value="recorder">Nokkahuilu</option><option value="trombone">Pasuuna</option><option value="piano">Piano</option><option value="concert_flute">Poikkihuilu</option><option value="drums">Rummut</option><option value="rhythm_section">Rytmisektio</option><option value="saxophone">Saksofoni</option><option value="mixed_ensemble">Sekakokoonpano</option><option value="instrument_independent">Soittimesta riippumaton</option><option value="recorder_soprano">Sopraanonokkahuilu</option><option value="electric_bass">Sähköbasso</option><option value="electric_guitar">Sähkökitara</option><option value="recorder_tenor">Tenorinokkahuilu</option><option value="trumpet">Trumpetti</option><option value="viola_da_gamba">Viola da gamba</option></select>
+            </div>
+            <div class="field">
+              <label for="resource-type">Resurssityyppi</label>
+              <select id="resource-type"><option value="">Kaikki</option><option value="dataset">Aineisto</option><option value="exercise_collection">Harjoituskokoelma</option><option value="backing_tracks">Harjoitustaustat</option><option value="lead_sheet_collection">Lead sheet -kokoelma</option><option value="score_library">Nuottikirjasto</option><option value="software_library">Ohjelmistokirjasto</option><option value="lesson">Oppitunnit</option><option value="score_and_parts">Partituurit ja stemmat</option><option value="application">Sovellus</option><option value="reference">Tietolähde</option><option value="transcription_collection">Transkriptiokokoelma</option></select>
+            </div>
+            <div class="field">
+              <label for="access">Saatavuus</label>
+              <select id="access"><option value="">Kaikki</option><option value="API / dump">API / dump</option><option value="Hakemisto">Hakemisto</option><option value="Hakemus">Hakemus</option><option value="Massalataus">Massalataus</option><option value="Osin ilmainen">Osin ilmainen</option><option value="Verkkokäyttö">Verkkokäyttö</option><option value="Yhteisö">Yhteisö</option><option value="Yksittäislataus">Yksittäislataus</option></select>
+            </div>
+            <div class="field">
+              <label for="rights">Käyttöoikeus</label>
+              <select id="rights"><option value="">Kaikki</option><option value="Avoin">Avoin</option><option value="Ehdollinen">Käyttöehdoin</option><option value="Rajoitettu">Rajoitettu</option><option value="Tarkistettava">Tarkistettava</option></select>
+            </div>
+            <div class="field">
+              <label for="priority">Prioriteetti</label>
+              <select id="priority">
+                <option value="">Kaikki</option>
+                <option value="1">P1 · erityisen hyödyllinen</option>
+                <option value="2">P2 · täydentävä</option>
+                <option value="3">P3 · myöhemmin tutkittava</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="verification">Tarkistustila</label>
+              <select id="verification">
+                <option value="">Kaikki</option>
+                <option value="true">Tarkistettu</option>
+                <option value="false">Tarkistettava</option>
+              </select>
+            </div>
+          </div>
+        </details>
+        <div id="active-filters" class="active-filters" role="group" aria-label="Aktiiviset rajaukset" hidden>
+          <div id="filter-chips" class="chips"></div>
+          <button id="reset" class="text-button" type="button">Tyhjennä rajaukset</button>
         </div>
       </div>
-      <div class="content-shortcuts use-case-shortcuts" role="group" aria-label="Käyttöpolut">
-<button type="button" class="button" aria-pressed="false" data-use-case="practice">Harjoittele</button>
-<button type="button" class="button" aria-pressed="false" data-use-case="ensemble">Soita bändissä</button>
-<button type="button" class="button" aria-pressed="false" data-use-case="analysis-development">Analysoi &amp; kehitä</button>
-      </div>
-      <details class="more-filters">
-        <summary>Lisäsuodattimet</summary>
-        <div class="filter-grid advanced-grid">
-          <div class="field">
-            <label for="use-case">Käyttötapa</label>
-            <select id="use-case"><option value="">Kaikki</option><option value="analysis">Analysoi</option><option value="practice">Harjoittele</option><option value="development">Kehitä</option><option value="ensemble">Soita bändissä</option><option value="analysis-development">Analyysi tai kehitys</option></select>
-          </div>
-          <div class="field">
-            <label for="instrument">Soitin</label>
-            <select id="instrument"><option value="">Kaikki</option><option value="recorder_alto">Alttonokkahuilu</option><option value="bass">Basso (tarkentamaton)</option><option value="recorder_bass">Bassonokkahuilu</option><option value="big_band">Big band</option><option value="electronic_instruments">Elektroniset soittimet</option><option value="guitar">Kitara</option><option value="voice">Laulu</option><option value="recorder">Nokkahuilu</option><option value="trombone">Pasuuna</option><option value="piano">Piano</option><option value="concert_flute">Poikkihuilu</option><option value="drums">Rummut</option><option value="rhythm_section">Rytmisektio</option><option value="saxophone">Saksofoni</option><option value="mixed_ensemble">Sekakokoonpano</option><option value="instrument_independent">Soittimesta riippumaton</option><option value="recorder_soprano">Sopraanonokkahuilu</option><option value="electric_bass">Sähköbasso</option><option value="electric_guitar">Sähkökitara</option><option value="recorder_tenor">Tenorinokkahuilu</option><option value="trumpet">Trumpetti</option><option value="viola_da_gamba">Viola da gamba</option></select>
-          </div>
-          <div class="field">
-            <label for="resource-type">Resurssityyppi</label>
-            <select id="resource-type"><option value="">Kaikki</option><option value="dataset">Aineisto</option><option value="exercise_collection">Harjoituskokoelma</option><option value="backing_tracks">Harjoitustaustat</option><option value="lead_sheet_collection">Lead sheet -kokoelma</option><option value="score_library">Nuottikirjasto</option><option value="software_library">Ohjelmistokirjasto</option><option value="lesson">Oppitunnit</option><option value="score_and_parts">Partituurit ja stemmat</option><option value="application">Sovellus</option><option value="reference">Tietolähde</option><option value="transcription_collection">Transkriptiokokoelma</option></select>
-          </div>
-          <div class="field">
-            <label for="access">Saatavuus</label>
-            <select id="access"><option value="">Kaikki</option><option value="API / dump">API / dump</option><option value="Hakemisto">Hakemisto</option><option value="Hakemus">Hakemus</option><option value="Massalataus">Massalataus</option><option value="Osin ilmainen">Osin ilmainen</option><option value="Verkkokäyttö">Verkkokäyttö</option><option value="Yhteisö">Yhteisö</option><option value="Yksittäislataus">Yksittäislataus</option></select>
-          </div>
-          <div class="field">
-            <label for="rights">Käyttöoikeus</label>
-            <select id="rights"><option value="">Kaikki</option><option value="Avoin">Avoin</option><option value="Ehdollinen">Ehdollinen</option><option value="Rajoitettu">Rajoitettu</option><option value="Tarkistettava">Tarkistettava</option></select>
-          </div>
-          <div class="field">
-            <label for="priority">Prioriteetti</label>
-            <select id="priority">
-              <option value="">Kaikki</option>
-              <option value="1">P1 · erityisen hyödyllinen</option>
-              <option value="2">P2 · täydentävä</option>
-              <option value="3">P3 · myöhemmin tutkittava</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="verification">Tarkistustila</label>
-            <select id="verification">
-              <option value="">Kaikki</option>
-              <option value="true">Tarkistettu</option>
-              <option value="false">Tarkistettava</option>
-            </select>
-          </div>
+      <div class="toolbar">
+        <span class="result-count" id="result-count" role="status">126 lähdettä</span>
+        <div class="toolbar-actions">
+          <button aria-pressed="false" class="button" id="only-pins" type="button">Vain suosikit</button>
+          <button aria-pressed="false" class="button" id="compact" type="button">Tiivis näkymä</button>
+          <details class="export-menu">
+            <summary class="button">Vie tulokset</summary>
+            <div class="export-options">
+              <button type="button" id="export-json">JSON</button>
+              <button type="button" id="export-csv">CSV</button>
+              <button type="button" id="export-bookmarks">Kirjanmerkit (HTML)</button>
+            </div>
+          </details>
         </div>
-      </details>
-      <div id="active-filters" class="active-filters" role="group" aria-label="Aktiiviset rajaukset" hidden>
-        <div id="filter-chips" class="chips"></div>
-        <button id="reset" class="text-button" type="button">Tyhjennä rajaukset</button>
       </div>
     </div>
     <noscript><p>Voit selata lähteitä ja avata lisätiedot. Haku, suosikit ja vienti vaativat JavaScriptin.</p></noscript>
     <div class="catalog-layout">
-      <aside class="catalog-sidebar" aria-label="Hakemiston aihealueet ja sisältö">
+      <aside class="catalog-sidebar" aria-label="Hakemiston linkit ja sisältösuodattimet">
         <details id="category-menu" class="sidebar-panel">
-          <summary><span class="desktop-category-label">Aihealueet</span><span class="mobile-category-label">Siirry aihealueeseen</span></summary>
-          <nav aria-label="Siirry aihealueeseen">
+          <summary>Linkit</summary>
+          <nav aria-label="Lähdelinkit aihealueittain">
             <ul class="category-links">
-<li><a href="#aihealue-datasetit">Datasetit<span class="nav-count">24</span></a></li>
-<li><a href="#aihealue-jazz-fakebook">Jazz &amp; fakebook<span class="nav-count">14</span></a></li>
-<li><a href="#aihealue-s%C3%A4estys-harjoittelu">Säestys &amp; harjoittelu<span class="nav-count">14</span></a></li>
-<li><a href="#aihealue-pop-rock-media">Pop, rock &amp; media<span class="nav-count">7</span></a></li>
-<li><a href="#aihealue-folk-etno">Folk &amp; etno<span class="nav-count">12</span></a></li>
-<li><a href="#aihealue-suomi">Suomi<span class="nav-count">9</span></a></li>
-<li><a href="#aihealue-laulu-virret-klassinen">Laulu, virret &amp; klassinen<span class="nav-count">8</span></a></li>
-<li><a href="#aihealue-historialliset-arkistot">Historialliset arkistot<span class="nav-count">7</span></a></li>
-<li><a href="#aihealue-hakemistot-metadata">Hakemistot &amp; metadata<span class="nav-count">6</span></a></li>
-<li><a href="#aihealue-musiikillinen-haku-analyysi">Musiikillinen haku &amp; analyysi<span class="nav-count">25</span></a></li>
+<li data-category="aihealue-datasetit">
+  <details class="link-category">
+    <summary>Datasetit <span class="nav-count">24</span></summary>
+    <a class="category-jump" href="#aihealue-datasetit">Siirry aihealueeseen</a>
+    <ul class="resource-links">
+<li data-resource-link="openewld"><a href="https://github.com/00sapo/OpenEWLD" rel="noopener noreferrer" target="_blank">OpenEWLD <span aria-hidden="true">↗</span></a></li>
+<li data-resource-link="ewld-enhanced-wikifonia-leadsheet-dataset"><a href="https://zenodo.org/records/1476555" rel="noopener noreferrer" target="_blank">EWLD (Enhanced Wikifonia Leadsheet Dataset) <span aria-hidden="true">↗</span></a></li>
+<li data-resource-link="choco-chord-corpus"><a href="https://zenodo.org/records/7706751" rel="noopener noreferrer" target="_blank">ChoCo – Chord Corpus <span aria-hidden="true">↗</span></a></li>
+<li data-resource-link="nottingham-music-database"><a href="https://abc.sourceforge.net/NMD/" rel="noopener noreferrer" target="_blank">Nottingham Music Database <span aria-hidden="true">↗</span></a></li>
+<li data-resource-link="lakh-midi-dataset"><a href="https://colinraffel.com/projects/lmd/" rel="noopener noreferrer" target="_blank">Lakh MIDI Dataset <span aria-hidden="true">↗</span></a></li>
+<li data-resource-link="pop909"><a href="https://github.com/music-x-lab/POP909-Dataset" rel="noopener noreferrer" target="_blank">POP909 <span aria-hidden="true">↗</span></a></li>
+<li data-resource-link="weimar-jazz-database"><a href="https://jazzomat.hfm-weimar.de/download/download.html" rel="noopener noreferrer" target="_blank">Weimar Jazz Database <span aria-hidden="true">↗</span></a></li>
+<li data-resource-link="esac-folk-song-database"><a href="https://jazzomat.hfm-weimar.de/download/download.html" rel="noopener noreferrer" target="_blank">EsAC Folk Song Database <span aria-hidden="true">↗</span></a></li>
+<li data-resource-link="essen-folk-song-collection-muspy"><a href="https://salu133445.github.io/muspy/datasets.html" rel="noopener noreferrer" target="_blank">Essen Folk Song Collection (MusPy) <span aria-hidden="true">↗</span></a></li>
+<li data-resource-link="lead-sheet-dataset"><a href="https://github.com/bearpelican/Lead-Sheet-Dataset" rel="noopener noreferrer" target="_blank">Lead-Sheet-Dataset <span aria-hidden="true">↗</span></a></li>
+<li data-resource-link="when-in-rome"><a href="https://github.com/MarkGotham/When-in-Rome" rel="noopener noreferrer" target="_blank">When in Rome <span aria-hidden="true">↗</span></a></li>
+<li data-resource-link="jazz-standards-library-chord-dataset"><a href="https://jazzstandardslibrary.com/data/" rel="noopener noreferrer" target="_blank">Jazz Standards Library – chord dataset <span aria-hidden="true">↗</span></a></li>
+<li data-resource-link="jazz-chord-progressions-corpus"><a href="https://github.com/carey-bunks/Jazz-Chord-Progressions-Corpus" rel="noopener noreferrer" target="_blank">Jazz Chord Progressions Corpus <span aria-hidden="true">↗</span></a></li>
+<li data-resource-link="choro-songbook-corpus"><a href="https://github.com/DCMLab/choro" rel="noopener noreferrer" target="_blank">Choro Songbook Corpus <span aria-hidden="true">↗</span></a></li>
+<li data-resource-link="jazz-harmony-treebank"><a href="https://github.com/DCMLab/JazzHarmonyTreebank" rel="noopener noreferrer" target="_blank">Jazz Harmony Treebank <span aria-hidden="true">↗</span></a></li>
+<li data-resource-link="groove-midi-dataset"><a href="https://magenta.withgoogle.com/datasets/groove" rel="noopener noreferrer" target="_blank">Groove MIDI Dataset <span aria-hidden="true">↗</span></a></li>
+<li data-resource-link="guitarset"><a href="https://zenodo.org/records/3371780" rel="noopener noreferrer" target="_blank">GuitarSet <span aria-hidden="true">↗</span></a></li>
+<li data-resource-link="pijama"><a href="https://zenodo.org/records/8354955" rel="noopener noreferrer" target="_blank">PiJAMA <span aria-hidden="true">↗</span></a></li>
+<li data-resource-link="dadagp"><a href="https://github.com/dada-bots/dadaGP" rel="noopener noreferrer" target="_blank">DadaGP <span aria-hidden="true">↗</span></a></li>
+<li data-resource-link="babyslakh"><a href="https://zenodo.org/records/4603870" rel="noopener noreferrer" target="_blank">BabySlakh <span aria-hidden="true">↗</span></a></li>
+<li data-resource-link="slakh2100"><a href="https://zenodo.org/records/4599666" rel="noopener noreferrer" target="_blank">Slakh2100 / Slakh2100-redux <span aria-hidden="true">↗</span></a></li>
+<li data-resource-link="freesound-loop-dataset"><a href="https://zenodo.org/records/3967852" rel="noopener noreferrer" target="_blank">Freesound Loop Dataset <span aria-hidden="true">↗</span></a></li>
+<li data-resource-link="idmt-smt-bass-single-track"><a href="https://www.idmt.fraunhofer.de/en/publications/datasets/bass_lines.html" rel="noopener noreferrer" target="_blank">IDMT-SMT-Bass-Single-Track <span aria-hidden="true">↗</span></a></li>
+<li data-resource-link="filobass"><a href="https://aim-qmul.github.io/FiloBass/" rel="noopener noreferrer" target="_blank">FiloBass <span aria-hidden="true">↗</span></a></li>
+    </ul>
+  </details>
+</li>
+<li data-category="aihealue-jazz-fakebook">
+  <details class="link-category">
+    <summary>Jazz &amp; fakebook <span class="nav-count">14</span></summary>
+    <a class="category-jump" href="#aihealue-jazz-fakebook">Siirry aihealueeseen</a>
+    <ul class="resource-links">
+<li data-resource-link="openjazzbook"><a href="https://openjazzbook.com/" rel="noopener noreferrer" target="_blank">OpenJazzBook <span aria-hidden="true">↗</span></a></li>
+<li data-resource-link="modern-jazz-fake-book"><a href="https://effendi.me/jazz/" rel="noopener noreferrer" target="_blank">Modern Jazz Fake Book <span aria-hidden="true">↗</span></a></li>
+<li data-resource-link="jazzleadsheet-com"><a href="https://jazzleadsheet.com/" rel="noopener noreferrer" target="_blank">JazzLeadSheet.com <span aria-hidden="true">↗</span></a></li>
+<li data-resource-link="freed-jazz"><a href="https://freedjazz.org/" rel="noopener noreferrer" target="_blank">Freed Jazz <span aria-hidden="true">↗</span></a></li>
+<li data-resource-link="public-domain-christmas-jazz-fakebook"><a href="https://gigbooks.freemusiced.org/" rel="noopener noreferrer" target="_blank">Public Domain Christmas Jazz Fakebook <span aria-hidden="true">↗</span></a></li>
+<li data-resource-link="jazzstandards-com"><a href="https://www.jazzstandards.com/" rel="noopener noreferrer" target="_blank">JazzStandards.com <span aria-hidden="true">↗</span></a></li>
+<li data-resource-link="real-book-adeidj-vol-1"><a href="https://toskyrecords.com/2026/11/23/real-book-adeidj-vol-1-free-download/" rel="noopener noreferrer" target="_blank">Real Book ADEIDJ Vol. 1 <span aria-hidden="true">↗</span></a></li>
+<li data-resource-link="the-contrafact-book"><a href="https://contrafact.altervista.org/info.php" rel="noopener noreferrer" target="_blank">The Contrafact Book <span aria-hidden="true">↗</span></a></li>
+<li data-resource-link="unt-jazz-studies-chart-library"><a href="https://digital.library.unt.edu/explore/collections/UNTJCL/" rel="noopener noreferrer" target="_blank">University of North Texas Jazz Studies Chart Library <span aria-hidden="true">↗</span></a></li>
+<li data-resource-link="fredrik-lundin-lead-sheets-scores"><a href="https://fredriklundin.com/lead-sheets-scores-for-download" rel="noopener noreferrer" target="_blank">Fredrik Lundin – Lead Sheets &amp; Scores <span aria-hidden="true">↗</span></a></li>
+<li data-resource-link="jazzleadsheets-second-floor-music"><a href="https://jazzleadsheets.com/" rel="noopener noreferrer" target="_blank">jazzleadsheets.com – Second Floor Music <span aria-hidden="true">↗</span></a></li>
+<li data-resource-link="learn2playjazz-free-band-charts"><a href="https://www.learn2playjazz.com/freebandcharts" rel="noopener noreferrer" target="_blank">Learn2PlayJazz – Free Band Charts <span aria-hidden="true">↗</span></a></li>
+<li data-resource-link="reginald-chapman-charts-scores"><a href="https://www.reginaldchapman.com/charts" rel="noopener noreferrer" target="_blank">Reginald Chapman – Charts &amp; Scores <span aria-hidden="true">↗</span></a></li>
+<li data-resource-link="steve-coleman-m-base-scores"><a href="https://m-base.com/scores/" rel="noopener noreferrer" target="_blank">Steve Coleman / M-Base – Scores ja sävellysanalyysit <span aria-hidden="true">↗</span></a></li>
+    </ul>
+  </details>
+</li>
+<li data-category="aihealue-säestys-harjoittelu">
+  <details class="link-category">
+    <summary>Säestys &amp; harjoittelu <span class="nav-count">14</span></summary>
+    <a class="category-jump" href="#aihealue-s%C3%A4estys-harjoittelu">Siirry aihealueeseen</a>
+    <ul class="resource-links">
+<li data-resource-link="impro-visor"><a href="https://github.com/Impro-Visor/Impro-Visor" rel="noopener noreferrer" target="_blank">Impro-Visor <span aria-hidden="true">↗</span></a></li>
+<li data-resource-link="ireal-pro-forums"><a href="https://www.irealpro.com/learn/get-songs-from-the-forums/" rel="noopener noreferrer" target="_blank">iReal Pro Forums <span aria-hidden="true">↗</span></a></li>
+<li data-resource-link="jjazzlab-song-collections"><a href="https://www.jjazzlab.org/en/resources/" rel="noopener noreferrer" target="_blank">JJazzLab – song collections <span aria-hidden="true">↗</span></a></li>
+<li data-resource-link="pg-music-forums"><a href="https://www.pgmusic.com/forums/" rel="noopener noreferrer" target="_blank">PG Music Forums <span aria-hidden="true">↗</span></a></li>
+<li data-resource-link="band-in-a-box-groups-io"><a href="https://band-in-a-box.groups.io/g/main" rel="noopener noreferrer" target="_blank">Band-in-a-Box Groups.io <span aria-hidden="true">↗</span></a></li>
+<li data-resource-link="socal-recorders-play-at-home"><a href="https://www.socalrecorders.com/play-at-home" rel="noopener noreferrer" target="_blank">Southern California Recorder Society – Play At Home <span aria-hidden="true">↗</span></a></li>
+<li data-resource-link="recorderdots"><a href="https://recorderdots.com/" rel="noopener noreferrer" target="_blank">RecorderDots <span aria-hidden="true">↗</span></a></li>
+<li data-resource-link="gettys-early-music-midi"><a href="https://tpgettys.weebly.com/" rel="noopener noreferrer" target="_blank">Tom Gettys – MIDI Files for Early Music Players <span aria-hidden="true">↗</span></a></li>
+<li data-resource-link="ars-recorder-playalong"><a href="https://mms.americanrecorder.org/members/compositions/composition_index.php" rel="noopener noreferrer" target="_blank">American Recorder Society – Downloadable Music Libraries <span aria-hidden="true">↗</span></a></li>
+<li data-resource-link="jazzguitar-be-lessons"><a href="https://www.jazzguitar.be/blog/jazz-funk-guitar/" rel="noopener noreferrer" target="_blank">JazzGuitar.be – Jazz Funk Guitar <span aria-hidden="true">↗</span></a></li>
+<li data-resource-link="ted-greene-teaching-archive"><a href="https://tedgreene.com/teaching/default.asp" rel="noopener noreferrer" target="_blank">Ted Greene – Teaching Archive <span aria-hidden="true">↗</span></a></li>
+<li data-resource-link="free-bass-transcriptions"><a href="https://freebasstranscriptions.com/transcriptions/" rel="noopener noreferrer" target="_blank">Free Bass Transcriptions <span aria-hidden="true">↗</span></a></li>
+<li data-resource-link="flutetunes"><a href="https://www.flutetunes.com/" rel="noopener noreferrer" target="_blank">Flutetunes <span aria-hidden="true">↗</span></a></li>
+<li data-resource-link="tosky-educational-resources"><a href="https://toskyrecords.com/educational-resources/" rel="noopener noreferrer" target="_blank">Tosky Records – Time Check ja Line for Lyons <span aria-hidden="true">↗</span></a></li>
+    </ul>
+  </details>
+</li>
+<li data-category="aihealue-pop-rock-media">
+  <details class="link-category">
+    <summary>Pop, rock &amp; media <span class="nav-count">7</span></summary>
+    <a class="category-jump" href="#aihealue-pop-rock-media">Siirry aihealueeseen</a>
+    <ul class="resource-links">
+<li data-resource-link="musescore-com"><a href="https://musescore.com/" rel="noopener noreferrer" target="_blank">MuseScore.com <span aria-hidden="true">↗</span></a></li>
+<li data-resource-link="hooktheory-theorytab"><a href="https://www.hooktheory.com/theorytab" rel="noopener noreferrer" target="_blank">Hooktheory TheoryTab <span aria-hidden="true">↗</span></a></li>
+<li data-resource-link="vgleadsheets"><a href="https://www.vgleadsheets.com/" rel="noopener noreferrer" target="_blank">VGLeadSheets <span aria-hidden="true">↗</span></a></li>
+<li data-resource-link="8notes"><a href="https://www.8notes.com/lead_sheets/sheet_music/" rel="noopener noreferrer" target="_blank">8notes <span aria-hidden="true">↗</span></a></li>
+<li data-resource-link="free-scores-com"><a href="https://www.free-scores.com/" rel="noopener noreferrer" target="_blank">Free-scores.com <span aria-hidden="true">↗</span></a></li>
+<li data-resource-link="vgmusic"><a href="https://www.vgmusic.com/" rel="noopener noreferrer" target="_blank">VGMusic <span aria-hidden="true">↗</span></a></li>
+<li data-resource-link="bitmidi"><a href="https://bitmidi.com/" rel="noopener noreferrer" target="_blank">BitMidi <span aria-hidden="true">↗</span></a></li>
+    </ul>
+  </details>
+</li>
+<li data-category="aihealue-folk-etno">
+  <details class="link-category">
+    <summary>Folk &amp; etno <span class="nav-count">12</span></summary>
+    <a class="category-jump" href="#aihealue-folk-etno">Siirry aihealueeseen</a>
+    <ul class="resource-links">
+<li data-resource-link="abcnotation-com"><a href="https://abcnotation.com/" rel="noopener noreferrer" target="_blank">ABCnotation.com <span aria-hidden="true">↗</span></a></li>
+<li data-resource-link="the-session"><a href="https://thesession.org/" rel="noopener noreferrer" target="_blank">The Session <span aria-hidden="true">↗</span></a></li>
+<li data-resource-link="folktunefinder"><a href="https://www.folktunefinder.com/" rel="noopener noreferrer" target="_blank">FolkTuneFinder <span aria-hidden="true">↗</span></a></li>
+<li data-resource-link="folktune-org"><a href="https://www.folktune.org/" rel="noopener noreferrer" target="_blank">FolkTune.org <span aria-hidden="true">↗</span></a></li>
+<li data-resource-link="traditional-tune-archive"><a href="https://tunearch.org/" rel="noopener noreferrer" target="_blank">Traditional Tune Archive <span aria-hidden="true">↗</span></a></li>
+<li data-resource-link="tunesource"><a href="https://www.tunesource.net/" rel="noopener noreferrer" target="_blank">TuneSource <span aria-hidden="true">↗</span></a></li>
+<li data-resource-link="henrik-norbeck-s-abc-tunes"><a href="https://www.norbeck.nu/abc/" rel="noopener noreferrer" target="_blank">Henrik Norbeck’s ABC Tunes <span aria-hidden="true">↗</span></a></li>
+<li data-resource-link="play-bluegrass"><a href="https://playbluegrass.com/" rel="noopener noreferrer" target="_blank">Play Bluegrass <span aria-hidden="true">↗</span></a></li>
+<li data-resource-link="abc-transcription-tools-tune-sources"><a href="https://abc.tunebook.app/tunesources.html" rel="noopener noreferrer" target="_blank">ABC Transcription Tools – tune sources <span aria-hidden="true">↗</span></a></li>
+<li data-resource-link="irish-traditional-music-archive"><a href="https://www.itma.ie/" rel="noopener noreferrer" target="_blank">Irish Traditional Music Archive <span aria-hidden="true">↗</span></a></li>
+<li data-resource-link="nederlandse-liederenbank"><a href="https://www.liederenbank.nl/" rel="noopener noreferrer" target="_blank">Nederlandse Liederenbank <span aria-hidden="true">↗</span></a></li>
+<li data-resource-link="folkmusikkommissionens-notsamling"><a href="https://katalog.visarkiv.se/lib/views/fmk/AdvancedSearch.aspx" rel="noopener noreferrer" target="_blank">Folkmusikkommissionens notsamling <span aria-hidden="true">↗</span></a></li>
+    </ul>
+  </details>
+</li>
+<li data-category="aihealue-suomi">
+  <details class="link-category">
+    <summary>Suomi <span class="nav-count">9</span></summary>
+    <a class="category-jump" href="#aihealue-suomi">Siirry aihealueeseen</a>
+    <ul class="resource-links">
+<li data-resource-link="suomen-kansan-es-velm-t"><a href="https://esavelmat.jyu.fi/" rel="noopener noreferrer" target="_blank">Suomen Kansan eSävelmät <span aria-hidden="true">↗</span></a></li>
+<li data-resource-link="kansalliskirjaston-digi"><a href="https://digi.kansalliskirjasto.fi/" rel="noopener noreferrer" target="_blank">Kansalliskirjaston Digi <span aria-hidden="true">↗</span></a></li>
+<li data-resource-link="finna"><a href="https://www.finna.fi/" rel="noopener noreferrer" target="_blank">Finna <span aria-hidden="true">↗</span></a></li>
+<li data-resource-link="doria"><a href="https://www.doria.fi/" rel="noopener noreferrer" target="_blank">Doria <span aria-hidden="true">↗</span></a></li>
+<li data-resource-link="kamupeda"><a href="https://www.kamupeda.fi/linkit" rel="noopener noreferrer" target="_blank">Kamupeda <span aria-hidden="true">↗</span></a></li>
+<li data-resource-link="maija-pokela-trad"><a href="https://www.maijapokela.com/trad.html" rel="noopener noreferrer" target="_blank">Maija Pokela – TRAD <span aria-hidden="true">↗</span></a></li>
+<li data-resource-link="musiikkikirjastot-nuotteja-netist"><a href="https://www.musiikkikirjastot.fi/tiedonhaunavuksi/nuotteja-netista/" rel="noopener noreferrer" target="_blank">Musiikkikirjastot – nuotteja netistä <span aria-hidden="true">↗</span></a></li>
+<li data-resource-link="orivesi-all-stars-nuottiarkisto"><a href="https://www.orivesiallstars.net/scores" rel="noopener noreferrer" target="_blank">Orivesi All Stars – nuottiarkisto <span aria-hidden="true">↗</span></a></li>
+<li data-resource-link="nuottiarkku"><a href="https://nuottiarkku.kyrdeseta.org/" rel="noopener noreferrer" target="_blank">Nuottiarkku <span aria-hidden="true">↗</span></a></li>
+    </ul>
+  </details>
+</li>
+<li data-category="aihealue-laulu-virret-klassinen">
+  <details class="link-category">
+    <summary>Laulu, virret &amp; klassinen <span class="nav-count">8</span></summary>
+    <a class="category-jump" href="#aihealue-laulu-virret-klassinen">Siirry aihealueeseen</a>
+    <ul class="resource-links">
+<li data-resource-link="hymnary-org"><a href="https://hymnary.org/" rel="noopener noreferrer" target="_blank">Hymnary.org <span aria-hidden="true">↗</span></a></li>
+<li data-resource-link="hymnsite"><a href="https://www.hymnsite.com/" rel="noopener noreferrer" target="_blank">HymnSite <span aria-hidden="true">↗</span></a></li>
+<li data-resource-link="cpdl-choral-public-domain-library"><a href="https://www.cpdl.org/" rel="noopener noreferrer" target="_blank">CPDL / Choral Public Domain Library <span aria-hidden="true">↗</span></a></li>
+<li data-resource-link="openscore-lieder"><a href="https://github.com/OpenScore/Lieder" rel="noopener noreferrer" target="_blank">OpenScore Lieder <span aria-hidden="true">↗</span></a></li>
+<li data-resource-link="openscore-string-quartets"><a href="https://github.com/OpenScore/StringQuartets" rel="noopener noreferrer" target="_blank">OpenScore String Quartets <span aria-hidden="true">↗</span></a></li>
+<li data-resource-link="mutopia-project"><a href="https://www.mutopiaproject.org/" rel="noopener noreferrer" target="_blank">Mutopia Project <span aria-hidden="true">↗</span></a></li>
+<li data-resource-link="musopen"><a href="https://musopen.org/sheetmusic/" rel="noopener noreferrer" target="_blank">Musopen <span aria-hidden="true">↗</span></a></li>
+<li data-resource-link="dolmetsch-online-sheet-music"><a href="https://www.dolmetsch.com/sheetmusic.htm" rel="noopener noreferrer" target="_blank">Dolmetsch Online – nuotit <span aria-hidden="true">↗</span></a></li>
+    </ul>
+  </details>
+</li>
+<li data-category="aihealue-historialliset-arkistot">
+  <details class="link-category">
+    <summary>Historialliset arkistot <span class="nav-count">7</span></summary>
+    <a class="category-jump" href="#aihealue-historialliset-arkistot">Siirry aihealueeseen</a>
+    <ul class="resource-links">
+<li data-resource-link="imslp-petrucci-music-library"><a href="https://imslp.org/" rel="noopener noreferrer" target="_blank">IMSLP / Petrucci Music Library <span aria-hidden="true">↗</span></a></li>
+<li data-resource-link="internet-archive"><a href="https://archive.org/" rel="noopener noreferrer" target="_blank">Internet Archive <span aria-hidden="true">↗</span></a></li>
+<li data-resource-link="library-of-congress-notated-music"><a href="https://www.loc.gov/notated-music/" rel="noopener noreferrer" target="_blank">Library of Congress – Notated Music <span aria-hidden="true">↗</span></a></li>
+<li data-resource-link="duke-historic-american-sheet-music"><a href="https://repository.duke.edu/dc/hasm" rel="noopener noreferrer" target="_blank">Duke – Historic American Sheet Music <span aria-hidden="true">↗</span></a></li>
+<li data-resource-link="hathitrust"><a href="https://www.hathitrust.org/" rel="noopener noreferrer" target="_blank">HathiTrust <span aria-hidden="true">↗</span></a></li>
+<li data-resource-link="europeana"><a href="https://www.europeana.eu/" rel="noopener noreferrer" target="_blank">Europeana <span aria-hidden="true">↗</span></a></li>
+<li data-resource-link="gallica"><a href="https://gallica.bnf.fr/" rel="noopener noreferrer" target="_blank">Gallica <span aria-hidden="true">↗</span></a></li>
+    </ul>
+  </details>
+</li>
+<li data-category="aihealue-hakemistot-metadata">
+  <details class="link-category">
+    <summary>Hakemistot &amp; metadata <span class="nav-count">6</span></summary>
+    <a class="category-jump" href="#aihealue-hakemistot-metadata">Siirry aihealueeseen</a>
+    <ul class="resource-links">
+<li data-resource-link="musorepo"><a href="https://fourscoreandmore.org/musoRepo/" rel="noopener noreferrer" target="_blank">MusoRepo <span aria-hidden="true">↗</span></a></li>
+<li data-resource-link="list-of-symbolic-musical-datasets"><a href="https://github.com/annahung31/List-of-Symbolic-Musical-Datasets" rel="noopener noreferrer" target="_blank">List of Symbolic Musical Datasets <span aria-hidden="true">↗</span></a></li>
+<li data-resource-link="musicbrainz"><a href="https://musicbrainz.org/" rel="noopener noreferrer" target="_blank">MusicBrainz <span aria-hidden="true">↗</span></a></li>
+<li data-resource-link="wikidata"><a href="https://www.wikidata.org/" rel="noopener noreferrer" target="_blank">Wikidata <span aria-hidden="true">↗</span></a></li>
+<li data-resource-link="secondhandsongs"><a href="https://secondhandsongs.com/" rel="noopener noreferrer" target="_blank">SecondHandSongs <span aria-hidden="true">↗</span></a></li>
+<li data-resource-link="discogs"><a href="https://www.discogs.com/" rel="noopener noreferrer" target="_blank">Discogs <span aria-hidden="true">↗</span></a></li>
+    </ul>
+  </details>
+</li>
+<li data-category="aihealue-musiikillinen-haku-analyysi">
+  <details class="link-category">
+    <summary>Musiikillinen haku &amp; analyysi <span class="nav-count">25</span></summary>
+    <a class="category-jump" href="#aihealue-musiikillinen-haku-analyysi">Siirry aihealueeseen</a>
+    <ul class="resource-links">
+<li data-resource-link="dig-that-lick"><a href="https://dig-that-lick.hfm-weimar.de/similarity_search/" rel="noopener noreferrer" target="_blank">Dig That Lick – Pattern Similarity Search <span aria-hidden="true">↗</span></a></li>
+<li data-resource-link="jazzomat-web-tools"><a href="https://jazzomat.hfm-weimar.de/interactive.html" rel="noopener noreferrer" target="_blank">Jazzomat – Web Tools <span aria-hidden="true">↗</span></a></li>
+<li data-resource-link="musipedia"><a href="https://www.musipedia.org/?L=0" rel="noopener noreferrer" target="_blank">Musipedia – Melody Search Engine <span aria-hidden="true">↗</span></a></li>
+<li data-resource-link="musicanote-melody-search"><a href="https://musicanote.com/melody-search/" rel="noopener noreferrer" target="_blank">Musicanote – Melody Search <span aria-hidden="true">↗</span></a></li>
+<li data-resource-link="hooktheory-trends"><a href="https://www.hooktheory.com/trends" rel="noopener noreferrer" target="_blank">Hooktheory Trends <span aria-hidden="true">↗</span></a></li>
+<li data-resource-link="129-jazz-standards-analyzed"><a href="https://nielsdalgaard.com/jazz-standards/" rel="noopener noreferrer" target="_blank">129 Jazz Standards, Analyzed <span aria-hidden="true">↗</span></a></li>
+<li data-resource-link="rism-online"><a href="https://rism.online/" rel="noopener noreferrer" target="_blank">RISM Online <span aria-hidden="true">↗</span></a></li>
+<li data-resource-link="tunepal"><a href="https://tunepal.org/" rel="noopener noreferrer" target="_blank">Tunepal <span aria-hidden="true">↗</span></a></li>
+<li data-resource-link="mirdata"><a href="https://github.com/mir-dataset-loaders/mirdata" rel="noopener noreferrer" target="_blank">mirdata <span aria-hidden="true">↗</span></a></li>
+<li data-resource-link="jams"><a href="https://github.com/marl/jams" rel="noopener noreferrer" target="_blank">jams <span aria-hidden="true">↗</span></a></li>
+<li data-resource-link="mir-eval"><a href="https://github.com/mir-evaluation/mir_eval" rel="noopener noreferrer" target="_blank">mir_eval <span aria-hidden="true">↗</span></a></li>
+<li data-resource-link="librosa"><a href="https://librosa.org/doc/latest/index.html" rel="noopener noreferrer" target="_blank">librosa <span aria-hidden="true">↗</span></a></li>
+<li data-resource-link="pretty-midi"><a href="https://github.com/craffel/pretty-midi" rel="noopener noreferrer" target="_blank">pretty_midi <span aria-hidden="true">↗</span></a></li>
+<li data-resource-link="music21"><a href="https://github.com/cuthbertLab/music21" rel="noopener noreferrer" target="_blank">music21 <span aria-hidden="true">↗</span></a></li>
+<li data-resource-link="partitura"><a href="https://github.com/CPJKU/partitura" rel="noopener noreferrer" target="_blank">Partitura <span aria-hidden="true">↗</span></a></li>
+<li data-resource-link="pyguitarpro"><a href="https://github.com/Perlence/PyGuitarPro" rel="noopener noreferrer" target="_blank">PyGuitarPro <span aria-hidden="true">↗</span></a></li>
+<li data-resource-link="fmp-notebooks"><a href="https://www.audiolabs-erlangen.de/resources/MIR/FMP/C0/C0.html" rel="noopener noreferrer" target="_blank">FMP Notebooks <span aria-hidden="true">↗</span></a></li>
+<li data-resource-link="libfmp"><a href="https://github.com/groupmm/libfmp" rel="noopener noreferrer" target="_blank">libfmp <span aria-hidden="true">↗</span></a></li>
+<li data-resource-link="sonic-visualiser"><a href="https://www.sonicvisualiser.org/" rel="noopener noreferrer" target="_blank">Sonic Visualiser <span aria-hidden="true">↗</span></a></li>
+<li data-resource-link="basic-pitch"><a href="https://github.com/spotify/basic-pitch" rel="noopener noreferrer" target="_blank">Basic Pitch <span aria-hidden="true">↗</span></a></li>
+<li data-resource-link="freesound-loop-annotator"><a href="https://github.com/aframires/freesound-loop-annotator" rel="noopener noreferrer" target="_blank">Freesound Loop Annotator <span aria-hidden="true">↗</span></a></li>
+<li data-resource-link="open-music-theory"><a href="https://viva.pressbooks.pub/openmusictheory/" rel="noopener noreferrer" target="_blank">Open Music Theory <span aria-hidden="true">↗</span></a></li>
+<li data-resource-link="alphatab"><a href="https://www.alphatab.net/" rel="noopener noreferrer" target="_blank">alphaTab <span aria-hidden="true">↗</span></a></li>
+<li data-resource-link="verovio"><a href="https://github.com/rism-digital/verovio" rel="noopener noreferrer" target="_blank">Verovio <span aria-hidden="true">↗</span></a></li>
+<li data-resource-link="chordpro"><a href="https://www.chordpro.org/" rel="noopener noreferrer" target="_blank">ChordPro <span aria-hidden="true">↗</span></a></li>
+    </ul>
+  </details>
+</li>
             </ul>
           </nav>
         </details>
@@ -346,21 +572,6 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
         </details>
       </aside>
       <div class="catalog-main">
-        <div class="toolbar js-only">
-          <span class="result-count" id="result-count" role="status">126 lähdettä</span>
-          <div class="toolbar-actions">
-            <button aria-pressed="false" class="button" id="only-pins" type="button">Vain suosikit</button>
-            <button aria-pressed="false" class="button" id="compact" type="button">Tiivis näkymä</button>
-            <details class="export-menu">
-              <summary class="button">Vie tulokset</summary>
-              <div class="export-options">
-                <button type="button" id="export-json">JSON</button>
-                <button type="button" id="export-csv">CSV</button>
-                <button type="button" id="export-bookmarks">Kirjanmerkit (HTML)</button>
-              </div>
-            </details>
-          </div>
-        </div>
         <details class="info"><summary>Poimintoja hakemistosta</summary><p><a href="https://github.com/00sapo/OpenEWLD" rel="noopener noreferrer" target="_blank">OpenEWLD <span aria-hidden="true">↗</span></a> · <a href="https://zenodo.org/records/7706751" rel="noopener noreferrer" target="_blank">ChoCo – Chord Corpus <span aria-hidden="true">↗</span></a> · <a href="https://effendi.me/jazz/" rel="noopener noreferrer" target="_blank">Modern Jazz Fake Book <span aria-hidden="true">↗</span></a> · <a href="https://abc.sourceforge.net/NMD/" rel="noopener noreferrer" target="_blank">Nottingham Music Database <span aria-hidden="true">↗</span></a> · <a href="https://www.jjazzlab.org/en/resources/" rel="noopener noreferrer" target="_blank">JJazzLab – song collections <span aria-hidden="true">↗</span></a> · <a href="https://dig-that-lick.hfm-weimar.de/similarity_search/" rel="noopener noreferrer" target="_blank">Dig That Lick – Pattern Similarity Search <span aria-hidden="true">↗</span></a> · <a href="https://www.hooktheory.com/trends" rel="noopener noreferrer" target="_blank">Hooktheory Trends <span aria-hidden="true">↗</span></a> · <a href="https://github.com/carey-bunks/Jazz-Chord-Progressions-Corpus" rel="noopener noreferrer" target="_blank">Jazz Chord Progressions Corpus <span aria-hidden="true">↗</span></a></p></details>
         <div id="catalog">
           <div class="empty" id="empty" hidden>
@@ -380,9 +591,9 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
   </div>
   <div class="resource-meta">
     <span><strong>Saatavuus</strong> Massalataus</span>
-    <span><strong>Käyttöoikeus</strong> Ehdollinen</span>
+    <span><strong>Käyttöoikeus</strong> Käyttöehdoin</span>
     <span class="status">Tarkistettu <time datetime="2026-12-09">9.12.2026</time></span>
-    <span><strong>Käyttötavat</strong> <span class="use-case-meta">Harjoittele, Soita bändissä, Analysoi, Kehitä</span></span>
+    <span><strong>Käyttötavat</strong> <span class="use-case-meta">Harjoittelu, Yhteissoitto, Analyysi, Kehitys</span></span>
   </div>
   <details class="resource-details" open>
     <summary aria-label="OpenEWLD: lisätiedot">Lisätiedot</summary>
@@ -439,9 +650,9 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
   </div>
   <div class="resource-meta">
     <span><strong>Saatavuus</strong> Massalataus</span>
-    <span><strong>Käyttöoikeus</strong> Ehdollinen</span>
+    <span><strong>Käyttöoikeus</strong> Käyttöehdoin</span>
     <span class="status">Tarkistettu <time datetime="2026-12-09">9.12.2026</time></span>
-    <span><strong>Käyttötavat</strong> <span class="use-case-meta">Analysoi, Kehitä</span></span>
+    <span><strong>Käyttötavat</strong> <span class="use-case-meta">Analyysi, Kehitys</span></span>
   </div>
   <details class="resource-details" open>
     <summary aria-label="ChoCo – Chord Corpus: lisätiedot">Lisätiedot</summary>
@@ -498,9 +709,9 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
   </div>
   <div class="resource-meta">
     <span><strong>Saatavuus</strong> Massalataus</span>
-    <span><strong>Käyttöoikeus</strong> Ehdollinen</span>
+    <span><strong>Käyttöoikeus</strong> Käyttöehdoin</span>
     <span class="status">Tarkistettu <time datetime="2026-12-09">9.12.2026</time></span>
-    <span><strong>Käyttötavat</strong> <span class="use-case-meta">Analysoi, Kehitä</span></span>
+    <span><strong>Käyttötavat</strong> <span class="use-case-meta">Analyysi, Kehitys</span></span>
   </div>
   <details class="resource-details" open>
     <summary aria-label="Lakh MIDI Dataset: lisätiedot">Lisätiedot</summary>
@@ -558,9 +769,9 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
   </div>
   <div class="resource-meta">
     <span><strong>Saatavuus</strong> Massalataus</span>
-    <span><strong>Käyttöoikeus</strong> Ehdollinen</span>
+    <span><strong>Käyttöoikeus</strong> Käyttöehdoin</span>
     <span class="status">Tarkistettu <time datetime="2026-12-09">9.12.2026</time></span>
-    <span><strong>Käyttötavat</strong> <span class="use-case-meta">Analysoi, Kehitä</span></span>
+    <span><strong>Käyttötavat</strong> <span class="use-case-meta">Analyysi, Kehitys</span></span>
   </div>
   <details class="resource-details" open>
     <summary aria-label="Weimar Jazz Database: lisätiedot">Lisätiedot</summary>
@@ -671,9 +882,9 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
   </div>
   <div class="resource-meta">
     <span><strong>Saatavuus</strong> Massalataus</span>
-    <span><strong>Käyttöoikeus</strong> Ehdollinen</span>
+    <span><strong>Käyttöoikeus</strong> Käyttöehdoin</span>
     <span class="status">Tarkistettava linkki</span>
-    <span><strong>Käyttötavat</strong> <span class="use-case-meta">Analysoi, Kehitä</span></span>
+    <span><strong>Käyttötavat</strong> <span class="use-case-meta">Analyysi, Kehitys</span></span>
   </div>
   <details class="resource-details" open>
     <summary aria-label="When in Rome: lisätiedot">Lisätiedot</summary>
@@ -701,7 +912,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
   </div>
   <div class="resource-meta">
     <span><strong>Saatavuus</strong> Massalataus</span>
-    <span><strong>Käyttöoikeus</strong> Ehdollinen</span>
+    <span><strong>Käyttöoikeus</strong> Käyttöehdoin</span>
     <span class="status">Tarkistettu <time datetime="2026-12-09">9.12.2026</time></span>
   </div>
   <details class="resource-details" open>
@@ -756,9 +967,9 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
   </div>
   <div class="resource-meta">
     <span><strong>Saatavuus</strong> Massalataus</span>
-    <span><strong>Käyttöoikeus</strong> Ehdollinen</span>
+    <span><strong>Käyttöoikeus</strong> Käyttöehdoin</span>
     <span class="status">Tarkistettu <time datetime="2026-12-09">9.12.2026</time></span>
-    <span><strong>Käyttötavat</strong> <span class="use-case-meta">Analysoi, Kehitä</span></span>
+    <span><strong>Käyttötavat</strong> <span class="use-case-meta">Analyysi, Kehitys</span></span>
   </div>
   <details class="resource-details" open>
     <summary aria-label="Choro Songbook Corpus: lisätiedot">Lisätiedot</summary>
@@ -787,9 +998,9 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
   </div>
   <div class="resource-meta">
     <span><strong>Saatavuus</strong> Massalataus</span>
-    <span><strong>Käyttöoikeus</strong> Ehdollinen</span>
+    <span><strong>Käyttöoikeus</strong> Käyttöehdoin</span>
     <span class="status">Tarkistettu <time datetime="2026-12-09">9.12.2026</time></span>
-    <span><strong>Käyttötavat</strong> <span class="use-case-meta">Analysoi, Kehitä</span></span>
+    <span><strong>Käyttötavat</strong> <span class="use-case-meta">Analyysi, Kehitys</span></span>
   </div>
   <details class="resource-details" open>
     <summary aria-label="Jazz Harmony Treebank: lisätiedot">Lisätiedot</summary>
@@ -818,9 +1029,9 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
   </div>
   <div class="resource-meta">
     <span><strong>Saatavuus</strong> Massalataus</span>
-    <span><strong>Käyttöoikeus</strong> Ehdollinen</span>
+    <span><strong>Käyttöoikeus</strong> Käyttöehdoin</span>
     <span class="status">Tarkistettu <time datetime="2026-12-09">9.12.2026</time></span>
-    <span><strong>Käyttötavat</strong> <span class="use-case-meta">Analysoi, Kehitä, Harjoittele</span></span>
+    <span><strong>Käyttötavat</strong> <span class="use-case-meta">Analyysi, Kehitys, Harjoittelu</span></span>
   </div>
   <details class="resource-details" open>
     <summary aria-label="Groove MIDI Dataset: lisätiedot">Lisätiedot</summary>
@@ -852,9 +1063,9 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
   </div>
   <div class="resource-meta">
     <span><strong>Saatavuus</strong> Massalataus</span>
-    <span><strong>Käyttöoikeus</strong> Ehdollinen</span>
+    <span><strong>Käyttöoikeus</strong> Käyttöehdoin</span>
     <span class="status">Tarkistettu <time datetime="2026-12-09">9.12.2026</time></span>
-    <span><strong>Käyttötavat</strong> <span class="use-case-meta">Analysoi, Kehitä</span></span>
+    <span><strong>Käyttötavat</strong> <span class="use-case-meta">Analyysi, Kehitys</span></span>
   </div>
   <details class="resource-details" open>
     <summary aria-label="GuitarSet: lisätiedot">Lisätiedot</summary>
@@ -886,9 +1097,9 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
   </div>
   <div class="resource-meta">
     <span><strong>Saatavuus</strong> Massalataus</span>
-    <span><strong>Käyttöoikeus</strong> Ehdollinen</span>
+    <span><strong>Käyttöoikeus</strong> Käyttöehdoin</span>
     <span class="status">Tarkistettu <time datetime="2026-12-09">9.12.2026</time></span>
-    <span><strong>Käyttötavat</strong> <span class="use-case-meta">Analysoi, Kehitä</span></span>
+    <span><strong>Käyttötavat</strong> <span class="use-case-meta">Analyysi, Kehitys</span></span>
   </div>
   <details class="resource-details" open>
     <summary aria-label="PiJAMA: lisätiedot">Lisätiedot</summary>
@@ -920,7 +1131,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
     <span><strong>Saatavuus</strong> Hakemus</span>
     <span><strong>Käyttöoikeus</strong> Rajoitettu</span>
     <span class="status">Tarkistettu <time datetime="2026-12-09">9.12.2026</time></span>
-    <span><strong>Käyttötavat</strong> <span class="use-case-meta">Analysoi, Kehitä</span></span>
+    <span><strong>Käyttötavat</strong> <span class="use-case-meta">Analyysi, Kehitys</span></span>
   </div>
   <details class="resource-details" open>
     <summary aria-label="DadaGP: lisätiedot">Lisätiedot</summary>
@@ -951,9 +1162,9 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
   </div>
   <div class="resource-meta">
     <span><strong>Saatavuus</strong> Massalataus</span>
-    <span><strong>Käyttöoikeus</strong> Ehdollinen</span>
+    <span><strong>Käyttöoikeus</strong> Käyttöehdoin</span>
     <span class="status">Tarkistettu <time datetime="2026-12-09">9.12.2026</time></span>
-    <span><strong>Käyttötavat</strong> <span class="use-case-meta">Analysoi, Kehitä</span></span>
+    <span><strong>Käyttötavat</strong> <span class="use-case-meta">Analyysi, Kehitys</span></span>
   </div>
   <details class="resource-details" open>
     <summary aria-label="BabySlakh: lisätiedot">Lisätiedot</summary>
@@ -987,9 +1198,9 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
   </div>
   <div class="resource-meta">
     <span><strong>Saatavuus</strong> Massalataus</span>
-    <span><strong>Käyttöoikeus</strong> Ehdollinen</span>
+    <span><strong>Käyttöoikeus</strong> Käyttöehdoin</span>
     <span class="status">Tarkistettu <time datetime="2026-12-09">9.12.2026</time></span>
-    <span><strong>Käyttötavat</strong> <span class="use-case-meta">Analysoi, Kehitä</span></span>
+    <span><strong>Käyttötavat</strong> <span class="use-case-meta">Analyysi, Kehitys</span></span>
   </div>
   <details class="resource-details" open>
     <summary aria-label="Slakh2100 / Slakh2100-redux: lisätiedot">Lisätiedot</summary>
@@ -1023,9 +1234,9 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
   </div>
   <div class="resource-meta">
     <span><strong>Saatavuus</strong> Massalataus</span>
-    <span><strong>Käyttöoikeus</strong> Ehdollinen</span>
+    <span><strong>Käyttöoikeus</strong> Käyttöehdoin</span>
     <span class="status">Tarkistettu <time datetime="2026-12-09">9.12.2026</time></span>
-    <span><strong>Käyttötavat</strong> <span class="use-case-meta">Analysoi, Kehitä</span></span>
+    <span><strong>Käyttötavat</strong> <span class="use-case-meta">Analyysi, Kehitys</span></span>
   </div>
   <details class="resource-details" open>
     <summary aria-label="Freesound Loop Dataset: lisätiedot">Lisätiedot</summary>
@@ -1061,7 +1272,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
     <span><strong>Saatavuus</strong> Massalataus</span>
     <span><strong>Käyttöoikeus</strong> Rajoitettu</span>
     <span class="status">Tarkistettu <time datetime="2026-12-09">9.12.2026</time></span>
-    <span><strong>Käyttötavat</strong> <span class="use-case-meta">Analysoi, Kehitä</span></span>
+    <span><strong>Käyttötavat</strong> <span class="use-case-meta">Analyysi, Kehitys</span></span>
   </div>
   <details class="resource-details" open>
     <summary aria-label="IDMT-SMT-Bass-Single-Track: lisätiedot">Lisätiedot</summary>
@@ -1096,7 +1307,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
     <span><strong>Saatavuus</strong> Massalataus</span>
     <span><strong>Käyttöoikeus</strong> Rajoitettu</span>
     <span class="status">Tarkistettu <time datetime="2026-12-09">9.12.2026</time></span>
-    <span><strong>Käyttötavat</strong> <span class="use-case-meta">Analysoi, Kehitä</span></span>
+    <span><strong>Käyttötavat</strong> <span class="use-case-meta">Analyysi, Kehitys</span></span>
   </div>
   <details class="resource-details" open>
     <summary aria-label="FiloBass: lisätiedot">Lisätiedot</summary>
@@ -1136,7 +1347,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
     <span><strong>Saatavuus</strong> Verkkokäyttö</span>
     <span><strong>Käyttöoikeus</strong> Tarkistettava</span>
     <span class="status">Tarkistettu <time datetime="2026-12-09">9.12.2026</time></span>
-    <span><strong>Käyttötavat</strong> <span class="use-case-meta">Harjoittele, Soita bändissä</span></span>
+    <span><strong>Käyttötavat</strong> <span class="use-case-meta">Harjoittelu, Yhteissoitto</span></span>
   </div>
   <details class="resource-details" open>
     <summary aria-label="OpenJazzBook: lisätiedot">Lisätiedot</summary>
@@ -1193,7 +1404,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
     <span><strong>Saatavuus</strong> Verkkokäyttö</span>
     <span><strong>Käyttöoikeus</strong> Tarkistettava</span>
     <span class="status">Tarkistettu <time datetime="2026-12-09">9.12.2026</time></span>
-    <span><strong>Käyttötavat</strong> <span class="use-case-meta">Harjoittele, Soita bändissä</span></span>
+    <span><strong>Käyttötavat</strong> <span class="use-case-meta">Harjoittelu, Yhteissoitto</span></span>
   </div>
   <details class="resource-details" open>
     <summary aria-label="JazzLeadSheet.com: lisätiedot">Lisätiedot</summary>
@@ -1221,7 +1432,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
   </div>
   <div class="resource-meta">
     <span><strong>Saatavuus</strong> Yksittäislataus</span>
-    <span><strong>Käyttöoikeus</strong> Ehdollinen</span>
+    <span><strong>Käyttöoikeus</strong> Käyttöehdoin</span>
     <span class="status">Tarkistettu <time datetime="2026-12-09">9.12.2026</time></span>
   </div>
   <details class="resource-details" open>
@@ -1248,7 +1459,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
   </div>
   <div class="resource-meta">
     <span><strong>Saatavuus</strong> Massalataus</span>
-    <span><strong>Käyttöoikeus</strong> Ehdollinen</span>
+    <span><strong>Käyttöoikeus</strong> Käyttöehdoin</span>
     <span class="status">Tarkistettu <time datetime="2026-12-09">9.12.2026</time></span>
   </div>
   <details class="resource-details" open>
@@ -1305,7 +1516,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
     <span><strong>Saatavuus</strong> Yksittäislataus</span>
     <span><strong>Käyttöoikeus</strong> Tarkistettava</span>
     <span class="status">Tarkistettu <time datetime="2026-12-09">9.12.2026</time></span>
-    <span><strong>Käyttötavat</strong> <span class="use-case-meta">Harjoittele, Soita bändissä</span></span>
+    <span><strong>Käyttötavat</strong> <span class="use-case-meta">Harjoittelu, Yhteissoitto</span></span>
   </div>
   <details class="resource-details" open>
     <summary aria-label="Real Book ADEIDJ Vol. 1: lisätiedot">Lisätiedot</summary>
@@ -1335,9 +1546,9 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
   </div>
   <div class="resource-meta">
     <span><strong>Saatavuus</strong> Yksittäislataus</span>
-    <span><strong>Käyttöoikeus</strong> Ehdollinen</span>
+    <span><strong>Käyttöoikeus</strong> Käyttöehdoin</span>
     <span class="status">Tarkistettu <time datetime="2026-12-09">9.12.2026</time></span>
-    <span><strong>Käyttötavat</strong> <span class="use-case-meta">Harjoittele, Soita bändissä</span></span>
+    <span><strong>Käyttötavat</strong> <span class="use-case-meta">Harjoittelu, Yhteissoitto</span></span>
   </div>
   <details class="resource-details" open>
     <summary aria-label="The Contrafact Book: lisätiedot">Lisätiedot</summary>
@@ -1368,7 +1579,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
     <span><strong>Saatavuus</strong> Verkkokäyttö</span>
     <span><strong>Käyttöoikeus</strong> Tarkistettava</span>
     <span class="status">Tarkistettu <time datetime="2026-12-09">9.12.2026</time></span>
-    <span><strong>Käyttötavat</strong> <span class="use-case-meta">Soita bändissä, Analysoi</span></span>
+    <span><strong>Käyttötavat</strong> <span class="use-case-meta">Yhteissoitto, Analyysi</span></span>
   </div>
   <details class="resource-details" open>
     <summary aria-label="University of North Texas Jazz Studies Chart Library: lisätiedot">Lisätiedot</summary>
@@ -1398,9 +1609,9 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
   </div>
   <div class="resource-meta">
     <span><strong>Saatavuus</strong> Yksittäislataus</span>
-    <span><strong>Käyttöoikeus</strong> Ehdollinen</span>
+    <span><strong>Käyttöoikeus</strong> Käyttöehdoin</span>
     <span class="status">Tarkistettu <time datetime="2026-12-09">9.12.2026</time></span>
-    <span><strong>Käyttötavat</strong> <span class="use-case-meta">Soita bändissä, Harjoittele, Analysoi</span></span>
+    <span><strong>Käyttötavat</strong> <span class="use-case-meta">Yhteissoitto, Harjoittelu, Analyysi</span></span>
   </div>
   <details class="resource-details" open>
     <summary aria-label="Fredrik Lundin – Lead Sheets &amp; Scores: lisätiedot">Lisätiedot</summary>
@@ -1433,7 +1644,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
     <span><strong>Saatavuus</strong> Osin ilmainen</span>
     <span><strong>Käyttöoikeus</strong> Rajoitettu</span>
     <span class="status">Tarkistettu <time datetime="2026-12-09">9.12.2026</time></span>
-    <span><strong>Käyttötavat</strong> <span class="use-case-meta">Soita bändissä, Harjoittele, Analysoi</span></span>
+    <span><strong>Käyttötavat</strong> <span class="use-case-meta">Yhteissoitto, Harjoittelu, Analyysi</span></span>
   </div>
   <details class="resource-details" open>
     <summary aria-label="jazzleadsheets.com – Second Floor Music: lisätiedot">Lisätiedot</summary>
@@ -1467,7 +1678,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
     <span><strong>Saatavuus</strong> Yksittäislataus</span>
     <span><strong>Käyttöoikeus</strong> Tarkistettava</span>
     <span class="status">Tarkistettu <time datetime="2026-12-09">9.12.2026</time></span>
-    <span><strong>Käyttötavat</strong> <span class="use-case-meta">Soita bändissä, Harjoittele</span></span>
+    <span><strong>Käyttötavat</strong> <span class="use-case-meta">Yhteissoitto, Harjoittelu</span></span>
   </div>
   <details class="resource-details" open>
     <summary aria-label="Learn2PlayJazz – Free Band Charts: lisätiedot">Lisätiedot</summary>
@@ -1500,7 +1711,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
     <span><strong>Saatavuus</strong> Osin ilmainen</span>
     <span><strong>Käyttöoikeus</strong> Tarkistettava</span>
     <span class="status">Tarkistettu <time datetime="2026-12-09">9.12.2026</time></span>
-    <span><strong>Käyttötavat</strong> <span class="use-case-meta">Soita bändissä, Harjoittele, Analysoi</span></span>
+    <span><strong>Käyttötavat</strong> <span class="use-case-meta">Yhteissoitto, Harjoittelu, Analyysi</span></span>
   </div>
   <details class="resource-details" open>
     <summary aria-label="Reginald Chapman – Charts &amp; Scores: lisätiedot">Lisätiedot</summary>
@@ -1534,7 +1745,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
     <span><strong>Saatavuus</strong> Verkkokäyttö</span>
     <span><strong>Käyttöoikeus</strong> Tarkistettava</span>
     <span class="status">Tarkistettu <time datetime="2026-12-09">9.12.2026</time></span>
-    <span><strong>Käyttötavat</strong> <span class="use-case-meta">Soita bändissä, Analysoi</span></span>
+    <span><strong>Käyttötavat</strong> <span class="use-case-meta">Yhteissoitto, Analyysi</span></span>
   </div>
   <details class="resource-details" open>
     <summary aria-label="Steve Coleman / M-Base – Scores ja sävellysanalyysit: lisätiedot">Lisätiedot</summary>
@@ -1571,9 +1782,9 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
   </div>
   <div class="resource-meta">
     <span><strong>Saatavuus</strong> Massalataus</span>
-    <span><strong>Käyttöoikeus</strong> Ehdollinen</span>
+    <span><strong>Käyttöoikeus</strong> Käyttöehdoin</span>
     <span class="status">Tarkistettava linkki</span>
-    <span><strong>Käyttötavat</strong> <span class="use-case-meta">Harjoittele, Analysoi, Kehitä</span></span>
+    <span><strong>Käyttötavat</strong> <span class="use-case-meta">Harjoittelu, Analyysi, Kehitys</span></span>
   </div>
   <details class="resource-details" open>
     <summary aria-label="Impro-Visor: lisätiedot">Lisätiedot</summary>
@@ -1604,7 +1815,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
     <span><strong>Saatavuus</strong> Massalataus</span>
     <span><strong>Käyttöoikeus</strong> Tarkistettava</span>
     <span class="status">Tarkistettu <time datetime="2026-12-09">9.12.2026</time></span>
-    <span><strong>Käyttötavat</strong> <span class="use-case-meta">Harjoittele, Soita bändissä</span></span>
+    <span><strong>Käyttötavat</strong> <span class="use-case-meta">Harjoittelu, Yhteissoitto</span></span>
   </div>
   <details class="resource-details" open>
     <summary aria-label="iReal Pro Forums: lisätiedot">Lisätiedot</summary>
@@ -1635,7 +1846,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
     <span><strong>Saatavuus</strong> Massalataus</span>
     <span><strong>Käyttöoikeus</strong> Tarkistettava</span>
     <span class="status">Tarkistettu <time datetime="2026-12-09">9.12.2026</time></span>
-    <span><strong>Käyttötavat</strong> <span class="use-case-meta">Harjoittele, Soita bändissä</span></span>
+    <span><strong>Käyttötavat</strong> <span class="use-case-meta">Harjoittelu, Yhteissoitto</span></span>
   </div>
   <details class="resource-details" open>
     <summary aria-label="JJazzLab – song collections: lisätiedot">Lisätiedot</summary>
@@ -1719,9 +1930,9 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
   </div>
   <div class="resource-meta">
     <span><strong>Saatavuus</strong> Yksittäislataus</span>
-    <span><strong>Käyttöoikeus</strong> Ehdollinen</span>
+    <span><strong>Käyttöoikeus</strong> Käyttöehdoin</span>
     <span class="status">Tarkistettu <time datetime="2026-12-09">9.12.2026</time></span>
-    <span><strong>Käyttötavat</strong> <span class="use-case-meta">Harjoittele, Soita bändissä</span></span>
+    <span><strong>Käyttötavat</strong> <span class="use-case-meta">Harjoittelu, Yhteissoitto</span></span>
   </div>
   <details class="resource-details" open>
     <summary aria-label="Southern California Recorder Society – Play At Home: lisätiedot">Lisätiedot</summary>
@@ -1756,7 +1967,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
     <span><strong>Saatavuus</strong> Osin ilmainen</span>
     <span><strong>Käyttöoikeus</strong> Tarkistettava</span>
     <span class="status">Tarkistettu <time datetime="2026-12-09">9.12.2026</time></span>
-    <span><strong>Käyttötavat</strong> <span class="use-case-meta">Harjoittele, Soita bändissä</span></span>
+    <span><strong>Käyttötavat</strong> <span class="use-case-meta">Harjoittelu, Yhteissoitto</span></span>
   </div>
   <details class="resource-details" open>
     <summary aria-label="RecorderDots: lisätiedot">Lisätiedot</summary>
@@ -1790,7 +2001,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
     <span><strong>Saatavuus</strong> Yksittäislataus</span>
     <span><strong>Käyttöoikeus</strong> Tarkistettava</span>
     <span class="status">Tarkistettu <time datetime="2026-12-09">9.12.2026</time></span>
-    <span><strong>Käyttötavat</strong> <span class="use-case-meta">Harjoittele, Soita bändissä</span></span>
+    <span><strong>Käyttötavat</strong> <span class="use-case-meta">Harjoittelu, Yhteissoitto</span></span>
   </div>
   <details class="resource-details" open>
     <summary aria-label="Tom Gettys – MIDI Files for Early Music Players: lisätiedot">Lisätiedot</summary>
@@ -1824,7 +2035,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
     <span><strong>Saatavuus</strong> Osin ilmainen</span>
     <span><strong>Käyttöoikeus</strong> Rajoitettu</span>
     <span class="status">Tarkistettu <time datetime="2026-12-09">9.12.2026</time></span>
-    <span><strong>Käyttötavat</strong> <span class="use-case-meta">Harjoittele, Soita bändissä</span></span>
+    <span><strong>Käyttötavat</strong> <span class="use-case-meta">Harjoittelu, Yhteissoitto</span></span>
   </div>
   <details class="resource-details" open>
     <summary aria-label="American Recorder Society – Downloadable Music Libraries: lisätiedot">Lisätiedot</summary>
@@ -1858,7 +2069,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
     <span><strong>Saatavuus</strong> Verkkokäyttö</span>
     <span><strong>Käyttöoikeus</strong> Tarkistettava</span>
     <span class="status">Tarkistettu <time datetime="2026-12-09">9.12.2026</time></span>
-    <span><strong>Käyttötavat</strong> <span class="use-case-meta">Harjoittele</span></span>
+    <span><strong>Käyttötavat</strong> <span class="use-case-meta">Harjoittelu</span></span>
   </div>
   <details class="resource-details" open>
     <summary aria-label="JazzGuitar.be – Jazz Funk Guitar: lisätiedot">Lisätiedot</summary>
@@ -1892,7 +2103,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
     <span><strong>Saatavuus</strong> Yksittäislataus</span>
     <span><strong>Käyttöoikeus</strong> Tarkistettava</span>
     <span class="status">Tarkistettu <time datetime="2026-12-09">9.12.2026</time></span>
-    <span><strong>Käyttötavat</strong> <span class="use-case-meta">Harjoittele</span></span>
+    <span><strong>Käyttötavat</strong> <span class="use-case-meta">Harjoittelu</span></span>
   </div>
   <details class="resource-details" open>
     <summary aria-label="Ted Greene – Teaching Archive: lisätiedot">Lisätiedot</summary>
@@ -1926,7 +2137,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
     <span><strong>Saatavuus</strong> Yksittäislataus</span>
     <span><strong>Käyttöoikeus</strong> Rajoitettu</span>
     <span class="status">Tarkistettu <time datetime="2026-12-09">9.12.2026</time></span>
-    <span><strong>Käyttötavat</strong> <span class="use-case-meta">Harjoittele</span></span>
+    <span><strong>Käyttötavat</strong> <span class="use-case-meta">Harjoittelu</span></span>
   </div>
   <details class="resource-details" open>
     <summary aria-label="Free Bass Transcriptions: lisätiedot">Lisätiedot</summary>
@@ -1960,7 +2171,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
     <span><strong>Saatavuus</strong> Yksittäislataus</span>
     <span><strong>Käyttöoikeus</strong> Rajoitettu</span>
     <span class="status">Tarkistettu <time datetime="2026-12-09">9.12.2026</time></span>
-    <span><strong>Käyttötavat</strong> <span class="use-case-meta">Harjoittele, Soita bändissä</span></span>
+    <span><strong>Käyttötavat</strong> <span class="use-case-meta">Harjoittelu, Yhteissoitto</span></span>
   </div>
   <details class="resource-details" open>
     <summary aria-label="Flutetunes: lisätiedot">Lisätiedot</summary>
@@ -1994,7 +2205,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
     <span><strong>Saatavuus</strong> Verkkokäyttö</span>
     <span><strong>Käyttöoikeus</strong> Rajoitettu</span>
     <span class="status">Tarkistettu <time datetime="2026-12-09">9.12.2026</time></span>
-    <span><strong>Käyttötavat</strong> <span class="use-case-meta">Harjoittele, Analysoi</span></span>
+    <span><strong>Käyttötavat</strong> <span class="use-case-meta">Harjoittelu, Analyysi</span></span>
   </div>
   <details class="resource-details" open>
     <summary aria-label="Tosky Records – Time Check ja Line for Lyons: lisätiedot">Lisätiedot</summary>
@@ -2253,7 +2464,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
   </div>
   <div class="resource-meta">
     <span><strong>Saatavuus</strong> Massalataus</span>
-    <span><strong>Käyttöoikeus</strong> Ehdollinen</span>
+    <span><strong>Käyttöoikeus</strong> Käyttöehdoin</span>
     <span class="status">Tarkistettu <time datetime="2026-12-09">9.12.2026</time></span>
   </div>
   <details class="resource-details" open>
@@ -2362,7 +2573,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
   </div>
   <div class="resource-meta">
     <span><strong>Saatavuus</strong> Verkkokäyttö</span>
-    <span><strong>Käyttöoikeus</strong> Ehdollinen</span>
+    <span><strong>Käyttöoikeus</strong> Käyttöehdoin</span>
     <span class="status">Tarkistettu <time datetime="2026-12-09">9.12.2026</time></span>
   </div>
   <details class="resource-details" open>
@@ -2527,7 +2738,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
     <span><strong>Saatavuus</strong> Yksittäislataus</span>
     <span><strong>Käyttöoikeus</strong> Rajoitettu</span>
     <span class="status">Tarkistettu <time datetime="2026-12-09">9.12.2026</time></span>
-    <span><strong>Käyttötavat</strong> <span class="use-case-meta">Harjoittele, Analysoi</span></span>
+    <span><strong>Käyttötavat</strong> <span class="use-case-meta">Harjoittelu, Analyysi</span></span>
   </div>
   <details class="resource-details" open>
     <summary aria-label="Folkmusikkommissionens notsamling: lisätiedot">Lisätiedot</summary>
@@ -2589,7 +2800,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
   </div>
   <div class="resource-meta">
     <span><strong>Saatavuus</strong> Verkkokäyttö</span>
-    <span><strong>Käyttöoikeus</strong> Ehdollinen</span>
+    <span><strong>Käyttöoikeus</strong> Käyttöehdoin</span>
     <span class="status">Tarkistettava linkki</span>
   </div>
   <details class="resource-details" open>
@@ -2616,7 +2827,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
   </div>
   <div class="resource-meta">
     <span><strong>Saatavuus</strong> Hakemisto</span>
-    <span><strong>Käyttöoikeus</strong> Ehdollinen</span>
+    <span><strong>Käyttöoikeus</strong> Käyttöehdoin</span>
     <span class="status">Tarkistettava linkki</span>
   </div>
   <details class="resource-details" open>
@@ -2644,7 +2855,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
   </div>
   <div class="resource-meta">
     <span><strong>Saatavuus</strong> Verkkokäyttö</span>
-    <span><strong>Käyttöoikeus</strong> Ehdollinen</span>
+    <span><strong>Käyttöoikeus</strong> Käyttöehdoin</span>
     <span class="status">Tarkistettava linkki</span>
   </div>
   <details class="resource-details" open>
@@ -2673,7 +2884,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
     <span><strong>Saatavuus</strong> Hakemisto</span>
     <span><strong>Käyttöoikeus</strong> Tarkistettava</span>
     <span class="status">Tarkistettava linkki</span>
-    <span><strong>Käyttötavat</strong> <span class="use-case-meta">Harjoittele, Soita bändissä</span></span>
+    <span><strong>Käyttötavat</strong> <span class="use-case-meta">Harjoittelu, Yhteissoitto</span></span>
   </div>
   <details class="resource-details" open>
     <summary aria-label="Kamupeda: lisätiedot">Lisätiedot</summary>
@@ -2757,7 +2968,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
     <span><strong>Saatavuus</strong> Yksittäislataus</span>
     <span><strong>Käyttöoikeus</strong> Tarkistettava</span>
     <span class="status">Tarkistettu <time datetime="2026-12-09">9.12.2026</time></span>
-    <span><strong>Käyttötavat</strong> <span class="use-case-meta">Harjoittele, Soita bändissä</span></span>
+    <span><strong>Käyttötavat</strong> <span class="use-case-meta">Harjoittelu, Yhteissoitto</span></span>
   </div>
   <details class="resource-details" open>
     <summary aria-label="Orivesi All Stars – nuottiarkisto: lisätiedot">Lisätiedot</summary>
@@ -2789,7 +3000,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
     <span><strong>Saatavuus</strong> Yksittäislataus</span>
     <span><strong>Käyttöoikeus</strong> Tarkistettava</span>
     <span class="status">Tarkistettu <time datetime="2026-12-09">9.12.2026</time></span>
-    <span><strong>Käyttötavat</strong> <span class="use-case-meta">Harjoittele, Soita bändissä</span></span>
+    <span><strong>Käyttötavat</strong> <span class="use-case-meta">Harjoittelu, Yhteissoitto</span></span>
   </div>
   <details class="resource-details" open>
     <summary aria-label="Nuottiarkku: lisätiedot">Lisätiedot</summary>
@@ -2823,7 +3034,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
   </div>
   <div class="resource-meta">
     <span><strong>Saatavuus</strong> Osin ilmainen</span>
-    <span><strong>Käyttöoikeus</strong> Ehdollinen</span>
+    <span><strong>Käyttöoikeus</strong> Käyttöehdoin</span>
     <span class="status">Tarkistettava linkki</span>
   </div>
   <details class="resource-details" open>
@@ -2877,7 +3088,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
   </div>
   <div class="resource-meta">
     <span><strong>Saatavuus</strong> Yksittäislataus</span>
-    <span><strong>Käyttöoikeus</strong> Ehdollinen</span>
+    <span><strong>Käyttöoikeus</strong> Käyttöehdoin</span>
     <span class="status">Tarkistettava linkki</span>
   </div>
   <details class="resource-details" open>
@@ -2934,7 +3145,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
     <span><strong>Saatavuus</strong> Massalataus</span>
     <span><strong>Käyttöoikeus</strong> Avoin</span>
     <span class="status">Tarkistettu <time datetime="2026-12-09">9.12.2026</time></span>
-    <span><strong>Käyttötavat</strong> <span class="use-case-meta">Harjoittele, Soita bändissä, Analysoi</span></span>
+    <span><strong>Käyttötavat</strong> <span class="use-case-meta">Harjoittelu, Yhteissoitto, Analyysi</span></span>
   </div>
   <details class="resource-details" open>
     <summary aria-label="OpenScore String Quartets: lisätiedot">Lisätiedot</summary>
@@ -2962,7 +3173,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
   </div>
   <div class="resource-meta">
     <span><strong>Saatavuus</strong> Yksittäislataus</span>
-    <span><strong>Käyttöoikeus</strong> Ehdollinen</span>
+    <span><strong>Käyttöoikeus</strong> Käyttöehdoin</span>
     <span class="status">Tarkistettava linkki</span>
   </div>
   <details class="resource-details" open>
@@ -2989,7 +3200,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
   </div>
   <div class="resource-meta">
     <span><strong>Saatavuus</strong> Osin ilmainen</span>
-    <span><strong>Käyttöoikeus</strong> Ehdollinen</span>
+    <span><strong>Käyttöoikeus</strong> Käyttöehdoin</span>
     <span class="status">Tarkistettava linkki</span>
   </div>
   <details class="resource-details" open>
@@ -3016,9 +3227,9 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
   </div>
   <div class="resource-meta">
     <span><strong>Saatavuus</strong> Osin ilmainen</span>
-    <span><strong>Käyttöoikeus</strong> Ehdollinen</span>
+    <span><strong>Käyttöoikeus</strong> Käyttöehdoin</span>
     <span class="status">Tarkistettu <time datetime="2026-12-09">9.12.2026</time></span>
-    <span><strong>Käyttötavat</strong> <span class="use-case-meta">Harjoittele, Soita bändissä</span></span>
+    <span><strong>Käyttötavat</strong> <span class="use-case-meta">Harjoittelu, Yhteissoitto</span></span>
   </div>
   <details class="resource-details" open>
     <summary aria-label="Dolmetsch Online – nuotit: lisätiedot">Lisätiedot</summary>
@@ -3055,7 +3266,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
   </div>
   <div class="resource-meta">
     <span><strong>Saatavuus</strong> Osin ilmainen</span>
-    <span><strong>Käyttöoikeus</strong> Ehdollinen</span>
+    <span><strong>Käyttöoikeus</strong> Käyttöehdoin</span>
     <span class="status">Tarkistettava linkki</span>
   </div>
   <details class="resource-details" open>
@@ -3082,7 +3293,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
   </div>
   <div class="resource-meta">
     <span><strong>Saatavuus</strong> Verkkokäyttö</span>
-    <span><strong>Käyttöoikeus</strong> Ehdollinen</span>
+    <span><strong>Käyttöoikeus</strong> Käyttöehdoin</span>
     <span class="status">Tarkistettava linkki</span>
   </div>
   <details class="resource-details" open>
@@ -3109,7 +3320,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
   </div>
   <div class="resource-meta">
     <span><strong>Saatavuus</strong> Verkkokäyttö</span>
-    <span><strong>Käyttöoikeus</strong> Ehdollinen</span>
+    <span><strong>Käyttöoikeus</strong> Käyttöehdoin</span>
     <span class="status">Tarkistettava linkki</span>
   </div>
   <details class="resource-details" open>
@@ -3137,7 +3348,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
   </div>
   <div class="resource-meta">
     <span><strong>Saatavuus</strong> Verkkokäyttö</span>
-    <span><strong>Käyttöoikeus</strong> Ehdollinen</span>
+    <span><strong>Käyttöoikeus</strong> Käyttöehdoin</span>
     <span class="status">Tarkistettava linkki</span>
   </div>
   <details class="resource-details" open>
@@ -3164,7 +3375,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
   </div>
   <div class="resource-meta">
     <span><strong>Saatavuus</strong> Osin ilmainen</span>
-    <span><strong>Käyttöoikeus</strong> Ehdollinen</span>
+    <span><strong>Käyttöoikeus</strong> Käyttöehdoin</span>
     <span class="status">Tarkistettava linkki</span>
   </div>
   <details class="resource-details" open>
@@ -3191,7 +3402,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
   </div>
   <div class="resource-meta">
     <span><strong>Saatavuus</strong> Hakemisto</span>
-    <span><strong>Käyttöoikeus</strong> Ehdollinen</span>
+    <span><strong>Käyttöoikeus</strong> Käyttöehdoin</span>
     <span class="status">Tarkistettava linkki</span>
   </div>
   <details class="resource-details" open>
@@ -3219,7 +3430,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
   </div>
   <div class="resource-meta">
     <span><strong>Saatavuus</strong> Verkkokäyttö</span>
-    <span><strong>Käyttöoikeus</strong> Ehdollinen</span>
+    <span><strong>Käyttöoikeus</strong> Käyttöehdoin</span>
     <span class="status">Tarkistettava linkki</span>
   </div>
   <details class="resource-details" open>
@@ -3305,7 +3516,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
   </div>
   <div class="resource-meta">
     <span><strong>Saatavuus</strong> API / dump</span>
-    <span><strong>Käyttöoikeus</strong> Ehdollinen</span>
+    <span><strong>Käyttöoikeus</strong> Käyttöehdoin</span>
     <span class="status">Tarkistettava linkki</span>
   </div>
   <details class="resource-details" open>
@@ -3361,7 +3572,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
   </div>
   <div class="resource-meta">
     <span><strong>Saatavuus</strong> Verkkokäyttö</span>
-    <span><strong>Käyttöoikeus</strong> Ehdollinen</span>
+    <span><strong>Käyttöoikeus</strong> Käyttöehdoin</span>
     <span class="status">Tarkistettava linkki</span>
   </div>
   <details class="resource-details" open>
@@ -3388,7 +3599,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
   </div>
   <div class="resource-meta">
     <span><strong>Saatavuus</strong> API / dump</span>
-    <span><strong>Käyttöoikeus</strong> Ehdollinen</span>
+    <span><strong>Käyttöoikeus</strong> Käyttöehdoin</span>
     <span class="status">Tarkistettava linkki</span>
   </div>
   <details class="resource-details" open>
@@ -3589,9 +3800,9 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
   </div>
   <div class="resource-meta">
     <span><strong>Saatavuus</strong> API / dump</span>
-    <span><strong>Käyttöoikeus</strong> Ehdollinen</span>
+    <span><strong>Käyttöoikeus</strong> Käyttöehdoin</span>
     <span class="status">Tarkistettu <time datetime="2026-12-09">9.12.2026</time></span>
-    <span><strong>Käyttötavat</strong> <span class="use-case-meta">Analysoi, Kehitä</span></span>
+    <span><strong>Käyttötavat</strong> <span class="use-case-meta">Analyysi, Kehitys</span></span>
   </div>
   <details class="resource-details" open>
     <summary aria-label="RISM Online: lisätiedot">Lisätiedot</summary>
@@ -3622,7 +3833,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
     <span><strong>Saatavuus</strong> Verkkokäyttö</span>
     <span><strong>Käyttöoikeus</strong> Tarkistettava</span>
     <span class="status">Tarkistettu <time datetime="2026-12-09">9.12.2026</time></span>
-    <span><strong>Käyttötavat</strong> <span class="use-case-meta">Harjoittele, Analysoi</span></span>
+    <span><strong>Käyttötavat</strong> <span class="use-case-meta">Harjoittelu, Analyysi</span></span>
   </div>
   <details class="resource-details" open>
     <summary aria-label="Tunepal: lisätiedot">Lisätiedot</summary>
@@ -3653,7 +3864,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
     <span><strong>Saatavuus</strong> Massalataus</span>
     <span><strong>Käyttöoikeus</strong> Avoin</span>
     <span class="status">Tarkistettu <time datetime="2026-12-09">9.12.2026</time></span>
-    <span><strong>Käyttötavat</strong> <span class="use-case-meta">Analysoi, Kehitä</span></span>
+    <span><strong>Käyttötavat</strong> <span class="use-case-meta">Analyysi, Kehitys</span></span>
   </div>
   <details class="resource-details" open>
     <summary aria-label="mirdata: lisätiedot">Lisätiedot</summary>
@@ -3688,7 +3899,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
     <span><strong>Saatavuus</strong> Massalataus</span>
     <span><strong>Käyttöoikeus</strong> Avoin</span>
     <span class="status">Tarkistettu <time datetime="2026-12-09">9.12.2026</time></span>
-    <span><strong>Käyttötavat</strong> <span class="use-case-meta">Analysoi, Kehitä</span></span>
+    <span><strong>Käyttötavat</strong> <span class="use-case-meta">Analyysi, Kehitys</span></span>
   </div>
   <details class="resource-details" open>
     <summary aria-label="jams: lisätiedot">Lisätiedot</summary>
@@ -3722,7 +3933,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
     <span><strong>Saatavuus</strong> Massalataus</span>
     <span><strong>Käyttöoikeus</strong> Avoin</span>
     <span class="status">Tarkistettu <time datetime="2026-12-09">9.12.2026</time></span>
-    <span><strong>Käyttötavat</strong> <span class="use-case-meta">Analysoi, Kehitä</span></span>
+    <span><strong>Käyttötavat</strong> <span class="use-case-meta">Analyysi, Kehitys</span></span>
   </div>
   <details class="resource-details" open>
     <summary aria-label="mir_eval: lisätiedot">Lisätiedot</summary>
@@ -3756,7 +3967,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
     <span><strong>Saatavuus</strong> Massalataus</span>
     <span><strong>Käyttöoikeus</strong> Avoin</span>
     <span class="status">Tarkistettu <time datetime="2026-12-09">9.12.2026</time></span>
-    <span><strong>Käyttötavat</strong> <span class="use-case-meta">Analysoi, Kehitä</span></span>
+    <span><strong>Käyttötavat</strong> <span class="use-case-meta">Analyysi, Kehitys</span></span>
   </div>
   <details class="resource-details" open>
     <summary aria-label="librosa: lisätiedot">Lisätiedot</summary>
@@ -3790,7 +4001,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
     <span><strong>Saatavuus</strong> Massalataus</span>
     <span><strong>Käyttöoikeus</strong> Avoin</span>
     <span class="status">Tarkistettu <time datetime="2026-12-09">9.12.2026</time></span>
-    <span><strong>Käyttötavat</strong> <span class="use-case-meta">Analysoi, Kehitä</span></span>
+    <span><strong>Käyttötavat</strong> <span class="use-case-meta">Analyysi, Kehitys</span></span>
   </div>
   <details class="resource-details" open>
     <summary aria-label="pretty_midi: lisätiedot">Lisätiedot</summary>
@@ -3821,9 +4032,9 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
   </div>
   <div class="resource-meta">
     <span><strong>Saatavuus</strong> Massalataus</span>
-    <span><strong>Käyttöoikeus</strong> Ehdollinen</span>
+    <span><strong>Käyttöoikeus</strong> Käyttöehdoin</span>
     <span class="status">Tarkistettu <time datetime="2026-12-09">9.12.2026</time></span>
-    <span><strong>Käyttötavat</strong> <span class="use-case-meta">Analysoi, Kehitä</span></span>
+    <span><strong>Käyttötavat</strong> <span class="use-case-meta">Analyysi, Kehitys</span></span>
   </div>
   <details class="resource-details" open>
     <summary aria-label="music21: lisätiedot">Lisätiedot</summary>
@@ -3857,7 +4068,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
     <span><strong>Saatavuus</strong> Massalataus</span>
     <span><strong>Käyttöoikeus</strong> Avoin</span>
     <span class="status">Tarkistettu <time datetime="2026-12-09">9.12.2026</time></span>
-    <span><strong>Käyttötavat</strong> <span class="use-case-meta">Analysoi, Kehitä</span></span>
+    <span><strong>Käyttötavat</strong> <span class="use-case-meta">Analyysi, Kehitys</span></span>
   </div>
   <details class="resource-details" open>
     <summary aria-label="Partitura: lisätiedot">Lisätiedot</summary>
@@ -3891,7 +4102,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
     <span><strong>Saatavuus</strong> Massalataus</span>
     <span><strong>Käyttöoikeus</strong> Avoin</span>
     <span class="status">Tarkistettu <time datetime="2026-12-09">9.12.2026</time></span>
-    <span><strong>Käyttötavat</strong> <span class="use-case-meta">Analysoi, Kehitä</span></span>
+    <span><strong>Käyttötavat</strong> <span class="use-case-meta">Analyysi, Kehitys</span></span>
   </div>
   <details class="resource-details" open>
     <summary aria-label="PyGuitarPro: lisätiedot">Lisätiedot</summary>
@@ -3924,9 +4135,9 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
   </div>
   <div class="resource-meta">
     <span><strong>Saatavuus</strong> Verkkokäyttö</span>
-    <span><strong>Käyttöoikeus</strong> Ehdollinen</span>
+    <span><strong>Käyttöoikeus</strong> Käyttöehdoin</span>
     <span class="status">Tarkistettu <time datetime="2026-12-09">9.12.2026</time></span>
-    <span><strong>Käyttötavat</strong> <span class="use-case-meta">Analysoi, Kehitä</span></span>
+    <span><strong>Käyttötavat</strong> <span class="use-case-meta">Analyysi, Kehitys</span></span>
   </div>
   <details class="resource-details" open>
     <summary aria-label="FMP Notebooks: lisätiedot">Lisätiedot</summary>
@@ -3961,7 +4172,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
     <span><strong>Saatavuus</strong> Massalataus</span>
     <span><strong>Käyttöoikeus</strong> Avoin</span>
     <span class="status">Tarkistettu <time datetime="2026-12-09">9.12.2026</time></span>
-    <span><strong>Käyttötavat</strong> <span class="use-case-meta">Analysoi, Kehitä</span></span>
+    <span><strong>Käyttötavat</strong> <span class="use-case-meta">Analyysi, Kehitys</span></span>
   </div>
   <details class="resource-details" open>
     <summary aria-label="libfmp: lisätiedot">Lisätiedot</summary>
@@ -3996,7 +4207,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
     <span><strong>Saatavuus</strong> Yksittäislataus</span>
     <span><strong>Käyttöoikeus</strong> Avoin</span>
     <span class="status">Tarkistettu <time datetime="2026-12-09">9.12.2026</time></span>
-    <span><strong>Käyttötavat</strong> <span class="use-case-meta">Harjoittele, Analysoi</span></span>
+    <span><strong>Käyttötavat</strong> <span class="use-case-meta">Harjoittelu, Analyysi</span></span>
   </div>
   <details class="resource-details" open>
     <summary aria-label="Sonic Visualiser: lisätiedot">Lisätiedot</summary>
@@ -4030,7 +4241,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
     <span><strong>Saatavuus</strong> Massalataus</span>
     <span><strong>Käyttöoikeus</strong> Avoin</span>
     <span class="status">Tarkistettu <time datetime="2026-12-09">9.12.2026</time></span>
-    <span><strong>Käyttötavat</strong> <span class="use-case-meta">Analysoi, Kehitä</span></span>
+    <span><strong>Käyttötavat</strong> <span class="use-case-meta">Analyysi, Kehitys</span></span>
   </div>
   <details class="resource-details" open>
     <summary aria-label="Basic Pitch: lisätiedot">Lisätiedot</summary>
@@ -4063,7 +4274,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
     <span><strong>Saatavuus</strong> Massalataus</span>
     <span><strong>Käyttöoikeus</strong> Avoin</span>
     <span class="status">Tarkistettu <time datetime="2026-12-09">9.12.2026</time></span>
-    <span><strong>Käyttötavat</strong> <span class="use-case-meta">Analysoi, Kehitä</span></span>
+    <span><strong>Käyttötavat</strong> <span class="use-case-meta">Analyysi, Kehitys</span></span>
   </div>
   <details class="resource-details" open>
     <summary aria-label="Freesound Loop Annotator: lisätiedot">Lisätiedot</summary>
@@ -4096,9 +4307,9 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
   </div>
   <div class="resource-meta">
     <span><strong>Saatavuus</strong> Verkkokäyttö</span>
-    <span><strong>Käyttöoikeus</strong> Ehdollinen</span>
+    <span><strong>Käyttöoikeus</strong> Käyttöehdoin</span>
     <span class="status">Tarkistettu <time datetime="2026-12-09">9.12.2026</time></span>
-    <span><strong>Käyttötavat</strong> <span class="use-case-meta">Harjoittele, Analysoi</span></span>
+    <span><strong>Käyttötavat</strong> <span class="use-case-meta">Harjoittelu, Analyysi</span></span>
   </div>
   <details class="resource-details" open>
     <summary aria-label="Open Music Theory: lisätiedot">Lisätiedot</summary>
@@ -4132,7 +4343,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
     <span><strong>Saatavuus</strong> Massalataus</span>
     <span><strong>Käyttöoikeus</strong> Avoin</span>
     <span class="status">Tarkistettu <time datetime="2026-12-09">9.12.2026</time></span>
-    <span><strong>Käyttötavat</strong> <span class="use-case-meta">Kehitä, Harjoittele</span></span>
+    <span><strong>Käyttötavat</strong> <span class="use-case-meta">Kehitys, Harjoittelu</span></span>
   </div>
   <details class="resource-details" open>
     <summary aria-label="alphaTab: lisätiedot">Lisätiedot</summary>
@@ -4166,7 +4377,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
     <span><strong>Saatavuus</strong> Massalataus</span>
     <span><strong>Käyttöoikeus</strong> Avoin</span>
     <span class="status">Tarkistettu <time datetime="2026-12-09">9.12.2026</time></span>
-    <span><strong>Käyttötavat</strong> <span class="use-case-meta">Kehitä, Analysoi</span></span>
+    <span><strong>Käyttötavat</strong> <span class="use-case-meta">Kehitys, Analyysi</span></span>
   </div>
   <details class="resource-details" open>
     <summary aria-label="Verovio: lisätiedot">Lisätiedot</summary>
@@ -4200,7 +4411,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
     <span><strong>Saatavuus</strong> Massalataus</span>
     <span><strong>Käyttöoikeus</strong> Avoin</span>
     <span class="status">Tarkistettu <time datetime="2026-12-09">9.12.2026</time></span>
-    <span><strong>Käyttötavat</strong> <span class="use-case-meta">Kehitä, Soita bändissä, Harjoittele</span></span>
+    <span><strong>Käyttötavat</strong> <span class="use-case-meta">Kehitys, Yhteissoitto, Harjoittelu</span></span>
   </div>
   <details class="resource-details" open>
     <summary aria-label="ChordPro: lisätiedot">Lisätiedot</summary>
@@ -4231,7 +4442,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
 <h2>Käyttöoikeudet ja tarkistustila</h2>
 <p>Ilmainen kuunneltava tai ladattava nuotti ei ole sama asia kuin avoin musiikkidata. Myös public domain -sävellyksen uudempi sovitus tai digitointi voi olla suojattu. Yhdysvaltain public domain -merkintää ei pidä tulkita automaattisesti Suomen/EU:n oikeustilaksi.</p>
 <div class="rights-info">
-<article class="panel"><h3>Käyttöoikeuden luokat</h3><ul><li><strong>Avoin:</strong> lähteellä ilmoitettu laaja avoin lupa/CC0. Tarkista silti sisältökohtaiset oikeudet.</li><li><strong>Ehdollinen:</strong> avoin osa-aineisto, attribuutio, NC/SA/ODbL, alueellinen public domain tai kohdekohtainen lisenssi.</li><li><strong>Tarkistettava:</strong> maksuton käyttö tai lataus mahdollinen, mutta uudelleenkäytön lupa ei ole varmistunut.</li><li><strong>Rajoitettu:</strong> esimerkiksi tutkimushakemus tai opetuskäyttö. Ei automaattista importointia julkiseen palveluun.</li></ul><p>Nämä luokat ovat hakemiston suuntaa-antavia luokituksia, eivät oikeudellisia arvioita yksittäisistä teoksista.</p></article>
+<article class="panel"><h3>Käyttöoikeuden luokat</h3><ul><li><strong>Avoin:</strong> lähteellä ilmoitettu laaja avoin lupa/CC0. Tarkista silti sisältökohtaiset oikeudet.</li><li><strong>Käyttöehdoin:</strong> avoin osa-aineisto, attribuutio, NC/SA/ODbL, alueellinen public domain tai kohdekohtainen lisenssi.</li><li><strong>Tarkistettava:</strong> maksuton käyttö tai lataus mahdollinen, mutta uudelleenkäytön lupa ei ole varmistunut.</li><li><strong>Rajoitettu:</strong> esimerkiksi tutkimushakemus tai opetuskäyttö. Ei automaattista importointia julkiseen palveluun.</li></ul><p>Nämä luokat ovat hakemiston suuntaa-antavia luokituksia, eivät oikeudellisia arvioita yksittäisistä teoksista.</p></article>
 </div>
 <p class="subtle">Lähdekohtaiset käyttöoikeusviitteet ovat korttien yhteydessä. Kortin tarkistuspäivä kertoo, milloin lähteen sivu tai ensisijainen dokumentti avattiin tai löytyi haussa. Se ei tarkoita jokaisen tiedoston, latauslinkin tai teoksen oikeuksien tarkastusta. Muut linkit ovat jatkokartoituksen ehdokkaita.</p>
 </section>
@@ -4257,6 +4468,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
   const storageKey = 'ufb-pins-v1';
   const query = byId('query');
   const filterPanel = query.closest('.filters');
+  const controls = filterPanel.closest('.catalog-controls');
   const catalog = byId('catalog');
   const categoryMenu = byId('category-menu');
   const sidebar = categoryMenu.closest('.catalog-sidebar');
@@ -4265,8 +4477,11 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
   const contentShortcuts = [...contentMenu.querySelectorAll('[data-content-value]')];
   const useCase = byId('use-case');
   const useCaseShortcuts = [...filterPanel.querySelectorAll('[data-use-case]')];
-  const categoryLinks = new Map(
-    [...categoryMenu.querySelectorAll('a')].map(link => [decodeURIComponent(link.hash.slice(1)), link]),
+  const linkCategories = new Map(
+    [...categoryMenu.querySelectorAll('[data-category]')].map(item => [item.dataset.category, item]),
+  );
+  const resourceLinks = new Map(
+    [...categoryMenu.querySelectorAll('[data-resource-link]')].map(item => [item.dataset.resourceLink, item]),
   );
   const wideLayout = window.matchMedia('(min-width: 850px)');
   const favorites = byId('only-pins');
@@ -4292,7 +4507,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
 
   const sections = [...catalog.querySelectorAll('.resource-section')].map(section => ({
     element: section,
-    sidebarLink: categoryLinks.get(section.querySelector('h2').id),
+    sidebarCategory: linkCategories.get(section.querySelector('h2').id),
     count: section.querySelector('.count'),
     cards: [...section.querySelectorAll('.resource')].map(element => {
       const resource = byResourceId.get(element.dataset.resourceId);
@@ -4301,6 +4516,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
       return {
         element,
         resource,
+        sidebarLink: resourceLinks.get(resource.id),
         pin: element.querySelector('.pin'),
         details: element.querySelector('.resource-details'),
         searchText: normalise([name, url, category, ...genres, ...formats, ...contents, scope, description,
@@ -4357,7 +4573,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
 
     for (const section of sections) {
       let count = 0;
-      for (const {element, resource, searchText, pin} of section.cards) {
+      for (const {element, resource, sidebarLink, searchText, pin} of section.cards) {
         const pinned = pins.has(resource.id);
         const matches = (!onlyPins || pinned) && words.every(word => searchText.includes(word))
           && activeFilters.every(({value, field}) => {
@@ -4368,6 +4584,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
             return Array.isArray(entry) ? entry.includes(value) : String(entry) === value;
           });
         element.hidden = !matches;
+        sidebarLink.hidden = !matches;
         pin.setAttribute('aria-pressed', String(pinned));
         pin.textContent = pinned ? '★ Suosikki' : '☆ Suosikki';
         if (matches) {
@@ -4377,8 +4594,8 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
       }
       section.element.hidden = count === 0;
       section.count.textContent = count === 1 ? '1 lähde' : count + ' lähdettä';
-      section.sidebarLink.parentElement.hidden = count === 0;
-      section.sidebarLink.querySelector('.nav-count').textContent = count;
+      section.sidebarCategory.hidden = count === 0;
+      section.sidebarCategory.querySelector('.nav-count').textContent = count;
     }
 
     const noResults = shown.length === 0;
@@ -4436,16 +4653,16 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
   }
 
   function measurePinnedControls() {
-    const filterHeight = filterPanel.offsetHeight;
+    const controlsHeight = controls.offsetHeight;
     const mobileSidebarHeight = wideLayout.matches ? 0 : sidebar.offsetHeight;
     const {style} = document.documentElement;
-    style.setProperty('--filter-height', filterHeight + 'px');
+    style.setProperty('--controls-height', controlsHeight + 'px');
     style.setProperty('--mobile-sidebar-height', mobileSidebarHeight + 'px');
   }
 
   wideLayout.addEventListener('change', updateSidebar);
   categoryMenu.addEventListener('click', event => {
-    if (!wideLayout.matches && event.target.closest('a') &&
+    if (!wideLayout.matches && event.target.closest('.category-jump') &&
         !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
       categoryMenu.open = false;
       measurePinnedControls();
@@ -4562,7 +4779,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
   document.documentElement.classList.add('js');
   measurePinnedControls();
   const controlsObserver = new ResizeObserver(measurePinnedControls);
-  controlsObserver.observe(filterPanel);
+  controlsObserver.observe(controls);
   controlsObserver.observe(sidebar);
 })();
 

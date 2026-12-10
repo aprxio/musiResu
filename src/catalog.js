@@ -8,6 +8,7 @@
   const storageKey = 'ufb-pins-v1';
   const query = byId('query');
   const filterPanel = query.closest('.filters');
+  const controls = filterPanel.closest('.catalog-controls');
   const catalog = byId('catalog');
   const categoryMenu = byId('category-menu');
   const sidebar = categoryMenu.closest('.catalog-sidebar');
@@ -16,8 +17,11 @@
   const contentShortcuts = [...contentMenu.querySelectorAll('[data-content-value]')];
   const useCase = byId('use-case');
   const useCaseShortcuts = [...filterPanel.querySelectorAll('[data-use-case]')];
-  const categoryLinks = new Map(
-    [...categoryMenu.querySelectorAll('a')].map(link => [decodeURIComponent(link.hash.slice(1)), link]),
+  const linkCategories = new Map(
+    [...categoryMenu.querySelectorAll('[data-category]')].map(item => [item.dataset.category, item]),
+  );
+  const resourceLinks = new Map(
+    [...categoryMenu.querySelectorAll('[data-resource-link]')].map(item => [item.dataset.resourceLink, item]),
   );
   const wideLayout = window.matchMedia('(min-width: 850px)');
   const favorites = byId('only-pins');
@@ -43,7 +47,7 @@
 
   const sections = [...catalog.querySelectorAll('.resource-section')].map(section => ({
     element: section,
-    sidebarLink: categoryLinks.get(section.querySelector('h2').id),
+    sidebarCategory: linkCategories.get(section.querySelector('h2').id),
     count: section.querySelector('.count'),
     cards: [...section.querySelectorAll('.resource')].map(element => {
       const resource = byResourceId.get(element.dataset.resourceId);
@@ -52,6 +56,7 @@
       return {
         element,
         resource,
+        sidebarLink: resourceLinks.get(resource.id),
         pin: element.querySelector('.pin'),
         details: element.querySelector('.resource-details'),
         searchText: normalise([name, url, category, ...genres, ...formats, ...contents, scope, description,
@@ -108,7 +113,7 @@
 
     for (const section of sections) {
       let count = 0;
-      for (const {element, resource, searchText, pin} of section.cards) {
+      for (const {element, resource, sidebarLink, searchText, pin} of section.cards) {
         const pinned = pins.has(resource.id);
         const matches = (!onlyPins || pinned) && words.every(word => searchText.includes(word))
           && activeFilters.every(({value, field}) => {
@@ -119,6 +124,7 @@
             return Array.isArray(entry) ? entry.includes(value) : String(entry) === value;
           });
         element.hidden = !matches;
+        sidebarLink.hidden = !matches;
         pin.setAttribute('aria-pressed', String(pinned));
         pin.textContent = pinned ? '★ Suosikki' : '☆ Suosikki';
         if (matches) {
@@ -128,8 +134,8 @@
       }
       section.element.hidden = count === 0;
       section.count.textContent = count === 1 ? '1 lähde' : count + ' lähdettä';
-      section.sidebarLink.parentElement.hidden = count === 0;
-      section.sidebarLink.querySelector('.nav-count').textContent = count;
+      section.sidebarCategory.hidden = count === 0;
+      section.sidebarCategory.querySelector('.nav-count').textContent = count;
     }
 
     const noResults = shown.length === 0;
@@ -187,16 +193,16 @@
   }
 
   function measurePinnedControls() {
-    const filterHeight = filterPanel.offsetHeight;
+    const controlsHeight = controls.offsetHeight;
     const mobileSidebarHeight = wideLayout.matches ? 0 : sidebar.offsetHeight;
     const {style} = document.documentElement;
-    style.setProperty('--filter-height', filterHeight + 'px');
+    style.setProperty('--controls-height', controlsHeight + 'px');
     style.setProperty('--mobile-sidebar-height', mobileSidebarHeight + 'px');
   }
 
   wideLayout.addEventListener('change', updateSidebar);
   categoryMenu.addEventListener('click', event => {
-    if (!wideLayout.matches && event.target.closest('a') &&
+    if (!wideLayout.matches && event.target.closest('.category-jump') &&
         !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
       categoryMenu.open = false;
       measurePinnedControls();
@@ -313,6 +319,6 @@
   document.documentElement.classList.add('js');
   measurePinnedControls();
   const controlsObserver = new ResizeObserver(measurePinnedControls);
-  controlsObserver.observe(filterPanel);
+  controlsObserver.observe(controls);
   controlsObserver.observe(sidebar);
 })();

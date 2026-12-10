@@ -11,9 +11,9 @@
   --hero-ink: #f7f5eb;
   --focus: #ae6315;
   --sticky-inset: .5rem;
-  --filter-height: 0px;
+  --controls-height: 0px;
   --mobile-sidebar-height: 0px;
-  --sidebar-top: calc(var(--sticky-inset) + var(--filter-height) + .5rem);
+  --sidebar-top: calc(var(--sticky-inset) + var(--controls-height) + .5rem);
   font-family: system-ui, sans-serif;
   scroll-padding-top: calc(var(--sidebar-top) + var(--mobile-sidebar-height) + .5rem);
 }
@@ -43,15 +43,18 @@ p { margin: .5rem 0; }
   padding: .9rem;
 }
 
-.filters {
+.catalog-controls {
   position: sticky;
   top: var(--sticky-inset);
   z-index: 4;
+  margin-top: 1rem;
+  background: var(--bg);
+  box-shadow: 0 -.5rem var(--bg);
+}
+.filters {
   max-height: 45vh;
   max-height: 45dvh;
   overflow: auto;
-  margin-top: 1rem;
-  box-shadow: 0 -.5rem var(--bg);
 }
 .filter-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: .75rem; }
 .advanced-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); margin-top: .5rem; }
@@ -78,7 +81,7 @@ summary { color: var(--accent); font-weight: 650; }
   gap: .45rem .75rem;
 }
 
-.toolbar { justify-content: space-between; margin-block: .85rem; }
+.toolbar { justify-content: space-between; padding-block: .5rem; }
 .toolbar-actions { gap: .4rem; }
 .result-count, .count, .status, footer { color: var(--muted); font-size: .875rem; }
 .button, .pin, .chip, .export-options button {
@@ -116,7 +119,6 @@ button[aria-pressed="true"] { border-color: var(--accent); }
 
 .catalog-layout { display: grid; gap: .75rem; margin-top: .85rem; }
 .catalog-main { min-width: 0; }
-.catalog-main > .toolbar { margin-top: 0; }
 .catalog-sidebar {
   position: sticky;
   top: var(--sidebar-top);
@@ -134,19 +136,18 @@ button[aria-pressed="true"] { border-color: var(--accent); }
 .sidebar-panel { padding: .2rem .65rem; min-width: 0; }
 .sidebar-panel[open] { grid-column: 1 / -1; }
 .sidebar-panel > summary { min-height: 2.75rem; padding-block: .6rem; }
-.desktop-category-label { display: none; }
 .category-links { list-style: none; margin: 0 0 .45rem; padding: 0; }
-.category-links a {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: .5rem;
-  padding: .45rem .4rem;
+.link-category > summary {
+  padding: .35rem .4rem;
   border-radius: .35rem;
   font-size: .9rem;
+  overflow-wrap: anywhere;
 }
-.category-links a:hover { background: var(--soft); }
-.nav-count { flex-shrink: 0; color: var(--muted); font-variant-numeric: tabular-nums; }
+.link-category > summary:hover { background: var(--soft); }
+.nav-count { color: var(--muted); font-size: .8rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.category-jump { display: inline-block; margin: .25rem .4rem; font-size: .8rem; }
+.resource-links { margin: .15rem 0 .5rem; padding-inline-start: 1.6rem; font-size: .875rem; }
+.resource-links li + li { margin-top: .25rem; }
 .content-shortcuts { display: flex; flex-wrap: wrap; gap: .35rem; }
 .use-case-shortcuts { margin-top: .65rem; }
 .use-case-shortcuts:empty { display: none; }
@@ -180,14 +181,14 @@ button[aria-pressed="true"] { border-color: var(--accent); }
 footer { border-top: 1px solid var(--line); padding-block: .75rem; }
 
 @media (min-width: 850px) {
-  .catalog-layout { grid-template-columns: 15rem minmax(0, 1fr); align-items: start; gap: 1.25rem; }
+  .catalog-layout { grid-template-columns: minmax(0, 1fr) 15rem; align-items: start; gap: 1.25rem; }
+  .catalog-main { grid-area: 1 / 1; }
   .catalog-sidebar {
+    grid-area: 1 / 2;
     grid-template-columns: 1fr;
     max-height: calc(100vh - var(--sidebar-top) - var(--sticky-inset));
     max-height: calc(100dvh - var(--sidebar-top) - var(--sticky-inset));
   }
-  .desktop-category-label { display: inline; }
-  .mobile-category-label { display: none; }
 }
 
 @media (max-width: 849px) {
@@ -197,8 +198,20 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
 @media (max-width: 600px) {
   .filter-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .search-field, .result-count { flex-basis: 100%; grid-column: 1 / -1; }
-  .toolbar-actions { row-gap: .35rem; }
-  .export-options { right: auto; left: 0; }
+  .toolbar-actions {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: 100%;
+    gap: .35rem;
+  }
+  .toolbar-actions .button {
+    padding-inline: .3rem;
+    text-align: center;
+  }
+  .export-menu { position: static; }
+  .export-menu > summary { height: 100%; align-content: center; }
+  .export-options { min-width: min(100%, 12rem); }
 }
 
 @media (prefers-color-scheme: dark) {

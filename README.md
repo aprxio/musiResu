@@ -6,7 +6,9 @@ Ilmaiset ja osittain ilmaiset nuotit, lead sheetit, fakebookit, harjoitusmateria
 
 Avaa `index.html` selaimessa. Yhden sarakkeen hakemisto toimii paikallisesti ilman palvelinta, ulkoista JavaScriptiä tai verkkoseurantaa. Linkit vaativat verkkoyhteyden. Haku, suodatus, suosikit, tiivis näkymä ja JSON/CSV-vienti toimivat selaimessa.
 
-Valitse **Harjoittele**, **Soita bändissä** tai **Analysoi & kehitä**. Lisäsuodattimista voit rajata tuloksia myös soittimen ja resurssityypin perusteella. Soittimen rajaus näyttää lähteet, joille kyseinen soitin on kirjattu.
+Valitse **Harjoittelu**, **Yhteissoitto** tai **Analyysi tai kehitys**. Lisäsuodattimista voit rajata tuloksia myös soittimen ja resurssityypin perusteella. Soittimen rajaus näyttää lähteet, joille kyseinen soitin on kirjattu.
+
+**Linkit**-paneelissa näkyvät hakutulosten lähdelinkit aihealueittain. Leveässä näkymässä paneeli on oikealla ja kapeassa näkymässä tulosten yläpuolella. **Vain suosikit**, **Tiivis näkymä** ja **Vie tulokset** pysyvät näkyvissä vieritettäessä.
 
 Valitse **Vie tulokset → Kirjanmerkit (HTML)**, niin saat näkyvät lähteet selaimeen tuotavana kirjanmerkkitiedostona. Lähteet ryhmitellään aihealueittain Nuottinokkaeläin-kansioon.
 
