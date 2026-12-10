@@ -3428,6 +3428,396 @@
       }
     },
     {
+      "id": "the-bassment",
+      "name": "The Bassment – Transcription Archive",
+      "url": "https://thebassment.info/transcriptions/",
+      "category": "Säestys & harjoittelu",
+      "genres": [
+        "funk",
+        "soul",
+        "pop"
+      ],
+      "formats": [
+        "Nuotti",
+        "Tabulatuuri",
+        "PDF"
+      ],
+      "contents": [
+        "soitin"
+      ],
+      "access": "Yksittäislataus",
+      "rights_level": "Rajoitettu",
+      "priority": 1,
+      "verified": true,
+      "scope": "Sähköbasson kappalekohtainen transkriptioarkisto",
+      "description": "Bassolinjoja tavallisina nuotteina ja tabulatuureina. Arkistossa voi hakea ja lajitella transkriptioita nimen tai päivämäärän mukaan.",
+      "rights": "Sivusto sallii transkriptioiden opetuskäytön. Muuhun käyttöön se edellyttää oikeudenhaltijan ja transkription tekijän lupaa.",
+      "checked_at": "2026-12-10",
+      "use_cases": [
+        "practice"
+      ],
+      "instruments": [
+        "electric_bass"
+      ],
+      "resource_types": [
+        "transcription_collection"
+      ],
+      "topics": [
+        "transcription",
+        "sight_reading"
+      ],
+      "access_details": "Arkisto on maksuton. Kappaleluettelon näyttäminen edellyttää JavaScriptiä.",
+      "links": [
+        {
+          "url": "https://thebassment.info/about/",
+          "label": "Tietoa maksuttomasta arkistosta"
+        }
+      ],
+      "verification": {
+        "page_reviewed": true,
+        "sample_opened": false,
+        "runtime_tested": false,
+        "limitations_fi": "Arkistosivun kuvaus ja About-sivu avattiin. JavaScriptillä ladattavaa kappaleluetteloa tai yksittäistä PDF:ää ei avattu.",
+        "method": "primary_source_review",
+        "source_url": "https://thebassment.info/transcriptions/",
+        "checked_at": "2026-12-10"
+      }
+    },
+    {
+      "id": "basslessons-be-transcriptions",
+      "name": "BassLessons.be – Bass Transcriptions",
+      "url": "https://basslessons.be/transcriptions-list.php",
+      "category": "Säestys & harjoittelu",
+      "genres": [
+        "soul",
+        "funk",
+        "pop",
+        "rock",
+        "jazz",
+        "reggae"
+      ],
+      "formats": [
+        "Verkko",
+        "Kuva",
+        "Nuotti",
+        "Tabulatuuri",
+        "PDF"
+      ],
+      "contents": [
+        "soitin"
+      ],
+      "access": "Verkkokäyttö",
+      "rights_level": "Rajoitettu",
+      "priority": 1,
+      "verified": true,
+      "scope": "Sähköbasson ja kontrabasson kappalekohtainen arkisto",
+      "description": "Kappalesivuilla on nuotit, tabulatuureja ja metatietoja levytyksistä ja soittajista. Luetteloa voi rajata muun muassa bassotyypin ja tahtilajin mukaan.",
+      "rights": "Sivusto sallii henkilökohtaisen opiskelukäytön. Transkriptioiden julkaiseminen muualla edellyttää sivuston lupaa.",
+      "checked_at": "2026-12-10",
+      "reference_url": "https://basslessons.be/tandc.php",
+      "use_cases": [
+        "practice"
+      ],
+      "instruments": [
+        "electric_bass"
+      ],
+      "resource_types": [
+        "transcription_collection"
+      ],
+      "topics": [
+        "transcription",
+        "sight_reading"
+      ],
+      "access_details": "Transkriptioita voi selata maksutta selaimessa. Indeksissä on myös erikseen merkittyjä maksuttomia albumi-PDF:iä.",
+      "links": [
+        {
+          "url": "https://basslessons.be/transcriptions.php?i=1254",
+          "label": "Wherever I Lay My Hat – kappalesivu"
+        }
+      ],
+      "verification": {
+        "page_reviewed": true,
+        "sample_opened": false,
+        "runtime_tested": false,
+        "limitations_fi": "Indeksi, käyttöehdot ja Marvin Gayen kappalesivu avattiin. Erillistä nuottikuvaa tai albumin PDF-latausta ei saatu avattua tarkistuksessa.",
+        "method": "primary_source_review",
+        "source_url": "https://basslessons.be/transcriptions-list.php",
+        "checked_at": "2026-12-10"
+      }
+    },
+    {
+      "id": "dodgebass-transcriptions",
+      "name": "DodgeBass – Ian Patersonin bassotranskriptiot",
+      "url": "https://www.dodgebass.co.uk/transcriptions",
+      "category": "Säestys & harjoittelu",
+      "genres": [
+        "blues",
+        "funk",
+        "soul",
+        "jazz"
+      ],
+      "formats": [
+        "PDF",
+        "Nuotti"
+      ],
+      "contents": [
+        "soitin",
+        "Soolo"
+      ],
+      "access": "Yksittäislataus",
+      "rights_level": "Rajoitettu",
+      "priority": 1,
+      "verified": true,
+      "scope": "Kaksi bassonuottikirjaa sekä yksittäisiä bassolinjoja ja sooloja",
+      "description": "Blues-kirjassa on 16 transkriptiota ja funk- ja soul-kirjassa 14. Sivulla on lisäksi erillisiä bassolinjoja ja soolonuotteja.",
+      "rights": "Sivulla mainitaan opiskelu ja esittäminen sekä tekijän mainitseminen. PDF-kirjan oma huomautus rajaa käyttötarkoituksen opiskeluun ja opetukseen. Tarkista teoskohtaiset oikeudet ennen muuta käyttöä.",
+      "checked_at": "2026-12-10",
+      "use_cases": [
+        "practice"
+      ],
+      "instruments": [
+        "electric_bass"
+      ],
+      "resource_types": [
+        "transcription_collection"
+      ],
+      "topics": [
+        "transcription",
+        "sight_reading"
+      ],
+      "access_details": "Kaksi kirjaa ja yksittäiset transkriptiot ovat saatavilla maksutta.",
+      "links": [
+        {
+          "url": "https://static1.squarespace.com/static/640723e5c307b96b3ab2bf92/t/641985f5c089d15145d9130b/1679394295346/funk-soul-bass-14-transcriptions.pdf",
+          "label": "Funk & Soul Bass (PDF)"
+        }
+      ],
+      "verification": {
+        "page_reviewed": true,
+        "sample_opened": true,
+        "runtime_tested": false,
+        "limitations_fi": "Maksuton kokoelmasivu ja Funk & Soul Bass -PDF avattiin. Kaikkia yksittäisiä nuotteja ei tarkistettu.",
+        "method": "primary_source_review",
+        "source_url": "https://www.dodgebass.co.uk/transcriptions",
+        "checked_at": "2026-12-10"
+      }
+    },
+    {
+      "id": "arcellus-sykes-transcription-archive",
+      "name": "Arcellus Sykes – Transcription Archive",
+      "url": "https://www.sykestranscription.com/transcription-archive",
+      "category": "Säestys & harjoittelu",
+      "genres": [
+        "rock",
+        "pop",
+        "soul",
+        "jazz"
+      ],
+      "formats": [
+        "PDF",
+        "ZIP",
+        "Nuotti"
+      ],
+      "contents": [
+        "soitin"
+      ],
+      "access": "Yksittäislataus",
+      "rights_level": "Tarkistettava",
+      "priority": 2,
+      "verified": true,
+      "scope": "Bassolinjoja yksittäisistä kappaleista ja kokonaisilta albumeilta",
+      "description": "Arcellus Sykesin julkinen arkisto kokoaa bassolinjoja kappaleittain sekä kokonaisina ja osittaisina albumeina. Mukana on myös muiden soittimien transkriptioita.",
+      "rights": "Tekijä kertoo julkaisseensa osan transkriptioista asiakkaidensa luvalla. Arkistolle ei löytynyt yleistä uudelleenkäyttölisenssiä.",
+      "checked_at": "2026-12-10",
+      "use_cases": [
+        "practice"
+      ],
+      "instruments": [
+        "electric_bass"
+      ],
+      "resource_types": [
+        "transcription_collection"
+      ],
+      "topics": [
+        "transcription",
+        "sight_reading"
+      ],
+      "access_details": "Arkistosta on suoria kappalekohtaisia nuottilinkkejä ja albumikohtaisia ZIP-latauksia.",
+      "links": [
+        {
+          "url": "https://static1.squarespace.com/static/52f7e3d5e4b0a5a45c1a7b9b/t/559348e6e4b07e383e0e0c16/1435715814569/jesuschristsuperstar_damnedforalltime.pdf",
+          "label": "Damned for All Time – nuottiesimerkki (PDF)"
+        }
+      ],
+      "verification": {
+        "page_reviewed": true,
+        "sample_opened": true,
+        "runtime_tested": false,
+        "limitations_fi": "Arkisto ja tekijän julkaisema Jesus Christ Superstar -nuottinäyte avattiin. Albumien ZIP-tiedostoja ei avattu.",
+        "method": "primary_source_review",
+        "source_url": "https://www.sykestranscription.com/transcription-archive",
+        "checked_at": "2026-12-10"
+      }
+    },
+    {
+      "id": "marco-accattatis-transcriptions",
+      "name": "Marco Accattatis – Transcriptions",
+      "url": "https://www.accattatis.com/transcriptions_d.html",
+      "category": "Säestys & harjoittelu",
+      "genres": [
+        "jazz",
+        "funk",
+        "rock"
+      ],
+      "formats": [
+        "Verkko",
+        "GIF",
+        "Nuotti"
+      ],
+      "contents": [
+        "soitin",
+        "Soolo"
+      ],
+      "access": "Verkkokäyttö",
+      "rights_level": "Ehdollinen",
+      "priority": 2,
+      "verified": true,
+      "scope": "Jazzpainotteisia bassolinjoja ja soolotranskriptioita",
+      "description": "Nuotteja muun muassa Paul Chambersin, Jaco Pastoriuksen ja Lincoln Goinesin soitosta. Mukana on sähkö- ja kontrabassoa sekä muutamia muiden soittimien sooloja.",
+      "rights": "Tekijä sallii tämän luettelon transkriptioiden lukemisen, lataamisen ja jakamisen, kun lähdelinkki mainitaan jaettaessa. Sävellysten oikeudet tarkistetaan erikseen.",
+      "checked_at": "2026-12-10",
+      "use_cases": [
+        "practice"
+      ],
+      "instruments": [
+        "electric_bass"
+      ],
+      "resource_types": [
+        "transcription_collection"
+      ],
+      "topics": [
+        "transcription",
+        "sight_reading"
+      ],
+      "access_details": "Maksuttoman luettelon nuotit avautuvat verkkosivuilla kuvina.",
+      "verification": {
+        "page_reviewed": true,
+        "sample_opened": false,
+        "runtime_tested": false,
+        "limitations_fi": "Luettelo ja Common Ground -nuottisivun HTML avattiin. Upotettujen kuvien latautumista ei varmennettu ja osa vanhoista kappalelinkeistä ei avautunut.",
+        "method": "primary_source_review",
+        "source_url": "https://www.accattatis.com/transcriptions_d.html",
+        "checked_at": "2026-12-10"
+      }
+    },
+    {
+      "id": "basso-ridiculoso",
+      "name": "Basso Ridiculoso – bassotranskriptiot ja analyysi",
+      "url": "https://bassoridiculoso.blogspot.com/",
+      "category": "Säestys & harjoittelu",
+      "genres": [
+        "jazz",
+        "blues",
+        "soul"
+      ],
+      "formats": [
+        "Verkko",
+        "Kuva",
+        "Nuotti"
+      ],
+      "contents": [
+        "soitin",
+        "analyysi"
+      ],
+      "access": "Verkkokäyttö",
+      "rights_level": "Tarkistettava",
+      "priority": 3,
+      "verified": true,
+      "scope": "Bassolinjojen transkriptioita ja nuottikohtaista analyysiä blogissa",
+      "description": "Vanhoissa kirjoituksissa on bassolinjoja, nuottikuvia ja harjoitteluvinkkejä. Ron Carterin blueslinjaa käsittelevä kirjoitus tarkastelee sävelten suhdetta sointuihin.",
+      "rights": "Kirjoitukset ovat vapaasti luettavissa. Nuottien uudelleenkäytön oikeuksia ei varmistettu.",
+      "checked_at": "2026-12-10",
+      "use_cases": [
+        "practice",
+        "analysis"
+      ],
+      "instruments": [
+        "electric_bass"
+      ],
+      "resource_types": [
+        "transcription_collection"
+      ],
+      "topics": [
+        "transcription",
+        "sight_reading"
+      ],
+      "access_details": "Blogi on maksuton. Osa vanhoista nuottilinkeistä voi olla vanhentunut.",
+      "links": [
+        {
+          "url": "https://bassoridiculoso.blogspot.com/2013/12/ron-carter-playing-blues-in-f-analyzed.html",
+          "label": "Ron Carterin blueslinjan analyysi"
+        }
+      ],
+      "verification": {
+        "page_reviewed": true,
+        "sample_opened": false,
+        "runtime_tested": false,
+        "limitations_fi": "Etusivu ja Ron Carter -artikkeli avattiin. Artikkelin vanhaa Dropbox-nuottia ja etusivun erillistä nuottikuvaa ei saatu avattua.",
+        "method": "primary_source_review",
+        "source_url": "https://bassoridiculoso.blogspot.com/",
+        "checked_at": "2026-12-10"
+      }
+    },
+    {
+      "id": "bruno-chaza-transcriptions",
+      "name": "Bruno Chaza – Transcriptions basse",
+      "url": "https://www.brunochaza.com/transcriptions.htm",
+      "category": "Säestys & harjoittelu",
+      "genres": [
+        "funk",
+        "soul",
+        "pop",
+        "rock"
+      ],
+      "formats": [
+        "Verkko"
+      ],
+      "contents": [
+        "soitin"
+      ],
+      "access": "Hakemisto",
+      "rights_level": "Rajoitettu",
+      "priority": 3,
+      "verified": true,
+      "scope": "Pyynnöstä saatavien sähköbassonuottien kappaleluettelo",
+      "description": "Ranskankielisellä sivulla on tekijän mukaan noin 300 bassotranskription kappaleluettelo, jossa on mukana esimerkiksi Aretha Franklinia ja Bob Marleyta.",
+      "rights": "Tekijä tarjoaa luettelon nuotit opetuskäyttöön. Muiden käyttötapojen lupaa ei varmistettu.",
+      "checked_at": "2026-12-10",
+      "use_cases": [
+        "practice"
+      ],
+      "instruments": [
+        "electric_bass"
+      ],
+      "resource_types": [
+        "transcription_collection"
+      ],
+      "topics": [
+        "transcription",
+        "sight_reading"
+      ],
+      "access_details": "Valittuja nuotteja pyydetään tekijältä sähköpostitse. Sivulla pyydetään vapaaehtoista lahjoitusta.",
+      "verification": {
+        "page_reviewed": true,
+        "sample_opened": false,
+        "runtime_tested": false,
+        "limitations_fi": "Kappaleluettelo ja sivun käyttöä koskeva kuvaus avattiin. Nuottia ei pyydetty, joten toimitusta ja tiedostomuotoa ei testattu.",
+        "method": "primary_source_review",
+        "source_url": "https://www.brunochaza.com/transcriptions.htm",
+        "checked_at": "2026-12-10"
+      }
+    },
+    {
       "id": "flutetunes",
       "name": "Flutetunes",
       "url": "https://www.flutetunes.com/",

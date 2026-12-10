@@ -1,6 +1,6 @@
 # Nuottinokkaeläin – resurssihakemisto
 
-Päivitetty 10.12.2026 · 126 lähdettä · 10 aihealuetta
+Päivitetty 10.12.2026 · 133 lähdettä · 10 aihealuetta
 
 ## Datasetit
 
@@ -842,6 +842,138 @@ Soul-, funk-, pop- ja rock-bassolinjoja tavallisena nuottikirjoituksena. Esimerk
 - [Dokumentaatio / ehdot](<https://freebasstranscriptions.com/terms/>)
 - [Ace of Aces -esimerkki](<https://freebasstranscriptions.com/transcriptions/fearless-flyers-ace-of-aces/>)
 - **Tarkistuksen laajuus** 9.12.2026 · Lähdesivu luettu kyllä, näyte avattu kyllä, käyttötesti tehty ei. Indeksi, kappalesivu ja käyttöehdot avattiin. Ace of Aces -PDF avautui kolmisivuisena. Transkription nuotillista virheettömyyttä ei verrattu äänitteeseen. [Tarkistuksen lähde](<https://freebasstranscriptions.com/transcriptions/>)
+
+### [The Bassment – Transcription Archive](<https://thebassment.info/transcriptions/>)
+
+Bassolinjoja tavallisina nuotteina ja tabulatuureina. Arkistossa voi hakea ja lajitella transkriptioita nimen tai päivämäärän mukaan.
+
+- **Genret** funk, soul, pop
+- **Formaatit** Nuotti, Tabulatuuri, PDF
+- **Sisältö** soitin
+- **Saatavuus** Yksittäislataus · Sähköbasson kappalekohtainen transkriptioarkisto
+- **Käyttöehdot** Rajoitettu · Sivusto sallii transkriptioiden opetuskäytön. Muuhun käyttöön se edellyttää oikeudenhaltijan ja transkription tekijän lupaa.
+- **Prioriteetti** P1
+- **Tarkistustila** Tarkistettu 10.12.2026
+- **Käyttötavat** Harjoittelu
+- **Soittimet** Sähköbasso
+- **Resurssityypit** Transkriptiokokoelma
+- **Aiheet** Transkriptio, Prima vista
+- **Pääsyehdot** Arkisto on maksuton. Kappaleluettelon näyttäminen edellyttää JavaScriptiä.
+- [Tietoa maksuttomasta arkistosta](<https://thebassment.info/about/>)
+- **Tarkistuksen laajuus** 10.12.2026 · Lähdesivu luettu kyllä, näyte avattu ei, käyttötesti tehty ei. Arkistosivun kuvaus ja About-sivu avattiin. JavaScriptillä ladattavaa kappaleluetteloa tai yksittäistä PDF:ää ei avattu. [Tarkistuksen lähde](<https://thebassment.info/transcriptions/>)
+
+### [BassLessons.be – Bass Transcriptions](<https://basslessons.be/transcriptions-list.php>)
+
+Kappalesivuilla on nuotit, tabulatuureja ja metatietoja levytyksistä ja soittajista. Luetteloa voi rajata muun muassa bassotyypin ja tahtilajin mukaan.
+
+- **Genret** soul, funk, pop, rock, jazz, reggae
+- **Formaatit** Verkko, Kuva, Nuotti, Tabulatuuri, PDF
+- **Sisältö** soitin
+- **Saatavuus** Verkkokäyttö · Sähköbasson ja kontrabasson kappalekohtainen arkisto
+- **Käyttöehdot** Rajoitettu · Sivusto sallii henkilökohtaisen opiskelukäytön. Transkriptioiden julkaiseminen muualla edellyttää sivuston lupaa.
+- **Prioriteetti** P1
+- **Tarkistustila** Tarkistettu 10.12.2026
+- **Käyttötavat** Harjoittelu
+- **Soittimet** Sähköbasso
+- **Resurssityypit** Transkriptiokokoelma
+- **Aiheet** Transkriptio, Prima vista
+- **Pääsyehdot** Transkriptioita voi selata maksutta selaimessa. Indeksissä on myös erikseen merkittyjä maksuttomia albumi-PDF:iä.
+- [Dokumentaatio / ehdot](<https://basslessons.be/tandc.php>)
+- [Wherever I Lay My Hat – kappalesivu](<https://basslessons.be/transcriptions.php?i=1254>)
+- **Tarkistuksen laajuus** 10.12.2026 · Lähdesivu luettu kyllä, näyte avattu ei, käyttötesti tehty ei. Indeksi, käyttöehdot ja Marvin Gayen kappalesivu avattiin. Erillistä nuottikuvaa tai albumin PDF-latausta ei saatu avattua tarkistuksessa. [Tarkistuksen lähde](<https://basslessons.be/transcriptions-list.php>)
+
+### [DodgeBass – Ian Patersonin bassotranskriptiot](<https://www.dodgebass.co.uk/transcriptions>)
+
+Blues-kirjassa on 16 transkriptiota ja funk- ja soul-kirjassa 14. Sivulla on lisäksi erillisiä bassolinjoja ja soolonuotteja.
+
+- **Genret** blues, funk, soul, jazz
+- **Formaatit** PDF, Nuotti
+- **Sisältö** soitin, Soolo
+- **Saatavuus** Yksittäislataus · Kaksi bassonuottikirjaa sekä yksittäisiä bassolinjoja ja sooloja
+- **Käyttöehdot** Rajoitettu · Sivulla mainitaan opiskelu ja esittäminen sekä tekijän mainitseminen. PDF-kirjan oma huomautus rajaa käyttötarkoituksen opiskeluun ja opetukseen. Tarkista teoskohtaiset oikeudet ennen muuta käyttöä.
+- **Prioriteetti** P1
+- **Tarkistustila** Tarkistettu 10.12.2026
+- **Käyttötavat** Harjoittelu
+- **Soittimet** Sähköbasso
+- **Resurssityypit** Transkriptiokokoelma
+- **Aiheet** Transkriptio, Prima vista
+- **Pääsyehdot** Kaksi kirjaa ja yksittäiset transkriptiot ovat saatavilla maksutta.
+- [Funk &amp; Soul Bass (PDF)](<https://static1.squarespace.com/static/640723e5c307b96b3ab2bf92/t/641985f5c089d15145d9130b/1679394295346/funk-soul-bass-14-transcriptions.pdf>)
+- **Tarkistuksen laajuus** 10.12.2026 · Lähdesivu luettu kyllä, näyte avattu kyllä, käyttötesti tehty ei. Maksuton kokoelmasivu ja Funk &amp; Soul Bass -PDF avattiin. Kaikkia yksittäisiä nuotteja ei tarkistettu. [Tarkistuksen lähde](<https://www.dodgebass.co.uk/transcriptions>)
+
+### [Arcellus Sykes – Transcription Archive](<https://www.sykestranscription.com/transcription-archive>)
+
+Arcellus Sykesin julkinen arkisto kokoaa bassolinjoja kappaleittain sekä kokonaisina ja osittaisina albumeina. Mukana on myös muiden soittimien transkriptioita.
+
+- **Genret** rock, pop, soul, jazz
+- **Formaatit** PDF, ZIP, Nuotti
+- **Sisältö** soitin
+- **Saatavuus** Yksittäislataus · Bassolinjoja yksittäisistä kappaleista ja kokonaisilta albumeilta
+- **Käyttöehdot** Tarkistettava · Tekijä kertoo julkaisseensa osan transkriptioista asiakkaidensa luvalla. Arkistolle ei löytynyt yleistä uudelleenkäyttölisenssiä.
+- **Prioriteetti** P2
+- **Tarkistustila** Tarkistettu 10.12.2026
+- **Käyttötavat** Harjoittelu
+- **Soittimet** Sähköbasso
+- **Resurssityypit** Transkriptiokokoelma
+- **Aiheet** Transkriptio, Prima vista
+- **Pääsyehdot** Arkistosta on suoria kappalekohtaisia nuottilinkkejä ja albumikohtaisia ZIP-latauksia.
+- [Damned for All Time – nuottiesimerkki (PDF)](<https://static1.squarespace.com/static/52f7e3d5e4b0a5a45c1a7b9b/t/559348e6e4b07e383e0e0c16/1435715814569/jesuschristsuperstar_damnedforalltime.pdf>)
+- **Tarkistuksen laajuus** 10.12.2026 · Lähdesivu luettu kyllä, näyte avattu kyllä, käyttötesti tehty ei. Arkisto ja tekijän julkaisema Jesus Christ Superstar -nuottinäyte avattiin. Albumien ZIP-tiedostoja ei avattu. [Tarkistuksen lähde](<https://www.sykestranscription.com/transcription-archive>)
+
+### [Marco Accattatis – Transcriptions](<https://www.accattatis.com/transcriptions_d.html>)
+
+Nuotteja muun muassa Paul Chambersin, Jaco Pastoriuksen ja Lincoln Goinesin soitosta. Mukana on sähkö- ja kontrabassoa sekä muutamia muiden soittimien sooloja.
+
+- **Genret** jazz, funk, rock
+- **Formaatit** Verkko, GIF, Nuotti
+- **Sisältö** soitin, Soolo
+- **Saatavuus** Verkkokäyttö · Jazzpainotteisia bassolinjoja ja soolotranskriptioita
+- **Käyttöehdot** Käyttöehdoin · Tekijä sallii tämän luettelon transkriptioiden lukemisen, lataamisen ja jakamisen, kun lähdelinkki mainitaan jaettaessa. Sävellysten oikeudet tarkistetaan erikseen.
+- **Prioriteetti** P2
+- **Tarkistustila** Tarkistettu 10.12.2026
+- **Käyttötavat** Harjoittelu
+- **Soittimet** Sähköbasso
+- **Resurssityypit** Transkriptiokokoelma
+- **Aiheet** Transkriptio, Prima vista
+- **Pääsyehdot** Maksuttoman luettelon nuotit avautuvat verkkosivuilla kuvina.
+- **Tarkistuksen laajuus** 10.12.2026 · Lähdesivu luettu kyllä, näyte avattu ei, käyttötesti tehty ei. Luettelo ja Common Ground -nuottisivun HTML avattiin. Upotettujen kuvien latautumista ei varmennettu ja osa vanhoista kappalelinkeistä ei avautunut. [Tarkistuksen lähde](<https://www.accattatis.com/transcriptions_d.html>)
+
+### [Basso Ridiculoso – bassotranskriptiot ja analyysi](<https://bassoridiculoso.blogspot.com/>)
+
+Vanhoissa kirjoituksissa on bassolinjoja, nuottikuvia ja harjoitteluvinkkejä. Ron Carterin blueslinjaa käsittelevä kirjoitus tarkastelee sävelten suhdetta sointuihin.
+
+- **Genret** jazz, blues, soul
+- **Formaatit** Verkko, Kuva, Nuotti
+- **Sisältö** soitin, analyysi
+- **Saatavuus** Verkkokäyttö · Bassolinjojen transkriptioita ja nuottikohtaista analyysiä blogissa
+- **Käyttöehdot** Tarkistettava · Kirjoitukset ovat vapaasti luettavissa. Nuottien uudelleenkäytön oikeuksia ei varmistettu.
+- **Prioriteetti** P3
+- **Tarkistustila** Tarkistettu 10.12.2026
+- **Käyttötavat** Harjoittelu, Analyysi
+- **Soittimet** Sähköbasso
+- **Resurssityypit** Transkriptiokokoelma
+- **Aiheet** Transkriptio, Prima vista
+- **Pääsyehdot** Blogi on maksuton. Osa vanhoista nuottilinkeistä voi olla vanhentunut.
+- [Ron Carterin blueslinjan analyysi](<https://bassoridiculoso.blogspot.com/2013/12/ron-carter-playing-blues-in-f-analyzed.html>)
+- **Tarkistuksen laajuus** 10.12.2026 · Lähdesivu luettu kyllä, näyte avattu ei, käyttötesti tehty ei. Etusivu ja Ron Carter -artikkeli avattiin. Artikkelin vanhaa Dropbox-nuottia ja etusivun erillistä nuottikuvaa ei saatu avattua. [Tarkistuksen lähde](<https://bassoridiculoso.blogspot.com/>)
+
+### [Bruno Chaza – Transcriptions basse](<https://www.brunochaza.com/transcriptions.htm>)
+
+Ranskankielisellä sivulla on tekijän mukaan noin 300 bassotranskription kappaleluettelo, jossa on mukana esimerkiksi Aretha Franklinia ja Bob Marleyta.
+
+- **Genret** funk, soul, pop, rock
+- **Formaatit** Verkko
+- **Sisältö** soitin
+- **Saatavuus** Hakemisto · Pyynnöstä saatavien sähköbassonuottien kappaleluettelo
+- **Käyttöehdot** Rajoitettu · Tekijä tarjoaa luettelon nuotit opetuskäyttöön. Muiden käyttötapojen lupaa ei varmistettu.
+- **Prioriteetti** P3
+- **Tarkistustila** Tarkistettu 10.12.2026
+- **Käyttötavat** Harjoittelu
+- **Soittimet** Sähköbasso
+- **Resurssityypit** Transkriptiokokoelma
+- **Aiheet** Transkriptio, Prima vista
+- **Pääsyehdot** Valittuja nuotteja pyydetään tekijältä sähköpostitse. Sivulla pyydetään vapaaehtoista lahjoitusta.
+- **Tarkistuksen laajuus** 10.12.2026 · Lähdesivu luettu kyllä, näyte avattu ei, käyttötesti tehty ei. Kappaleluettelo ja sivun käyttöä koskeva kuvaus avattiin. Nuottia ei pyydetty, joten toimitusta ja tiedostomuotoa ei testattu. [Tarkistuksen lähde](<https://www.brunochaza.com/transcriptions.htm>)
 
 ### [Flutetunes](<https://www.flutetunes.com/>)
 
