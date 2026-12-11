@@ -8,7 +8,7 @@ Avaa `index.html` selaimessa. Yhden sarakkeen hakemisto toimii paikallisesti ilm
 
 Valitse **Harjoittelu**, **Yhteissoitto** tai **Analyysi tai kehitys**. Lisäsuodattimista voit rajata tuloksia myös soittimen ja resurssityypin perusteella. Soittimen rajaus näyttää lähteet, joille kyseinen soitin on kirjattu.
 
-**Linkit**-paneelissa näkyvät hakutulosten lähdelinkit aihealueittain. Leveässä näkymässä paneeli on oikealla ja kapeassa näkymässä tulosten yläpuolella. **Vain suosikit**, **Tiivis näkymä** ja **Vie tulokset** pysyvät näkyvissä vieritettäessä.
+**Aihealueet**-puu pysyy leveässä näkymässä vasemmalla vieritettäessä. Kapeassa näkymässä sen voi avata haun alla olevasta painikkeesta. Aihealueen nimi vie osioon, nuoli avaa sen lähdelistan ja ↗ vie alkuperäiseen lähteeseen. **Vain suosikit**, **Tiivis näkymä** ja **Vie tulokset** pysyvät näkyvissä vieritettäessä.
 
 Valitse **Vie tulokset → Kirjanmerkit (HTML)**, niin saat näkyvät lähteet selaimeen tuotavana kirjanmerkkitiedostona. Lähteet ryhmitellään aihealueittain Nuottinokkaeläin-kansioon.
 

@@ -11,6 +11,7 @@
   const controls = filterPanel.closest('.catalog-controls');
   const catalog = byId('catalog');
   const categoryMenu = byId('category-menu');
+  const categoryToggle = byId('category-toggle');
   const sidebar = categoryMenu.closest('.catalog-sidebar');
   const contentMenu = byId('content-menu');
   const content = byId('content');
@@ -45,11 +46,14 @@
     verification: 'verified',
   }).map(([id, field]) => ({control: byId(id), field}));
 
-  const sections = [...catalog.querySelectorAll('.resource-section')].map(section => ({
-    element: section,
-    sidebarCategory: linkCategories.get(section.querySelector('h2').id),
-    count: section.querySelector('.count'),
-    cards: [...section.querySelectorAll('.resource')].map(element => {
+  const sections = [...catalog.querySelectorAll('.resource-section')].map(section => {
+    const heading = section.querySelector('h2');
+    const sidebarCategory = linkCategories.get(heading.id);
+    const jump = sidebarCategory.querySelector('.category-jump');
+    const branch = sidebarCategory.querySelector('.link-category');
+    const navCount = sidebarCategory.querySelector('.nav-count');
+    const href = jump.getAttribute('href');
+    const cards = [...section.querySelectorAll('.resource')].map(element => {
       const resource = byResourceId.get(element.dataset.resourceId);
       const {name, url, category, genres, formats, contents, scope, description, rights, access} = resource;
       const metadata = [...element.querySelectorAll('.detail-body dd, .use-case-meta')].map(node => node.textContent);
@@ -62,12 +66,16 @@
         searchText: normalise([name, url, category, ...genres, ...formats, ...contents, scope, description,
           rights, access, ...metadata].join(' ')),
       };
-    }),
-  }));
+    });
+    return {element: section, count: section.querySelector('.count'), jump, branch, navCount, href, cards};
+  });
 
   let pins = new Set();
   let onlyPins = false;
   let shown = [];
+  let currentCategory;
+  let categoryFrame = 0;
+  let anchorOffset = 0;
   try {
     const saved = JSON.parse(localStorage.getItem(storageKey) || '[]');
     if (Array.isArray(saved)) pins = new Set(saved.filter(id => byResourceId.has(id)));
@@ -134,12 +142,19 @@
       }
       section.element.hidden = count === 0;
       section.count.textContent = count === 1 ? '1 lähde' : count + ' lähdettä';
-      section.sidebarCategory.hidden = count === 0;
-      section.sidebarCategory.querySelector('.nav-count').textContent = count;
+      section.navCount.textContent = count;
+      section.branch.hidden = count === 0;
+      if (count) {
+        section.jump.setAttribute('href', section.href);
+        section.jump.removeAttribute('aria-disabled');
+      } else {
+        section.jump.removeAttribute('href');
+        section.jump.setAttribute('aria-disabled', 'true');
+        section.branch.open = false;
+      }
     }
 
     const noResults = shown.length === 0;
-    categoryMenu.hidden = noResults;
     for (const button of contentShortcuts) {
       button.setAttribute('aria-pressed', String(button.dataset.contentValue === content.value));
     }
@@ -162,6 +177,27 @@
     exportCsv.disabled = noResults;
     exportBookmarks.disabled = noResults;
     renderChips();
+    scheduleCurrentCategory();
+  }
+
+  function scheduleCurrentCategory() {
+    if (categoryFrame) return;
+    categoryFrame = requestAnimationFrame(() => {
+      categoryFrame = 0;
+      const line = anchorOffset + 2;
+      let nextCategory;
+      if (catalog.getBoundingClientRect().bottom > line) {
+        for (const {element, jump} of sections) {
+          if (element.hidden) continue;
+          if (element.getBoundingClientRect().top > line) break;
+          nextCategory = jump;
+        }
+      }
+      if (currentCategory === nextCategory) return;
+      currentCategory?.removeAttribute('aria-current');
+      nextCategory?.setAttribute('aria-current', 'location');
+      currentCategory = nextCategory;
+    });
   }
 
   function clearFilters() {
@@ -188,8 +224,9 @@
     }
   }
   function updateSidebar() {
-    categoryMenu.open = wideLayout.matches;
+    categoryToggle.setAttribute('aria-expanded', 'false');
     contentMenu.open = wideLayout.matches;
+    measurePinnedControls();
   }
 
   function measurePinnedControls() {
@@ -198,14 +235,26 @@
     const {style} = document.documentElement;
     style.setProperty('--controls-height', controlsHeight + 'px');
     style.setProperty('--mobile-sidebar-height', mobileSidebarHeight + 'px');
+    anchorOffset = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop);
+    scheduleCurrentCategory();
   }
 
   wideLayout.addEventListener('change', updateSidebar);
+  window.addEventListener('scroll', scheduleCurrentCategory, {passive: true});
+  categoryToggle.addEventListener('click', () => {
+    const open = categoryToggle.getAttribute('aria-expanded') === 'true';
+    categoryToggle.setAttribute('aria-expanded', String(!open));
+  });
+  sidebar.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && categoryToggle.getAttribute('aria-expanded') === 'true') {
+      categoryToggle.setAttribute('aria-expanded', 'false');
+      categoryToggle.focus();
+    }
+  });
   categoryMenu.addEventListener('click', event => {
-    if (!wideLayout.matches && event.target.closest('.category-jump') &&
+    if (!wideLayout.matches && event.target.closest('.category-jump[href], .resource-jump') &&
         !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
-      categoryMenu.open = false;
-      measurePinnedControls();
+      categoryToggle.setAttribute('aria-expanded', 'false');
     }
   });
   byId('reset').addEventListener('click', reset);
@@ -314,11 +363,11 @@
     download('nuottinokkaelain-kirjanmerkit.html', 'text/html;charset=utf-8', lines.join('\n'));
   });
 
-  updateSidebar();
   render();
   document.documentElement.classList.add('js');
-  measurePinnedControls();
+  updateSidebar();
   const controlsObserver = new ResizeObserver(measurePinnedControls);
   controlsObserver.observe(controls);
   controlsObserver.observe(sidebar);
+  controlsObserver.observe(catalog);
 })();

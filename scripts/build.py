@@ -411,12 +411,17 @@ def build(doc):
         section_ids.add(section_id)
         name = esc(category)
         count = len(group)
-        links = '\n'.join(f'<li data-resource-link="{esc(resource["id"])}">{link(resource["url"], resource["name"])}</li>'
-                          for resource in group)
+        links = '\n'.join(
+            f'<li data-resource-link="{esc(resource["id"])}">'
+            f'<a class="resource-jump" href="#r-{esc(resource["id"])}">{esc(resource["name"])}</a>'
+            f'<a class="source-link" href="{esc(resource["url"])}" rel="noopener noreferrer" target="_blank"'
+            f' aria-label="Avaa alkuperäinen lähde: {esc(resource["name"])}">↗</a></li>'
+            for resource in group
+        )
         category_links.append(f'''<li data-category="{esc(section_id)}">
-  <details class="link-category">
-    <summary>{name} <span class="nav-count">{count}</span></summary>
-    <a class="category-jump" href="#{quote(section_id)}">Siirry aihealueeseen</a>
+  <a class="category-jump" href="#{quote(section_id)}"><span>{name}</span> <span class="nav-count">{count}</span></a>
+  <details class="link-category" name="category-branches">
+    <summary aria-label="{name}: lähteet"></summary>
     <ul class="resource-links">
 {links}
     </ul>

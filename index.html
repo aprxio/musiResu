@@ -125,7 +125,7 @@ button[aria-pressed="true"] { border-color: var(--accent); }
 .text-button { border: 0; background: transparent; color: var(--accent); text-decoration: underline; padding-block: .5rem; }
 .empty { text-align: center; }
 
-.catalog-layout { display: grid; gap: .75rem; margin-top: .85rem; }
+.catalog-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: .75rem; margin-top: .85rem; }
 .catalog-main { min-width: 0; }
 .catalog-sidebar {
   position: sticky;
@@ -135,27 +135,72 @@ button[aria-pressed="true"] { border-color: var(--accent); }
   grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: start;
   gap: .5rem;
-  max-height: 26vh;
-  max-height: 26dvh;
-  overflow: auto;
   padding: .2rem;
   background: var(--bg);
 }
 .sidebar-panel { padding: .2rem .65rem; min-width: 0; }
 .sidebar-panel[open] { grid-column: 1 / -1; }
 .sidebar-panel > summary { min-height: 2.75rem; padding-block: .6rem; }
-.category-links { list-style: none; margin: 0 0 .45rem; padding: 0; }
-.link-category > summary {
-  padding: .35rem .4rem;
+.category-title { font-size: 1rem; padding: .55rem .4rem; }
+.category-toggle {
+  display: none;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: .45rem .4rem;
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  font-weight: 650;
+  text-align: start;
+}
+.category-links, .resource-links { list-style: none; margin: 0; padding: 0; }
+.category-links { margin-block-end: .35rem; }
+.category-links > li { position: relative; }
+.category-jump {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .35rem;
+  min-height: 2.5rem;
+  padding: .35rem 2.7rem .35rem .4rem;
   border-radius: .35rem;
   font-size: .9rem;
-  overflow-wrap: anywhere;
+  text-decoration: none;
 }
-.link-category > summary:hover { background: var(--soft); }
+.category-jump[aria-disabled="true"] { color: var(--muted); }
+.category-jump[href]:hover, .category-jump[aria-current="location"],
+.link-category > summary:hover, .category-toggle:hover { background: var(--soft); }
+.category-jump[aria-current="location"] { box-shadow: inset .18rem 0 var(--accent); }
+.link-category > summary {
+  position: absolute;
+  inset: 0 0 auto auto;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: .35rem;
+}
+.link-category > summary::-webkit-details-marker { display: none; }
+.link-category > summary::before, .category-toggle::after {
+  content: "";
+  width: .45rem;
+  height: .45rem;
+  border: solid currentColor;
+  border-width: 0 .12rem .12rem 0;
+  transform: rotate(45deg);
+}
+.link-category[open] > summary::before, .category-toggle[aria-expanded="true"]::after { transform: rotate(225deg); }
 .nav-count { color: var(--muted); font-size: .8rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.category-jump { display: inline-block; margin: .25rem .4rem; font-size: .8rem; }
-.resource-links { margin: .15rem 0 .5rem; padding-inline-start: 1.6rem; font-size: .875rem; }
-.resource-links li + li { margin-top: .25rem; }
+.resource-links {
+  max-height: 11rem;
+  overflow: auto;
+  margin: .15rem 0 .5rem .65rem;
+  border-inline-start: 1px solid var(--line);
+  font-size: .875rem;
+}
+.resource-links li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+.resource-links a { padding: .35rem .45rem; }
+.source-link { text-decoration: none; }
 .content-shortcuts { display: flex; flex-wrap: wrap; gap: .35rem; }
 .use-case-shortcuts { margin-top: .65rem; }
 .use-case-shortcuts:empty { display: none; }
@@ -189,18 +234,35 @@ button[aria-pressed="true"] { border-color: var(--accent); }
 footer { border-top: 1px solid var(--line); padding-block: .75rem; }
 
 @media (min-width: 850px) {
-  .catalog-layout { grid-template-columns: minmax(0, 1fr) 15rem; align-items: start; gap: 1.25rem; }
-  .catalog-main { grid-area: 1 / 1; }
+  .catalog-layout { grid-template-columns: 16rem minmax(0, 1fr); align-items: start; gap: 1.25rem; }
   .catalog-sidebar {
-    grid-area: 1 / 2;
     grid-template-columns: 1fr;
     max-height: calc(100vh - var(--sidebar-top) - var(--sticky-inset));
     max-height: calc(100dvh - var(--sidebar-top) - var(--sticky-inset));
+    overflow: auto;
   }
 }
 
 @media (max-width: 849px) {
-  html:not(.js) .catalog-sidebar { position: static; grid-template-columns: 1fr; max-height: none; }
+  html:not(.js) .catalog-sidebar { position: static; grid-template-columns: 1fr; }
+  .js .category-title { display: none; }
+  .js .category-toggle { display: flex; align-items: center; justify-content: space-between; gap: .6rem; }
+  .js .category-toggle[aria-expanded="false"] + nav { display: none; }
+  .js #category-menu {
+    position: absolute;
+    inset: 3.15rem .2rem auto;
+    z-index: 1;
+    max-height: min(22rem, max(4.5rem, calc(100dvh - var(--sidebar-top) - 3.65rem)));
+    overflow: auto;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: .75rem;
+    padding: .35rem .65rem;
+  }
+  .catalog-sidebar > details[open] {
+    max-height: max(2.75rem, calc(100dvh - var(--sidebar-top) - 4.5rem));
+    overflow: auto;
+  }
 }
 
 @media (max-width: 600px) {
@@ -341,227 +403,228 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
     </div>
     <noscript><p>Voit selata lähteitä ja avata lisätiedot. Haku, suosikit ja vienti vaativat JavaScriptin.</p></noscript>
     <div class="catalog-layout">
-      <aside class="catalog-sidebar" aria-label="Hakemiston linkit ja sisältösuodattimet">
-        <details id="category-menu" class="sidebar-panel">
-          <summary>Linkit</summary>
-          <nav aria-label="Lähdelinkit aihealueittain">
+      <aside class="catalog-sidebar" aria-label="Hakemiston navigointi ja sisältösuodattimet">
+        <div class="sidebar-panel category-panel">
+          <h2 class="category-title">Aihealueet</h2>
+          <button id="category-toggle" class="category-toggle js-only" type="button" aria-expanded="false" aria-controls="category-menu">Aihealueet</button>
+          <nav id="category-menu" aria-label="Aihealueet">
             <ul class="category-links">
 <li data-category="aihealue-datasetit">
-  <details class="link-category">
-    <summary>Datasetit <span class="nav-count">27</span></summary>
-    <a class="category-jump" href="#aihealue-datasetit">Siirry aihealueeseen</a>
+  <a class="category-jump" href="#aihealue-datasetit"><span>Datasetit</span> <span class="nav-count">27</span></a>
+  <details class="link-category" name="category-branches">
+    <summary aria-label="Datasetit: lähteet"></summary>
     <ul class="resource-links">
-<li data-resource-link="openewld"><a href="https://github.com/00sapo/OpenEWLD" rel="noopener noreferrer" target="_blank">OpenEWLD <span aria-hidden="true">↗</span></a></li>
-<li data-resource-link="ewld-enhanced-wikifonia-leadsheet-dataset"><a href="https://zenodo.org/records/1476555" rel="noopener noreferrer" target="_blank">EWLD (Enhanced Wikifonia Leadsheet Dataset) <span aria-hidden="true">↗</span></a></li>
-<li data-resource-link="choco-chord-corpus"><a href="https://zenodo.org/records/7706751" rel="noopener noreferrer" target="_blank">ChoCo – Chord Corpus <span aria-hidden="true">↗</span></a></li>
-<li data-resource-link="nottingham-music-database"><a href="https://abc.sourceforge.net/NMD/" rel="noopener noreferrer" target="_blank">Nottingham Music Database <span aria-hidden="true">↗</span></a></li>
-<li data-resource-link="lakh-midi-dataset"><a href="https://colinraffel.com/projects/lmd/" rel="noopener noreferrer" target="_blank">Lakh MIDI Dataset <span aria-hidden="true">↗</span></a></li>
-<li data-resource-link="pop909"><a href="https://github.com/music-x-lab/POP909-Dataset" rel="noopener noreferrer" target="_blank">POP909 <span aria-hidden="true">↗</span></a></li>
-<li data-resource-link="weimar-jazz-database"><a href="https://jazzomat.hfm-weimar.de/download/download.html" rel="noopener noreferrer" target="_blank">Weimar Jazz Database <span aria-hidden="true">↗</span></a></li>
-<li data-resource-link="esac-folk-song-database"><a href="https://jazzomat.hfm-weimar.de/download/download.html" rel="noopener noreferrer" target="_blank">EsAC Folk Song Database <span aria-hidden="true">↗</span></a></li>
-<li data-resource-link="essen-folk-song-collection-muspy"><a href="https://salu133445.github.io/muspy/datasets.html" rel="noopener noreferrer" target="_blank">Essen Folk Song Collection (MusPy) <span aria-hidden="true">↗</span></a></li>
-<li data-resource-link="lead-sheet-dataset"><a href="https://github.com/bearpelican/Lead-Sheet-Dataset" rel="noopener noreferrer" target="_blank">Lead-Sheet-Dataset <span aria-hidden="true">↗</span></a></li>
-<li data-resource-link="when-in-rome"><a href="https://github.com/MarkGotham/When-in-Rome" rel="noopener noreferrer" target="_blank">When in Rome <span aria-hidden="true">↗</span></a></li>
-<li data-resource-link="jazz-standards-library-chord-dataset"><a href="https://jazzstandardslibrary.com/data/" rel="noopener noreferrer" target="_blank">Jazz Standards Library – chord dataset <span aria-hidden="true">↗</span></a></li>
-<li data-resource-link="jazz-chord-progressions-corpus"><a href="https://github.com/carey-bunks/Jazz-Chord-Progressions-Corpus" rel="noopener noreferrer" target="_blank">Jazz Chord Progressions Corpus <span aria-hidden="true">↗</span></a></li>
-<li data-resource-link="choro-songbook-corpus"><a href="https://github.com/DCMLab/choro" rel="noopener noreferrer" target="_blank">Choro Songbook Corpus <span aria-hidden="true">↗</span></a></li>
-<li data-resource-link="jazz-harmony-treebank"><a href="https://github.com/DCMLab/JazzHarmonyTreebank" rel="noopener noreferrer" target="_blank">Jazz Harmony Treebank <span aria-hidden="true">↗</span></a></li>
-<li data-resource-link="groove-midi-dataset"><a href="https://magenta.withgoogle.com/datasets/groove" rel="noopener noreferrer" target="_blank">Groove MIDI Dataset <span aria-hidden="true">↗</span></a></li>
-<li data-resource-link="lucerne-groove-library"><a href="https://osf.io/sfwcg/" rel="noopener noreferrer" target="_blank">Lucerne Groove Library <span aria-hidden="true">↗</span></a></li>
-<li data-resource-link="mei-gmd"><a href="https://github.com/florento/MEI-GMD" rel="noopener noreferrer" target="_blank">MEI-GMD <span aria-hidden="true">↗</span></a></li>
-<li data-resource-link="mast-rhythm-dataset"><a href="https://zenodo.org/records/7243752" rel="noopener noreferrer" target="_blank">MAST Rhythm Dataset <span aria-hidden="true">↗</span></a></li>
-<li data-resource-link="guitarset"><a href="https://zenodo.org/records/3371780" rel="noopener noreferrer" target="_blank">GuitarSet <span aria-hidden="true">↗</span></a></li>
-<li data-resource-link="pijama"><a href="https://zenodo.org/records/8354955" rel="noopener noreferrer" target="_blank">PiJAMA <span aria-hidden="true">↗</span></a></li>
-<li data-resource-link="dadagp"><a href="https://github.com/dada-bots/dadaGP" rel="noopener noreferrer" target="_blank">DadaGP <span aria-hidden="true">↗</span></a></li>
-<li data-resource-link="babyslakh"><a href="https://zenodo.org/records/4603870" rel="noopener noreferrer" target="_blank">BabySlakh <span aria-hidden="true">↗</span></a></li>
-<li data-resource-link="slakh2100"><a href="https://zenodo.org/records/4599666" rel="noopener noreferrer" target="_blank">Slakh2100 / Slakh2100-redux <span aria-hidden="true">↗</span></a></li>
-<li data-resource-link="freesound-loop-dataset"><a href="https://zenodo.org/records/3967852" rel="noopener noreferrer" target="_blank">Freesound Loop Dataset <span aria-hidden="true">↗</span></a></li>
-<li data-resource-link="idmt-smt-bass-single-track"><a href="https://www.idmt.fraunhofer.de/en/publications/datasets/bass_lines.html" rel="noopener noreferrer" target="_blank">IDMT-SMT-Bass-Single-Track <span aria-hidden="true">↗</span></a></li>
-<li data-resource-link="filobass"><a href="https://aim-qmul.github.io/FiloBass/" rel="noopener noreferrer" target="_blank">FiloBass <span aria-hidden="true">↗</span></a></li>
+<li data-resource-link="openewld"><a class="resource-jump" href="#r-openewld">OpenEWLD</a><a class="source-link" href="https://github.com/00sapo/OpenEWLD" rel="noopener noreferrer" target="_blank" aria-label="Avaa alkuperäinen lähde: OpenEWLD">↗</a></li>
+<li data-resource-link="ewld-enhanced-wikifonia-leadsheet-dataset"><a class="resource-jump" href="#r-ewld-enhanced-wikifonia-leadsheet-dataset">EWLD (Enhanced Wikifonia Leadsheet Dataset)</a><a class="source-link" href="https://zenodo.org/records/1476555" rel="noopener noreferrer" target="_blank" aria-label="Avaa alkuperäinen lähde: EWLD (Enhanced Wikifonia Leadsheet Dataset)">↗</a></li>
+<li data-resource-link="choco-chord-corpus"><a class="resource-jump" href="#r-choco-chord-corpus">ChoCo – Chord Corpus</a><a class="source-link" href="https://zenodo.org/records/7706751" rel="noopener noreferrer" target="_blank" aria-label="Avaa alkuperäinen lähde: ChoCo – Chord Corpus">↗</a></li>
+<li data-resource-link="nottingham-music-database"><a class="resource-jump" href="#r-nottingham-music-database">Nottingham Music Database</a><a class="source-link" href="https://abc.sourceforge.net/NMD/" rel="noopener noreferrer" target="_blank" aria-label="Avaa alkuperäinen lähde: Nottingham Music Database">↗</a></li>
+<li data-resource-link="lakh-midi-dataset"><a class="resource-jump" href="#r-lakh-midi-dataset">Lakh MIDI Dataset</a><a class="source-link" href="https://colinraffel.com/projects/lmd/" rel="noopener noreferrer" target="_blank" aria-label="Avaa alkuperäinen lähde: Lakh MIDI Dataset">↗</a></li>
+<li data-resource-link="pop909"><a class="resource-jump" href="#r-pop909">POP909</a><a class="source-link" href="https://github.com/music-x-lab/POP909-Dataset" rel="noopener noreferrer" target="_blank" aria-label="Avaa alkuperäinen lähde: POP909">↗</a></li>
+<li data-resource-link="weimar-jazz-database"><a class="resource-jump" href="#r-weimar-jazz-database">Weimar Jazz Database</a><a class="source-link" href="https://jazzomat.hfm-weimar.de/download/download.html" rel="noopener noreferrer" target="_blank" aria-label="Avaa alkuperäinen lähde: Weimar Jazz Database">↗</a></li>
+<li data-resource-link="esac-folk-song-database"><a class="resource-jump" href="#r-esac-folk-song-database">EsAC Folk Song Database</a><a class="source-link" href="https://jazzomat.hfm-weimar.de/download/download.html" rel="noopener noreferrer" target="_blank" aria-label="Avaa alkuperäinen lähde: EsAC Folk Song Database">↗</a></li>
+<li data-resource-link="essen-folk-song-collection-muspy"><a class="resource-jump" href="#r-essen-folk-song-collection-muspy">Essen Folk Song Collection (MusPy)</a><a class="source-link" href="https://salu133445.github.io/muspy/datasets.html" rel="noopener noreferrer" target="_blank" aria-label="Avaa alkuperäinen lähde: Essen Folk Song Collection (MusPy)">↗</a></li>
+<li data-resource-link="lead-sheet-dataset"><a class="resource-jump" href="#r-lead-sheet-dataset">Lead-Sheet-Dataset</a><a class="source-link" href="https://github.com/bearpelican/Lead-Sheet-Dataset" rel="noopener noreferrer" target="_blank" aria-label="Avaa alkuperäinen lähde: Lead-Sheet-Dataset">↗</a></li>
+<li data-resource-link="when-in-rome"><a class="resource-jump" href="#r-when-in-rome">When in Rome</a><a class="source-link" href="https://github.com/MarkGotham/When-in-Rome" rel="noopener noreferrer" target="_blank" aria-label="Avaa alkuperäinen lähde: When in Rome">↗</a></li>
+<li data-resource-link="jazz-standards-library-chord-dataset"><a class="resource-jump" href="#r-jazz-standards-library-chord-dataset">Jazz Standards Library – chord dataset</a><a class="source-link" href="https://jazzstandardslibrary.com/data/" rel="noopener noreferrer" target="_blank" aria-label="Avaa alkuperäinen lähde: Jazz Standards Library – chord dataset">↗</a></li>
+<li data-resource-link="jazz-chord-progressions-corpus"><a class="resource-jump" href="#r-jazz-chord-progressions-corpus">Jazz Chord Progressions Corpus</a><a class="source-link" href="https://github.com/carey-bunks/Jazz-Chord-Progressions-Corpus" rel="noopener noreferrer" target="_blank" aria-label="Avaa alkuperäinen lähde: Jazz Chord Progressions Corpus">↗</a></li>
+<li data-resource-link="choro-songbook-corpus"><a class="resource-jump" href="#r-choro-songbook-corpus">Choro Songbook Corpus</a><a class="source-link" href="https://github.com/DCMLab/choro" rel="noopener noreferrer" target="_blank" aria-label="Avaa alkuperäinen lähde: Choro Songbook Corpus">↗</a></li>
+<li data-resource-link="jazz-harmony-treebank"><a class="resource-jump" href="#r-jazz-harmony-treebank">Jazz Harmony Treebank</a><a class="source-link" href="https://github.com/DCMLab/JazzHarmonyTreebank" rel="noopener noreferrer" target="_blank" aria-label="Avaa alkuperäinen lähde: Jazz Harmony Treebank">↗</a></li>
+<li data-resource-link="groove-midi-dataset"><a class="resource-jump" href="#r-groove-midi-dataset">Groove MIDI Dataset</a><a class="source-link" href="https://magenta.withgoogle.com/datasets/groove" rel="noopener noreferrer" target="_blank" aria-label="Avaa alkuperäinen lähde: Groove MIDI Dataset">↗</a></li>
+<li data-resource-link="lucerne-groove-library"><a class="resource-jump" href="#r-lucerne-groove-library">Lucerne Groove Library</a><a class="source-link" href="https://osf.io/sfwcg/" rel="noopener noreferrer" target="_blank" aria-label="Avaa alkuperäinen lähde: Lucerne Groove Library">↗</a></li>
+<li data-resource-link="mei-gmd"><a class="resource-jump" href="#r-mei-gmd">MEI-GMD</a><a class="source-link" href="https://github.com/florento/MEI-GMD" rel="noopener noreferrer" target="_blank" aria-label="Avaa alkuperäinen lähde: MEI-GMD">↗</a></li>
+<li data-resource-link="mast-rhythm-dataset"><a class="resource-jump" href="#r-mast-rhythm-dataset">MAST Rhythm Dataset</a><a class="source-link" href="https://zenodo.org/records/7243752" rel="noopener noreferrer" target="_blank" aria-label="Avaa alkuperäinen lähde: MAST Rhythm Dataset">↗</a></li>
+<li data-resource-link="guitarset"><a class="resource-jump" href="#r-guitarset">GuitarSet</a><a class="source-link" href="https://zenodo.org/records/3371780" rel="noopener noreferrer" target="_blank" aria-label="Avaa alkuperäinen lähde: GuitarSet">↗</a></li>
+<li data-resource-link="pijama"><a class="resource-jump" href="#r-pijama">PiJAMA</a><a class="source-link" href="https://zenodo.org/records/8354955" rel="noopener noreferrer" target="_blank" aria-label="Avaa alkuperäinen lähde: PiJAMA">↗</a></li>
+<li data-resource-link="dadagp"><a class="resource-jump" href="#r-dadagp">DadaGP</a><a class="source-link" href="https://github.com/dada-bots/dadaGP" rel="noopener noreferrer" target="_blank" aria-label="Avaa alkuperäinen lähde: DadaGP">↗</a></li>
+<li data-resource-link="babyslakh"><a class="resource-jump" href="#r-babyslakh">BabySlakh</a><a class="source-link" href="https://zenodo.org/records/4603870" rel="noopener noreferrer" target="_blank" aria-label="Avaa alkuperäinen lähde: BabySlakh">↗</a></li>
+<li data-resource-link="slakh2100"><a class="resource-jump" href="#r-slakh2100">Slakh2100 / Slakh2100-redux</a><a class="source-link" href="https://zenodo.org/records/4599666" rel="noopener noreferrer" target="_blank" aria-label="Avaa alkuperäinen lähde: Slakh2100 / Slakh2100-redux">↗</a></li>
+<li data-resource-link="freesound-loop-dataset"><a class="resource-jump" href="#r-freesound-loop-dataset">Freesound Loop Dataset</a><a class="source-link" href="https://zenodo.org/records/3967852" rel="noopener noreferrer" target="_blank" aria-label="Avaa alkuperäinen lähde: Freesound Loop Dataset">↗</a></li>
+<li data-resource-link="idmt-smt-bass-single-track"><a class="resource-jump" href="#r-idmt-smt-bass-single-track">IDMT-SMT-Bass-Single-Track</a><a class="source-link" href="https://www.idmt.fraunhofer.de/en/publications/datasets/bass_lines.html" rel="noopener noreferrer" target="_blank" aria-label="Avaa alkuperäinen lähde: IDMT-SMT-Bass-Single-Track">↗</a></li>
+<li data-resource-link="filobass"><a class="resource-jump" href="#r-filobass">FiloBass</a><a class="source-link" href="https://aim-qmul.github.io/FiloBass/" rel="noopener noreferrer" target="_blank" aria-label="Avaa alkuperäinen lähde: FiloBass">↗</a></li>
     </ul>
   </details>
 </li>
 <li data-category="aihealue-jazz-fakebook">
-  <details class="link-category">
-    <summary>Jazz &amp; fakebook <span class="nav-count">14</span></summary>
-    <a class="category-jump" href="#aihealue-jazz-fakebook">Siirry aihealueeseen</a>
+  <a class="category-jump" href="#aihealue-jazz-fakebook"><span>Jazz &amp; fakebook</span> <span class="nav-count">14</span></a>
+  <details class="link-category" name="category-branches">
+    <summary aria-label="Jazz &amp; fakebook: lähteet"></summary>
     <ul class="resource-links">
-<li data-resource-link="openjazzbook"><a href="https://openjazzbook.com/" rel="noopener noreferrer" target="_blank">OpenJazzBook <span aria-hidden="true">↗</span></a></li>
-<li data-resource-link="modern-jazz-fake-book"><a href="https://effendi.me/jazz/" rel="noopener noreferrer" target="_blank">Modern Jazz Fake Book <span aria-hidden="true">↗</span></a></li>
-<li data-resource-link="jazzleadsheet-com"><a href="https://jazzleadsheet.com/" rel="noopener noreferrer" target="_blank">JazzLeadSheet.com <span aria-hidden="true">↗</span></a></li>
-<li data-resource-link="freed-jazz"><a href="https://freedjazz.org/" rel="noopener noreferrer" target="_blank">Freed Jazz <span aria-hidden="true">↗</span></a></li>
-<li data-resource-link="public-domain-christmas-jazz-fakebook"><a href="https://gigbooks.freemusiced.org/" rel="noopener noreferrer" target="_blank">Public Domain Christmas Jazz Fakebook <span aria-hidden="true">↗</span></a></li>
-<li data-resource-link="jazzstandards-com"><a href="https://www.jazzstandards.com/" rel="noopener noreferrer" target="_blank">JazzStandards.com <span aria-hidden="true">↗</span></a></li>
-<li data-resource-link="real-book-adeidj-vol-1"><a href="https://toskyrecords.com/2026/11/23/real-book-adeidj-vol-1-free-download/" rel="noopener noreferrer" target="_blank">Real Book ADEIDJ Vol. 1 <span aria-hidden="true">↗</span></a></li>
-<li data-resource-link="the-contrafact-book"><a href="https://contrafact.altervista.org/info.php" rel="noopener noreferrer" target="_blank">The Contrafact Book <span aria-hidden="true">↗</span></a></li>
-<li data-resource-link="unt-jazz-studies-chart-library"><a href="https://digital.library.unt.edu/explore/collections/UNTJCL/" rel="noopener noreferrer" target="_blank">University of North Texas Jazz Studies Chart Library <span aria-hidden="true">↗</span></a></li>
-<li data-resource-link="fredrik-lundin-lead-sheets-scores"><a href="https://fredriklundin.com/lead-sheets-scores-for-download" rel="noopener noreferrer" target="_blank">Fredrik Lundin – Lead Sheets &amp; Scores <span aria-hidden="true">↗</span></a></li>
-<li data-resource-link="jazzleadsheets-second-floor-music"><a href="https://jazzleadsheets.com/" rel="noopener noreferrer" target="_blank">jazzleadsheets.com – Second Floor Music <span aria-hidden="true">↗</span></a></li>
-<li data-resource-link="learn2playjazz-free-band-charts"><a href="https://www.learn2playjazz.com/freebandcharts" rel="noopener noreferrer" target="_blank">Learn2PlayJazz – Free Band Charts <span aria-hidden="true">↗</span></a></li>
-<li data-resource-link="reginald-chapman-charts-scores"><a href="https://www.reginaldchapman.com/charts" rel="noopener noreferrer" target="_blank">Reginald Chapman – Charts &amp; Scores <span aria-hidden="true">↗</span></a></li>
-<li data-resource-link="steve-coleman-m-base-scores"><a href="https://m-base.com/scores/" rel="noopener noreferrer" target="_blank">Steve Coleman / M-Base – Scores ja sävellysanalyysit <span aria-hidden="true">↗</span></a></li>
+<li data-resource-link="openjazzbook"><a class="resource-jump" href="#r-openjazzbook">OpenJazzBook</a><a class="source-link" href="https://openjazzbook.com/" rel="noopener noreferrer" target="_blank" aria-label="Avaa alkuperäinen lähde: OpenJazzBook">↗</a></li>
+<li data-resource-link="modern-jazz-fake-book"><a class="resource-jump" href="#r-modern-jazz-fake-book">Modern Jazz Fake Book</a><a class="source-link" href="https://effendi.me/jazz/" rel="noopener noreferrer" target="_blank" aria-label="Avaa alkuperäinen lähde: Modern Jazz Fake Book">↗</a></li>
+<li data-resource-link="jazzleadsheet-com"><a class="resource-jump" href="#r-jazzleadsheet-com">JazzLeadSheet.com</a><a class="source-link" href="https://jazzleadsheet.com/" rel="noopener noreferrer" target="_blank" aria-label="Avaa alkuperäinen lähde: JazzLeadSheet.com">↗</a></li>
+<li data-resource-link="freed-jazz"><a class="resource-jump" href="#r-freed-jazz">Freed Jazz</a><a class="source-link" href="https://freedjazz.org/" rel="noopener noreferrer" target="_blank" aria-label="Avaa alkuperäinen lähde: Freed Jazz">↗</a></li>
+<li data-resource-link="public-domain-christmas-jazz-fakebook"><a class="resource-jump" href="#r-public-domain-christmas-jazz-fakebook">Public Domain Christmas Jazz Fakebook</a><a class="source-link" href="https://gigbooks.freemusiced.org/" rel="noopener noreferrer" target="_blank" aria-label="Avaa alkuperäinen lähde: Public Domain Christmas Jazz Fakebook">↗</a></li>
+<li data-resource-link="jazzstandards-com"><a class="resource-jump" href="#r-jazzstandards-com">JazzStandards.com</a><a class="source-link" href="https://www.jazzstandards.com/" rel="noopener noreferrer" target="_blank" aria-label="Avaa alkuperäinen lähde: JazzStandards.com">↗</a></li>
+<li data-resource-link="real-book-adeidj-vol-1"><a class="resource-jump" href="#r-real-book-adeidj-vol-1">Real Book ADEIDJ Vol. 1</a><a class="source-link" href="https://toskyrecords.com/2026/11/23/real-book-adeidj-vol-1-free-download/" rel="noopener noreferrer" target="_blank" aria-label="Avaa alkuperäinen lähde: Real Book ADEIDJ Vol. 1">↗</a></li>
+<li data-resource-link="the-contrafact-book"><a class="resource-jump" href="#r-the-contrafact-book">The Contrafact Book</a><a class="source-link" href="https://contrafact.altervista.org/info.php" rel="noopener noreferrer" target="_blank" aria-label="Avaa alkuperäinen lähde: The Contrafact Book">↗</a></li>
+<li data-resource-link="unt-jazz-studies-chart-library"><a class="resource-jump" href="#r-unt-jazz-studies-chart-library">University of North Texas Jazz Studies Chart Library</a><a class="source-link" href="https://digital.library.unt.edu/explore/collections/UNTJCL/" rel="noopener noreferrer" target="_blank" aria-label="Avaa alkuperäinen lähde: University of North Texas Jazz Studies Chart Library">↗</a></li>
+<li data-resource-link="fredrik-lundin-lead-sheets-scores"><a class="resource-jump" href="#r-fredrik-lundin-lead-sheets-scores">Fredrik Lundin – Lead Sheets &amp; Scores</a><a class="source-link" href="https://fredriklundin.com/lead-sheets-scores-for-download" rel="noopener noreferrer" target="_blank" aria-label="Avaa alkuperäinen lähde: Fredrik Lundin – Lead Sheets &amp; Scores">↗</a></li>
+<li data-resource-link="jazzleadsheets-second-floor-music"><a class="resource-jump" href="#r-jazzleadsheets-second-floor-music">jazzleadsheets.com – Second Floor Music</a><a class="source-link" href="https://jazzleadsheets.com/" rel="noopener noreferrer" target="_blank" aria-label="Avaa alkuperäinen lähde: jazzleadsheets.com – Second Floor Music">↗</a></li>
+<li data-resource-link="learn2playjazz-free-band-charts"><a class="resource-jump" href="#r-learn2playjazz-free-band-charts">Learn2PlayJazz – Free Band Charts</a><a class="source-link" href="https://www.learn2playjazz.com/freebandcharts" rel="noopener noreferrer" target="_blank" aria-label="Avaa alkuperäinen lähde: Learn2PlayJazz – Free Band Charts">↗</a></li>
+<li data-resource-link="reginald-chapman-charts-scores"><a class="resource-jump" href="#r-reginald-chapman-charts-scores">Reginald Chapman – Charts &amp; Scores</a><a class="source-link" href="https://www.reginaldchapman.com/charts" rel="noopener noreferrer" target="_blank" aria-label="Avaa alkuperäinen lähde: Reginald Chapman – Charts &amp; Scores">↗</a></li>
+<li data-resource-link="steve-coleman-m-base-scores"><a class="resource-jump" href="#r-steve-coleman-m-base-scores">Steve Coleman / M-Base – Scores ja sävellysanalyysit</a><a class="source-link" href="https://m-base.com/scores/" rel="noopener noreferrer" target="_blank" aria-label="Avaa alkuperäinen lähde: Steve Coleman / M-Base – Scores ja sävellysanalyysit">↗</a></li>
     </ul>
   </details>
 </li>
 <li data-category="aihealue-säestys-harjoittelu">
-  <details class="link-category">
-    <summary>Säestys &amp; harjoittelu <span class="nav-count">18</span></summary>
-    <a class="category-jump" href="#aihealue-s%C3%A4estys-harjoittelu">Siirry aihealueeseen</a>
+  <a class="category-jump" href="#aihealue-s%C3%A4estys-harjoittelu"><span>Säestys &amp; harjoittelu</span> <span class="nav-count">18</span></a>
+  <details class="link-category" name="category-branches">
+    <summary aria-label="Säestys &amp; harjoittelu: lähteet"></summary>
     <ul class="resource-links">
-<li data-resource-link="impro-visor"><a href="https://github.com/Impro-Visor/Impro-Visor" rel="noopener noreferrer" target="_blank">Impro-Visor <span aria-hidden="true">↗</span></a></li>
-<li data-resource-link="ireal-pro-forums"><a href="https://www.irealpro.com/learn/get-songs-from-the-forums/" rel="noopener noreferrer" target="_blank">iReal Pro Forums <span aria-hidden="true">↗</span></a></li>
-<li data-resource-link="jjazzlab-song-collections"><a href="https://www.jjazzlab.org/en/resources/" rel="noopener noreferrer" target="_blank">JJazzLab – song collections <span aria-hidden="true">↗</span></a></li>
-<li data-resource-link="pg-music-forums"><a href="https://www.pgmusic.com/forums/" rel="noopener noreferrer" target="_blank">PG Music Forums <span aria-hidden="true">↗</span></a></li>
-<li data-resource-link="band-in-a-box-groups-io"><a href="https://band-in-a-box.groups.io/g/main" rel="noopener noreferrer" target="_blank">Band-in-a-Box Groups.io <span aria-hidden="true">↗</span></a></li>
-<li data-resource-link="socal-recorders-play-at-home"><a href="https://www.socalrecorders.com/play-at-home" rel="noopener noreferrer" target="_blank">Southern California Recorder Society – Play At Home <span aria-hidden="true">↗</span></a></li>
-<li data-resource-link="recorderdots"><a href="https://recorderdots.com/" rel="noopener noreferrer" target="_blank">RecorderDots <span aria-hidden="true">↗</span></a></li>
-<li data-resource-link="gettys-early-music-midi"><a href="https://tpgettys.weebly.com/" rel="noopener noreferrer" target="_blank">Tom Gettys – MIDI Files for Early Music Players <span aria-hidden="true">↗</span></a></li>
-<li data-resource-link="ars-recorder-playalong"><a href="https://mms.americanrecorder.org/members/compositions/composition_index.php" rel="noopener noreferrer" target="_blank">American Recorder Society – Downloadable Music Libraries <span aria-hidden="true">↗</span></a></li>
-<li data-resource-link="jazzguitar-be-lessons"><a href="https://www.jazzguitar.be/blog/jazz-funk-guitar/" rel="noopener noreferrer" target="_blank">JazzGuitar.be – Jazz Funk Guitar <span aria-hidden="true">↗</span></a></li>
-<li data-resource-link="ted-greene-teaching-archive"><a href="https://tedgreene.com/teaching/default.asp" rel="noopener noreferrer" target="_blank">Ted Greene – Teaching Archive <span aria-hidden="true">↗</span></a></li>
-<li data-resource-link="free-bass-transcriptions"><a href="https://freebasstranscriptions.com/transcriptions/" rel="noopener noreferrer" target="_blank">Free Bass Transcriptions <span aria-hidden="true">↗</span></a></li>
-<li data-resource-link="the-bassment"><a href="https://thebassment.info/transcriptions/" rel="noopener noreferrer" target="_blank">The Bassment – Transcription Archive <span aria-hidden="true">↗</span></a></li>
-<li data-resource-link="basslessons-be-transcriptions"><a href="https://basslessons.be/transcriptions-list.php" rel="noopener noreferrer" target="_blank">BassLessons.be – Bass Transcriptions <span aria-hidden="true">↗</span></a></li>
-<li data-resource-link="basso-ridiculoso"><a href="https://bassoridiculoso.blogspot.com/" rel="noopener noreferrer" target="_blank">Basso Ridiculoso – bassotranskriptiot ja analyysi <span aria-hidden="true">↗</span></a></li>
-<li data-resource-link="rhythm-bass"><a href="https://sams.fi/rhythm_bass/" rel="noopener noreferrer" target="_blank">Rhythm Bass <span aria-hidden="true">↗</span></a></li>
-<li data-resource-link="flutetunes"><a href="https://www.flutetunes.com/" rel="noopener noreferrer" target="_blank">Flutetunes <span aria-hidden="true">↗</span></a></li>
-<li data-resource-link="tosky-educational-resources"><a href="https://toskyrecords.com/educational-resources/" rel="noopener noreferrer" target="_blank">Tosky Records – Time Check ja Line for Lyons <span aria-hidden="true">↗</span></a></li>
+<li data-resource-link="impro-visor"><a class="resource-jump" href="#r-impro-visor">Impro-Visor</a><a class="source-link" href="https://github.com/Impro-Visor/Impro-Visor" rel="noopener noreferrer" target="_blank" aria-label="Avaa alkuperäinen lähde: Impro-Visor">↗</a></li>
+<li data-resource-link="ireal-pro-forums"><a class="resource-jump" href="#r-ireal-pro-forums">iReal Pro Forums</a><a class="source-link" href="https://www.irealpro.com/learn/get-songs-from-the-forums/" rel="noopener noreferrer" target="_blank" aria-label="Avaa alkuperäinen lähde: iReal Pro Forums">↗</a></li>
+<li data-resource-link="jjazzlab-song-collections"><a class="resource-jump" href="#r-jjazzlab-song-collections">JJazzLab – song collections</a><a class="source-link" href="https://www.jjazzlab.org/en/resources/" rel="noopener noreferrer" target="_blank" aria-label="Avaa alkuperäinen lähde: JJazzLab – song collections">↗</a></li>
+<li data-resource-link="pg-music-forums"><a class="resource-jump" href="#r-pg-music-forums">PG Music Forums</a><a class="source-link" href="https://www.pgmusic.com/forums/" rel="noopener noreferrer" target="_blank" aria-label="Avaa alkuperäinen lähde: PG Music Forums">↗</a></li>
+<li data-resource-link="band-in-a-box-groups-io"><a class="resource-jump" href="#r-band-in-a-box-groups-io">Band-in-a-Box Groups.io</a><a class="source-link" href="https://band-in-a-box.groups.io/g/main" rel="noopener noreferrer" target="_blank" aria-label="Avaa alkuperäinen lähde: Band-in-a-Box Groups.io">↗</a></li>
+<li data-resource-link="socal-recorders-play-at-home"><a class="resource-jump" href="#r-socal-recorders-play-at-home">Southern California Recorder Society – Play At Home</a><a class="source-link" href="https://www.socalrecorders.com/play-at-home" rel="noopener noreferrer" target="_blank" aria-label="Avaa alkuperäinen lähde: Southern California Recorder Society – Play At Home">↗</a></li>
+<li data-resource-link="recorderdots"><a class="resource-jump" href="#r-recorderdots">RecorderDots</a><a class="source-link" href="https://recorderdots.com/" rel="noopener noreferrer" target="_blank" aria-label="Avaa alkuperäinen lähde: RecorderDots">↗</a></li>
+<li data-resource-link="gettys-early-music-midi"><a class="resource-jump" href="#r-gettys-early-music-midi">Tom Gettys – MIDI Files for Early Music Players</a><a class="source-link" href="https://tpgettys.weebly.com/" rel="noopener noreferrer" target="_blank" aria-label="Avaa alkuperäinen lähde: Tom Gettys – MIDI Files for Early Music Players">↗</a></li>
+<li data-resource-link="ars-recorder-playalong"><a class="resource-jump" href="#r-ars-recorder-playalong">American Recorder Society – Downloadable Music Libraries</a><a class="source-link" href="https://mms.americanrecorder.org/members/compositions/composition_index.php" rel="noopener noreferrer" target="_blank" aria-label="Avaa alkuperäinen lähde: American Recorder Society – Downloadable Music Libraries">↗</a></li>
+<li data-resource-link="jazzguitar-be-lessons"><a class="resource-jump" href="#r-jazzguitar-be-lessons">JazzGuitar.be – Jazz Funk Guitar</a><a class="source-link" href="https://www.jazzguitar.be/blog/jazz-funk-guitar/" rel="noopener noreferrer" target="_blank" aria-label="Avaa alkuperäinen lähde: JazzGuitar.be – Jazz Funk Guitar">↗</a></li>
+<li data-resource-link="ted-greene-teaching-archive"><a class="resource-jump" href="#r-ted-greene-teaching-archive">Ted Greene – Teaching Archive</a><a class="source-link" href="https://tedgreene.com/teaching/default.asp" rel="noopener noreferrer" target="_blank" aria-label="Avaa alkuperäinen lähde: Ted Greene – Teaching Archive">↗</a></li>
+<li data-resource-link="free-bass-transcriptions"><a class="resource-jump" href="#r-free-bass-transcriptions">Free Bass Transcriptions</a><a class="source-link" href="https://freebasstranscriptions.com/transcriptions/" rel="noopener noreferrer" target="_blank" aria-label="Avaa alkuperäinen lähde: Free Bass Transcriptions">↗</a></li>
+<li data-resource-link="the-bassment"><a class="resource-jump" href="#r-the-bassment">The Bassment – Transcription Archive</a><a class="source-link" href="https://thebassment.info/transcriptions/" rel="noopener noreferrer" target="_blank" aria-label="Avaa alkuperäinen lähde: The Bassment – Transcription Archive">↗</a></li>
+<li data-resource-link="basslessons-be-transcriptions"><a class="resource-jump" href="#r-basslessons-be-transcriptions">BassLessons.be – Bass Transcriptions</a><a class="source-link" href="https://basslessons.be/transcriptions-list.php" rel="noopener noreferrer" target="_blank" aria-label="Avaa alkuperäinen lähde: BassLessons.be – Bass Transcriptions">↗</a></li>
+<li data-resource-link="basso-ridiculoso"><a class="resource-jump" href="#r-basso-ridiculoso">Basso Ridiculoso – bassotranskriptiot ja analyysi</a><a class="source-link" href="https://bassoridiculoso.blogspot.com/" rel="noopener noreferrer" target="_blank" aria-label="Avaa alkuperäinen lähde: Basso Ridiculoso – bassotranskriptiot ja analyysi">↗</a></li>
+<li data-resource-link="rhythm-bass"><a class="resource-jump" href="#r-rhythm-bass">Rhythm Bass</a><a class="source-link" href="https://sams.fi/rhythm_bass/" rel="noopener noreferrer" target="_blank" aria-label="Avaa alkuperäinen lähde: Rhythm Bass">↗</a></li>
+<li data-resource-link="flutetunes"><a class="resource-jump" href="#r-flutetunes">Flutetunes</a><a class="source-link" href="https://www.flutetunes.com/" rel="noopener noreferrer" target="_blank" aria-label="Avaa alkuperäinen lähde: Flutetunes">↗</a></li>
+<li data-resource-link="tosky-educational-resources"><a class="resource-jump" href="#r-tosky-educational-resources">Tosky Records – Time Check ja Line for Lyons</a><a class="source-link" href="https://toskyrecords.com/educational-resources/" rel="noopener noreferrer" target="_blank" aria-label="Avaa alkuperäinen lähde: Tosky Records – Time Check ja Line for Lyons">↗</a></li>
     </ul>
   </details>
 </li>
 <li data-category="aihealue-pop-rock-media">
-  <details class="link-category">
-    <summary>Pop, rock &amp; media <span class="nav-count">7</span></summary>
-    <a class="category-jump" href="#aihealue-pop-rock-media">Siirry aihealueeseen</a>
+  <a class="category-jump" href="#aihealue-pop-rock-media"><span>Pop, rock &amp; media</span> <span class="nav-count">7</span></a>
+  <details class="link-category" name="category-branches">
+    <summary aria-label="Pop, rock &amp; media: lähteet"></summary>
     <ul class="resource-links">
-<li data-resource-link="musescore-com"><a href="https://musescore.com/" rel="noopener noreferrer" target="_blank">MuseScore.com <span aria-hidden="true">↗</span></a></li>
-<li data-resource-link="hooktheory-theorytab"><a href="https://www.hooktheory.com/theorytab" rel="noopener noreferrer" target="_blank">Hooktheory TheoryTab <span aria-hidden="true">↗</span></a></li>
-<li data-resource-link="vgleadsheets"><a href="https://www.vgleadsheets.com/" rel="noopener noreferrer" target="_blank">VGLeadSheets <span aria-hidden="true">↗</span></a></li>
-<li data-resource-link="8notes"><a href="https://www.8notes.com/lead_sheets/sheet_music/" rel="noopener noreferrer" target="_blank">8notes <span aria-hidden="true">↗</span></a></li>
-<li data-resource-link="free-scores-com"><a href="https://www.free-scores.com/" rel="noopener noreferrer" target="_blank">Free-scores.com <span aria-hidden="true">↗</span></a></li>
-<li data-resource-link="vgmusic"><a href="https://www.vgmusic.com/" rel="noopener noreferrer" target="_blank">VGMusic <span aria-hidden="true">↗</span></a></li>
-<li data-resource-link="bitmidi"><a href="https://bitmidi.com/" rel="noopener noreferrer" target="_blank">BitMidi <span aria-hidden="true">↗</span></a></li>
+<li data-resource-link="musescore-com"><a class="resource-jump" href="#r-musescore-com">MuseScore.com</a><a class="source-link" href="https://musescore.com/" rel="noopener noreferrer" target="_blank" aria-label="Avaa alkuperäinen lähde: MuseScore.com">↗</a></li>
+<li data-resource-link="hooktheory-theorytab"><a class="resource-jump" href="#r-hooktheory-theorytab">Hooktheory TheoryTab</a><a class="source-link" href="https://www.hooktheory.com/theorytab" rel="noopener noreferrer" target="_blank" aria-label="Avaa alkuperäinen lähde: Hooktheory TheoryTab">↗</a></li>
+<li data-resource-link="vgleadsheets"><a class="resource-jump" href="#r-vgleadsheets">VGLeadSheets</a><a class="source-link" href="https://www.vgleadsheets.com/" rel="noopener noreferrer" target="_blank" aria-label="Avaa alkuperäinen lähde: VGLeadSheets">↗</a></li>
+<li data-resource-link="8notes"><a class="resource-jump" href="#r-8notes">8notes</a><a class="source-link" href="https://www.8notes.com/lead_sheets/sheet_music/" rel="noopener noreferrer" target="_blank" aria-label="Avaa alkuperäinen lähde: 8notes">↗</a></li>
+<li data-resource-link="free-scores-com"><a class="resource-jump" href="#r-free-scores-com">Free-scores.com</a><a class="source-link" href="https://www.free-scores.com/" rel="noopener noreferrer" target="_blank" aria-label="Avaa alkuperäinen lähde: Free-scores.com">↗</a></li>
+<li data-resource-link="vgmusic"><a class="resource-jump" href="#r-vgmusic">VGMusic</a><a class="source-link" href="https://www.vgmusic.com/" rel="noopener noreferrer" target="_blank" aria-label="Avaa alkuperäinen lähde: VGMusic">↗</a></li>
+<li data-resource-link="bitmidi"><a class="resource-jump" href="#r-bitmidi">BitMidi</a><a class="source-link" href="https://bitmidi.com/" rel="noopener noreferrer" target="_blank" aria-label="Avaa alkuperäinen lähde: BitMidi">↗</a></li>
     </ul>
   </details>
 </li>
 <li data-category="aihealue-folk-etno">
-  <details class="link-category">
-    <summary>Folk &amp; etno <span class="nav-count">12</span></summary>
-    <a class="category-jump" href="#aihealue-folk-etno">Siirry aihealueeseen</a>
+  <a class="category-jump" href="#aihealue-folk-etno"><span>Folk &amp; etno</span> <span class="nav-count">12</span></a>
+  <details class="link-category" name="category-branches">
+    <summary aria-label="Folk &amp; etno: lähteet"></summary>
     <ul class="resource-links">
-<li data-resource-link="abcnotation-com"><a href="https://abcnotation.com/" rel="noopener noreferrer" target="_blank">ABCnotation.com <span aria-hidden="true">↗</span></a></li>
-<li data-resource-link="the-session"><a href="https://thesession.org/" rel="noopener noreferrer" target="_blank">The Session <span aria-hidden="true">↗</span></a></li>
-<li data-resource-link="folktunefinder"><a href="https://www.folktunefinder.com/" rel="noopener noreferrer" target="_blank">FolkTuneFinder <span aria-hidden="true">↗</span></a></li>
-<li data-resource-link="folktune-org"><a href="https://www.folktune.org/" rel="noopener noreferrer" target="_blank">FolkTune.org <span aria-hidden="true">↗</span></a></li>
-<li data-resource-link="traditional-tune-archive"><a href="https://tunearch.org/" rel="noopener noreferrer" target="_blank">Traditional Tune Archive <span aria-hidden="true">↗</span></a></li>
-<li data-resource-link="tunesource"><a href="https://www.tunesource.net/" rel="noopener noreferrer" target="_blank">TuneSource <span aria-hidden="true">↗</span></a></li>
-<li data-resource-link="henrik-norbeck-s-abc-tunes"><a href="https://www.norbeck.nu/abc/" rel="noopener noreferrer" target="_blank">Henrik Norbeck’s ABC Tunes <span aria-hidden="true">↗</span></a></li>
-<li data-resource-link="play-bluegrass"><a href="https://playbluegrass.com/" rel="noopener noreferrer" target="_blank">Play Bluegrass <span aria-hidden="true">↗</span></a></li>
-<li data-resource-link="abc-transcription-tools-tune-sources"><a href="https://abc.tunebook.app/tunesources.html" rel="noopener noreferrer" target="_blank">ABC Transcription Tools – tune sources <span aria-hidden="true">↗</span></a></li>
-<li data-resource-link="irish-traditional-music-archive"><a href="https://www.itma.ie/" rel="noopener noreferrer" target="_blank">Irish Traditional Music Archive <span aria-hidden="true">↗</span></a></li>
-<li data-resource-link="nederlandse-liederenbank"><a href="https://www.liederenbank.nl/" rel="noopener noreferrer" target="_blank">Nederlandse Liederenbank <span aria-hidden="true">↗</span></a></li>
-<li data-resource-link="folkmusikkommissionens-notsamling"><a href="https://katalog.visarkiv.se/lib/views/fmk/AdvancedSearch.aspx" rel="noopener noreferrer" target="_blank">Folkmusikkommissionens notsamling <span aria-hidden="true">↗</span></a></li>
+<li data-resource-link="abcnotation-com"><a class="resource-jump" href="#r-abcnotation-com">ABCnotation.com</a><a class="source-link" href="https://abcnotation.com/" rel="noopener noreferrer" target="_blank" aria-label="Avaa alkuperäinen lähde: ABCnotation.com">↗</a></li>
+<li data-resource-link="the-session"><a class="resource-jump" href="#r-the-session">The Session</a><a class="source-link" href="https://thesession.org/" rel="noopener noreferrer" target="_blank" aria-label="Avaa alkuperäinen lähde: The Session">↗</a></li>
+<li data-resource-link="folktunefinder"><a class="resource-jump" href="#r-folktunefinder">FolkTuneFinder</a><a class="source-link" href="https://www.folktunefinder.com/" rel="noopener noreferrer" target="_blank" aria-label="Avaa alkuperäinen lähde: FolkTuneFinder">↗</a></li>
+<li data-resource-link="folktune-org"><a class="resource-jump" href="#r-folktune-org">FolkTune.org</a><a class="source-link" href="https://www.folktune.org/" rel="noopener noreferrer" target="_blank" aria-label="Avaa alkuperäinen lähde: FolkTune.org">↗</a></li>
+<li data-resource-link="traditional-tune-archive"><a class="resource-jump" href="#r-traditional-tune-archive">Traditional Tune Archive</a><a class="source-link" href="https://tunearch.org/" rel="noopener noreferrer" target="_blank" aria-label="Avaa alkuperäinen lähde: Traditional Tune Archive">↗</a></li>
+<li data-resource-link="tunesource"><a class="resource-jump" href="#r-tunesource">TuneSource</a><a class="source-link" href="https://www.tunesource.net/" rel="noopener noreferrer" target="_blank" aria-label="Avaa alkuperäinen lähde: TuneSource">↗</a></li>
+<li data-resource-link="henrik-norbeck-s-abc-tunes"><a class="resource-jump" href="#r-henrik-norbeck-s-abc-tunes">Henrik Norbeck’s ABC Tunes</a><a class="source-link" href="https://www.norbeck.nu/abc/" rel="noopener noreferrer" target="_blank" aria-label="Avaa alkuperäinen lähde: Henrik Norbeck’s ABC Tunes">↗</a></li>
+<li data-resource-link="play-bluegrass"><a class="resource-jump" href="#r-play-bluegrass">Play Bluegrass</a><a class="source-link" href="https://playbluegrass.com/" rel="noopener noreferrer" target="_blank" aria-label="Avaa alkuperäinen lähde: Play Bluegrass">↗</a></li>
+<li data-resource-link="abc-transcription-tools-tune-sources"><a class="resource-jump" href="#r-abc-transcription-tools-tune-sources">ABC Transcription Tools – tune sources</a><a class="source-link" href="https://abc.tunebook.app/tunesources.html" rel="noopener noreferrer" target="_blank" aria-label="Avaa alkuperäinen lähde: ABC Transcription Tools – tune sources">↗</a></li>
+<li data-resource-link="irish-traditional-music-archive"><a class="resource-jump" href="#r-irish-traditional-music-archive">Irish Traditional Music Archive</a><a class="source-link" href="https://www.itma.ie/" rel="noopener noreferrer" target="_blank" aria-label="Avaa alkuperäinen lähde: Irish Traditional Music Archive">↗</a></li>
+<li data-resource-link="nederlandse-liederenbank"><a class="resource-jump" href="#r-nederlandse-liederenbank">Nederlandse Liederenbank</a><a class="source-link" href="https://www.liederenbank.nl/" rel="noopener noreferrer" target="_blank" aria-label="Avaa alkuperäinen lähde: Nederlandse Liederenbank">↗</a></li>
+<li data-resource-link="folkmusikkommissionens-notsamling"><a class="resource-jump" href="#r-folkmusikkommissionens-notsamling">Folkmusikkommissionens notsamling</a><a class="source-link" href="https://katalog.visarkiv.se/lib/views/fmk/AdvancedSearch.aspx" rel="noopener noreferrer" target="_blank" aria-label="Avaa alkuperäinen lähde: Folkmusikkommissionens notsamling">↗</a></li>
     </ul>
   </details>
 </li>
 <li data-category="aihealue-suomi">
-  <details class="link-category">
-    <summary>Suomi <span class="nav-count">9</span></summary>
-    <a class="category-jump" href="#aihealue-suomi">Siirry aihealueeseen</a>
+  <a class="category-jump" href="#aihealue-suomi"><span>Suomi</span> <span class="nav-count">9</span></a>
+  <details class="link-category" name="category-branches">
+    <summary aria-label="Suomi: lähteet"></summary>
     <ul class="resource-links">
-<li data-resource-link="suomen-kansan-es-velm-t"><a href="https://esavelmat.jyu.fi/" rel="noopener noreferrer" target="_blank">Suomen Kansan eSävelmät <span aria-hidden="true">↗</span></a></li>
-<li data-resource-link="kansalliskirjaston-digi"><a href="https://digi.kansalliskirjasto.fi/" rel="noopener noreferrer" target="_blank">Kansalliskirjaston Digi <span aria-hidden="true">↗</span></a></li>
-<li data-resource-link="finna"><a href="https://www.finna.fi/" rel="noopener noreferrer" target="_blank">Finna <span aria-hidden="true">↗</span></a></li>
-<li data-resource-link="doria"><a href="https://www.doria.fi/" rel="noopener noreferrer" target="_blank">Doria <span aria-hidden="true">↗</span></a></li>
-<li data-resource-link="kamupeda"><a href="https://www.kamupeda.fi/linkit" rel="noopener noreferrer" target="_blank">Kamupeda <span aria-hidden="true">↗</span></a></li>
-<li data-resource-link="maija-pokela-trad"><a href="https://www.maijapokela.com/trad.html" rel="noopener noreferrer" target="_blank">Maija Pokela – TRAD <span aria-hidden="true">↗</span></a></li>
-<li data-resource-link="musiikkikirjastot-nuotteja-netist"><a href="https://www.musiikkikirjastot.fi/tiedonhaunavuksi/nuotteja-netista/" rel="noopener noreferrer" target="_blank">Musiikkikirjastot – nuotteja netistä <span aria-hidden="true">↗</span></a></li>
-<li data-resource-link="orivesi-all-stars-nuottiarkisto"><a href="https://www.orivesiallstars.net/scores" rel="noopener noreferrer" target="_blank">Orivesi All Stars – nuottiarkisto <span aria-hidden="true">↗</span></a></li>
-<li data-resource-link="nuottiarkku"><a href="https://nuottiarkku.kyrdeseta.org/" rel="noopener noreferrer" target="_blank">Nuottiarkku <span aria-hidden="true">↗</span></a></li>
+<li data-resource-link="suomen-kansan-es-velm-t"><a class="resource-jump" href="#r-suomen-kansan-es-velm-t">Suomen Kansan eSävelmät</a><a class="source-link" href="https://esavelmat.jyu.fi/" rel="noopener noreferrer" target="_blank" aria-label="Avaa alkuperäinen lähde: Suomen Kansan eSävelmät">↗</a></li>
+<li data-resource-link="kansalliskirjaston-digi"><a class="resource-jump" href="#r-kansalliskirjaston-digi">Kansalliskirjaston Digi</a><a class="source-link" href="https://digi.kansalliskirjasto.fi/" rel="noopener noreferrer" target="_blank" aria-label="Avaa alkuperäinen lähde: Kansalliskirjaston Digi">↗</a></li>
+<li data-resource-link="finna"><a class="resource-jump" href="#r-finna">Finna</a><a class="source-link" href="https://www.finna.fi/" rel="noopener noreferrer" target="_blank" aria-label="Avaa alkuperäinen lähde: Finna">↗</a></li>
+<li data-resource-link="doria"><a class="resource-jump" href="#r-doria">Doria</a><a class="source-link" href="https://www.doria.fi/" rel="noopener noreferrer" target="_blank" aria-label="Avaa alkuperäinen lähde: Doria">↗</a></li>
+<li data-resource-link="kamupeda"><a class="resource-jump" href="#r-kamupeda">Kamupeda</a><a class="source-link" href="https://www.kamupeda.fi/linkit" rel="noopener noreferrer" target="_blank" aria-label="Avaa alkuperäinen lähde: Kamupeda">↗</a></li>
+<li data-resource-link="maija-pokela-trad"><a class="resource-jump" href="#r-maija-pokela-trad">Maija Pokela – TRAD</a><a class="source-link" href="https://www.maijapokela.com/trad.html" rel="noopener noreferrer" target="_blank" aria-label="Avaa alkuperäinen lähde: Maija Pokela – TRAD">↗</a></li>
+<li data-resource-link="musiikkikirjastot-nuotteja-netist"><a class="resource-jump" href="#r-musiikkikirjastot-nuotteja-netist">Musiikkikirjastot – nuotteja netistä</a><a class="source-link" href="https://www.musiikkikirjastot.fi/tiedonhaunavuksi/nuotteja-netista/" rel="noopener noreferrer" target="_blank" aria-label="Avaa alkuperäinen lähde: Musiikkikirjastot – nuotteja netistä">↗</a></li>
+<li data-resource-link="orivesi-all-stars-nuottiarkisto"><a class="resource-jump" href="#r-orivesi-all-stars-nuottiarkisto">Orivesi All Stars – nuottiarkisto</a><a class="source-link" href="https://www.orivesiallstars.net/scores" rel="noopener noreferrer" target="_blank" aria-label="Avaa alkuperäinen lähde: Orivesi All Stars – nuottiarkisto">↗</a></li>
+<li data-resource-link="nuottiarkku"><a class="resource-jump" href="#r-nuottiarkku">Nuottiarkku</a><a class="source-link" href="https://nuottiarkku.kyrdeseta.org/" rel="noopener noreferrer" target="_blank" aria-label="Avaa alkuperäinen lähde: Nuottiarkku">↗</a></li>
     </ul>
   </details>
 </li>
 <li data-category="aihealue-laulu-virret-klassinen">
-  <details class="link-category">
-    <summary>Laulu, virret &amp; klassinen <span class="nav-count">8</span></summary>
-    <a class="category-jump" href="#aihealue-laulu-virret-klassinen">Siirry aihealueeseen</a>
+  <a class="category-jump" href="#aihealue-laulu-virret-klassinen"><span>Laulu, virret &amp; klassinen</span> <span class="nav-count">8</span></a>
+  <details class="link-category" name="category-branches">
+    <summary aria-label="Laulu, virret &amp; klassinen: lähteet"></summary>
     <ul class="resource-links">
-<li data-resource-link="hymnary-org"><a href="https://hymnary.org/" rel="noopener noreferrer" target="_blank">Hymnary.org <span aria-hidden="true">↗</span></a></li>
-<li data-resource-link="hymnsite"><a href="https://www.hymnsite.com/" rel="noopener noreferrer" target="_blank">HymnSite <span aria-hidden="true">↗</span></a></li>
-<li data-resource-link="cpdl-choral-public-domain-library"><a href="https://www.cpdl.org/" rel="noopener noreferrer" target="_blank">CPDL / Choral Public Domain Library <span aria-hidden="true">↗</span></a></li>
-<li data-resource-link="openscore-lieder"><a href="https://github.com/OpenScore/Lieder" rel="noopener noreferrer" target="_blank">OpenScore Lieder <span aria-hidden="true">↗</span></a></li>
-<li data-resource-link="openscore-string-quartets"><a href="https://github.com/OpenScore/StringQuartets" rel="noopener noreferrer" target="_blank">OpenScore String Quartets <span aria-hidden="true">↗</span></a></li>
-<li data-resource-link="mutopia-project"><a href="https://www.mutopiaproject.org/" rel="noopener noreferrer" target="_blank">Mutopia Project <span aria-hidden="true">↗</span></a></li>
-<li data-resource-link="musopen"><a href="https://musopen.org/sheetmusic/" rel="noopener noreferrer" target="_blank">Musopen <span aria-hidden="true">↗</span></a></li>
-<li data-resource-link="dolmetsch-online-sheet-music"><a href="https://www.dolmetsch.com/sheetmusic.htm" rel="noopener noreferrer" target="_blank">Dolmetsch Online – nuotit <span aria-hidden="true">↗</span></a></li>
+<li data-resource-link="hymnary-org"><a class="resource-jump" href="#r-hymnary-org">Hymnary.org</a><a class="source-link" href="https://hymnary.org/" rel="noopener noreferrer" target="_blank" aria-label="Avaa alkuperäinen lähde: Hymnary.org">↗</a></li>
+<li data-resource-link="hymnsite"><a class="resource-jump" href="#r-hymnsite">HymnSite</a><a class="source-link" href="https://www.hymnsite.com/" rel="noopener noreferrer" target="_blank" aria-label="Avaa alkuperäinen lähde: HymnSite">↗</a></li>
+<li data-resource-link="cpdl-choral-public-domain-library"><a class="resource-jump" href="#r-cpdl-choral-public-domain-library">CPDL / Choral Public Domain Library</a><a class="source-link" href="https://www.cpdl.org/" rel="noopener noreferrer" target="_blank" aria-label="Avaa alkuperäinen lähde: CPDL / Choral Public Domain Library">↗</a></li>
+<li data-resource-link="openscore-lieder"><a class="resource-jump" href="#r-openscore-lieder">OpenScore Lieder</a><a class="source-link" href="https://github.com/OpenScore/Lieder" rel="noopener noreferrer" target="_blank" aria-label="Avaa alkuperäinen lähde: OpenScore Lieder">↗</a></li>
+<li data-resource-link="openscore-string-quartets"><a class="resource-jump" href="#r-openscore-string-quartets">OpenScore String Quartets</a><a class="source-link" href="https://github.com/OpenScore/StringQuartets" rel="noopener noreferrer" target="_blank" aria-label="Avaa alkuperäinen lähde: OpenScore String Quartets">↗</a></li>
+<li data-resource-link="mutopia-project"><a class="resource-jump" href="#r-mutopia-project">Mutopia Project</a><a class="source-link" href="https://www.mutopiaproject.org/" rel="noopener noreferrer" target="_blank" aria-label="Avaa alkuperäinen lähde: Mutopia Project">↗</a></li>
+<li data-resource-link="musopen"><a class="resource-jump" href="#r-musopen">Musopen</a><a class="source-link" href="https://musopen.org/sheetmusic/" rel="noopener noreferrer" target="_blank" aria-label="Avaa alkuperäinen lähde: Musopen">↗</a></li>
+<li data-resource-link="dolmetsch-online-sheet-music"><a class="resource-jump" href="#r-dolmetsch-online-sheet-music">Dolmetsch Online – nuotit</a><a class="source-link" href="https://www.dolmetsch.com/sheetmusic.htm" rel="noopener noreferrer" target="_blank" aria-label="Avaa alkuperäinen lähde: Dolmetsch Online – nuotit">↗</a></li>
     </ul>
   </details>
 </li>
 <li data-category="aihealue-historialliset-arkistot">
-  <details class="link-category">
-    <summary>Historialliset arkistot <span class="nav-count">7</span></summary>
-    <a class="category-jump" href="#aihealue-historialliset-arkistot">Siirry aihealueeseen</a>
+  <a class="category-jump" href="#aihealue-historialliset-arkistot"><span>Historialliset arkistot</span> <span class="nav-count">7</span></a>
+  <details class="link-category" name="category-branches">
+    <summary aria-label="Historialliset arkistot: lähteet"></summary>
     <ul class="resource-links">
-<li data-resource-link="imslp-petrucci-music-library"><a href="https://imslp.org/" rel="noopener noreferrer" target="_blank">IMSLP / Petrucci Music Library <span aria-hidden="true">↗</span></a></li>
-<li data-resource-link="internet-archive"><a href="https://archive.org/" rel="noopener noreferrer" target="_blank">Internet Archive <span aria-hidden="true">↗</span></a></li>
-<li data-resource-link="library-of-congress-notated-music"><a href="https://www.loc.gov/notated-music/" rel="noopener noreferrer" target="_blank">Library of Congress – Notated Music <span aria-hidden="true">↗</span></a></li>
-<li data-resource-link="duke-historic-american-sheet-music"><a href="https://repository.duke.edu/dc/hasm" rel="noopener noreferrer" target="_blank">Duke – Historic American Sheet Music <span aria-hidden="true">↗</span></a></li>
-<li data-resource-link="hathitrust"><a href="https://www.hathitrust.org/" rel="noopener noreferrer" target="_blank">HathiTrust <span aria-hidden="true">↗</span></a></li>
-<li data-resource-link="europeana"><a href="https://www.europeana.eu/" rel="noopener noreferrer" target="_blank">Europeana <span aria-hidden="true">↗</span></a></li>
-<li data-resource-link="gallica"><a href="https://gallica.bnf.fr/" rel="noopener noreferrer" target="_blank">Gallica <span aria-hidden="true">↗</span></a></li>
+<li data-resource-link="imslp-petrucci-music-library"><a class="resource-jump" href="#r-imslp-petrucci-music-library">IMSLP / Petrucci Music Library</a><a class="source-link" href="https://imslp.org/" rel="noopener noreferrer" target="_blank" aria-label="Avaa alkuperäinen lähde: IMSLP / Petrucci Music Library">↗</a></li>
+<li data-resource-link="internet-archive"><a class="resource-jump" href="#r-internet-archive">Internet Archive</a><a class="source-link" href="https://archive.org/" rel="noopener noreferrer" target="_blank" aria-label="Avaa alkuperäinen lähde: Internet Archive">↗</a></li>
+<li data-resource-link="library-of-congress-notated-music"><a class="resource-jump" href="#r-library-of-congress-notated-music">Library of Congress – Notated Music</a><a class="source-link" href="https://www.loc.gov/notated-music/" rel="noopener noreferrer" target="_blank" aria-label="Avaa alkuperäinen lähde: Library of Congress – Notated Music">↗</a></li>
+<li data-resource-link="duke-historic-american-sheet-music"><a class="resource-jump" href="#r-duke-historic-american-sheet-music">Duke – Historic American Sheet Music</a><a class="source-link" href="https://repository.duke.edu/dc/hasm" rel="noopener noreferrer" target="_blank" aria-label="Avaa alkuperäinen lähde: Duke – Historic American Sheet Music">↗</a></li>
+<li data-resource-link="hathitrust"><a class="resource-jump" href="#r-hathitrust">HathiTrust</a><a class="source-link" href="https://www.hathitrust.org/" rel="noopener noreferrer" target="_blank" aria-label="Avaa alkuperäinen lähde: HathiTrust">↗</a></li>
+<li data-resource-link="europeana"><a class="resource-jump" href="#r-europeana">Europeana</a><a class="source-link" href="https://www.europeana.eu/" rel="noopener noreferrer" target="_blank" aria-label="Avaa alkuperäinen lähde: Europeana">↗</a></li>
+<li data-resource-link="gallica"><a class="resource-jump" href="#r-gallica">Gallica</a><a class="source-link" href="https://gallica.bnf.fr/" rel="noopener noreferrer" target="_blank" aria-label="Avaa alkuperäinen lähde: Gallica">↗</a></li>
     </ul>
   </details>
 </li>
 <li data-category="aihealue-hakemistot-metadata">
-  <details class="link-category">
-    <summary>Hakemistot &amp; metadata <span class="nav-count">6</span></summary>
-    <a class="category-jump" href="#aihealue-hakemistot-metadata">Siirry aihealueeseen</a>
+  <a class="category-jump" href="#aihealue-hakemistot-metadata"><span>Hakemistot &amp; metadata</span> <span class="nav-count">6</span></a>
+  <details class="link-category" name="category-branches">
+    <summary aria-label="Hakemistot &amp; metadata: lähteet"></summary>
     <ul class="resource-links">
-<li data-resource-link="musorepo"><a href="https://fourscoreandmore.org/musoRepo/" rel="noopener noreferrer" target="_blank">MusoRepo <span aria-hidden="true">↗</span></a></li>
-<li data-resource-link="list-of-symbolic-musical-datasets"><a href="https://github.com/annahung31/List-of-Symbolic-Musical-Datasets" rel="noopener noreferrer" target="_blank">List of Symbolic Musical Datasets <span aria-hidden="true">↗</span></a></li>
-<li data-resource-link="musicbrainz"><a href="https://musicbrainz.org/" rel="noopener noreferrer" target="_blank">MusicBrainz <span aria-hidden="true">↗</span></a></li>
-<li data-resource-link="wikidata"><a href="https://www.wikidata.org/" rel="noopener noreferrer" target="_blank">Wikidata <span aria-hidden="true">↗</span></a></li>
-<li data-resource-link="secondhandsongs"><a href="https://secondhandsongs.com/" rel="noopener noreferrer" target="_blank">SecondHandSongs <span aria-hidden="true">↗</span></a></li>
-<li data-resource-link="discogs"><a href="https://www.discogs.com/" rel="noopener noreferrer" target="_blank">Discogs <span aria-hidden="true">↗</span></a></li>
+<li data-resource-link="musorepo"><a class="resource-jump" href="#r-musorepo">MusoRepo</a><a class="source-link" href="https://fourscoreandmore.org/musoRepo/" rel="noopener noreferrer" target="_blank" aria-label="Avaa alkuperäinen lähde: MusoRepo">↗</a></li>
+<li data-resource-link="list-of-symbolic-musical-datasets"><a class="resource-jump" href="#r-list-of-symbolic-musical-datasets">List of Symbolic Musical Datasets</a><a class="source-link" href="https://github.com/annahung31/List-of-Symbolic-Musical-Datasets" rel="noopener noreferrer" target="_blank" aria-label="Avaa alkuperäinen lähde: List of Symbolic Musical Datasets">↗</a></li>
+<li data-resource-link="musicbrainz"><a class="resource-jump" href="#r-musicbrainz">MusicBrainz</a><a class="source-link" href="https://musicbrainz.org/" rel="noopener noreferrer" target="_blank" aria-label="Avaa alkuperäinen lähde: MusicBrainz">↗</a></li>
+<li data-resource-link="wikidata"><a class="resource-jump" href="#r-wikidata">Wikidata</a><a class="source-link" href="https://www.wikidata.org/" rel="noopener noreferrer" target="_blank" aria-label="Avaa alkuperäinen lähde: Wikidata">↗</a></li>
+<li data-resource-link="secondhandsongs"><a class="resource-jump" href="#r-secondhandsongs">SecondHandSongs</a><a class="source-link" href="https://secondhandsongs.com/" rel="noopener noreferrer" target="_blank" aria-label="Avaa alkuperäinen lähde: SecondHandSongs">↗</a></li>
+<li data-resource-link="discogs"><a class="resource-jump" href="#r-discogs">Discogs</a><a class="source-link" href="https://www.discogs.com/" rel="noopener noreferrer" target="_blank" aria-label="Avaa alkuperäinen lähde: Discogs">↗</a></li>
     </ul>
   </details>
 </li>
 <li data-category="aihealue-musiikillinen-haku-analyysi">
-  <details class="link-category">
-    <summary>Musiikillinen haku &amp; analyysi <span class="nav-count">25</span></summary>
-    <a class="category-jump" href="#aihealue-musiikillinen-haku-analyysi">Siirry aihealueeseen</a>
+  <a class="category-jump" href="#aihealue-musiikillinen-haku-analyysi"><span>Musiikillinen haku &amp; analyysi</span> <span class="nav-count">25</span></a>
+  <details class="link-category" name="category-branches">
+    <summary aria-label="Musiikillinen haku &amp; analyysi: lähteet"></summary>
     <ul class="resource-links">
-<li data-resource-link="dig-that-lick"><a href="https://dig-that-lick.hfm-weimar.de/similarity_search/" rel="noopener noreferrer" target="_blank">Dig That Lick – Pattern Similarity Search <span aria-hidden="true">↗</span></a></li>
-<li data-resource-link="jazzomat-web-tools"><a href="https://jazzomat.hfm-weimar.de/interactive.html" rel="noopener noreferrer" target="_blank">Jazzomat – Web Tools <span aria-hidden="true">↗</span></a></li>
-<li data-resource-link="musipedia"><a href="https://www.musipedia.org/?L=0" rel="noopener noreferrer" target="_blank">Musipedia – Melody Search Engine <span aria-hidden="true">↗</span></a></li>
-<li data-resource-link="musicanote-melody-search"><a href="https://musicanote.com/melody-search/" rel="noopener noreferrer" target="_blank">Musicanote – Melody Search <span aria-hidden="true">↗</span></a></li>
-<li data-resource-link="hooktheory-trends"><a href="https://www.hooktheory.com/trends" rel="noopener noreferrer" target="_blank">Hooktheory Trends <span aria-hidden="true">↗</span></a></li>
-<li data-resource-link="129-jazz-standards-analyzed"><a href="https://nielsdalgaard.com/jazz-standards/" rel="noopener noreferrer" target="_blank">129 Jazz Standards, Analyzed <span aria-hidden="true">↗</span></a></li>
-<li data-resource-link="rism-online"><a href="https://rism.online/" rel="noopener noreferrer" target="_blank">RISM Online <span aria-hidden="true">↗</span></a></li>
-<li data-resource-link="tunepal"><a href="https://tunepal.org/" rel="noopener noreferrer" target="_blank">Tunepal <span aria-hidden="true">↗</span></a></li>
-<li data-resource-link="mirdata"><a href="https://github.com/mir-dataset-loaders/mirdata" rel="noopener noreferrer" target="_blank">mirdata <span aria-hidden="true">↗</span></a></li>
-<li data-resource-link="jams"><a href="https://github.com/marl/jams" rel="noopener noreferrer" target="_blank">jams <span aria-hidden="true">↗</span></a></li>
-<li data-resource-link="mir-eval"><a href="https://github.com/mir-evaluation/mir_eval" rel="noopener noreferrer" target="_blank">mir_eval <span aria-hidden="true">↗</span></a></li>
-<li data-resource-link="librosa"><a href="https://librosa.org/doc/latest/index.html" rel="noopener noreferrer" target="_blank">librosa <span aria-hidden="true">↗</span></a></li>
-<li data-resource-link="pretty-midi"><a href="https://github.com/craffel/pretty-midi" rel="noopener noreferrer" target="_blank">pretty_midi <span aria-hidden="true">↗</span></a></li>
-<li data-resource-link="music21"><a href="https://github.com/cuthbertLab/music21" rel="noopener noreferrer" target="_blank">music21 <span aria-hidden="true">↗</span></a></li>
-<li data-resource-link="partitura"><a href="https://github.com/CPJKU/partitura" rel="noopener noreferrer" target="_blank">Partitura <span aria-hidden="true">↗</span></a></li>
-<li data-resource-link="pyguitarpro"><a href="https://github.com/Perlence/PyGuitarPro" rel="noopener noreferrer" target="_blank">PyGuitarPro <span aria-hidden="true">↗</span></a></li>
-<li data-resource-link="fmp-notebooks"><a href="https://www.audiolabs-erlangen.de/resources/MIR/FMP/C0/C0.html" rel="noopener noreferrer" target="_blank">FMP Notebooks <span aria-hidden="true">↗</span></a></li>
-<li data-resource-link="libfmp"><a href="https://github.com/groupmm/libfmp" rel="noopener noreferrer" target="_blank">libfmp <span aria-hidden="true">↗</span></a></li>
-<li data-resource-link="sonic-visualiser"><a href="https://www.sonicvisualiser.org/" rel="noopener noreferrer" target="_blank">Sonic Visualiser <span aria-hidden="true">↗</span></a></li>
-<li data-resource-link="basic-pitch"><a href="https://github.com/spotify/basic-pitch" rel="noopener noreferrer" target="_blank">Basic Pitch <span aria-hidden="true">↗</span></a></li>
-<li data-resource-link="freesound-loop-annotator"><a href="https://github.com/aframires/freesound-loop-annotator" rel="noopener noreferrer" target="_blank">Freesound Loop Annotator <span aria-hidden="true">↗</span></a></li>
-<li data-resource-link="open-music-theory"><a href="https://viva.pressbooks.pub/openmusictheory/" rel="noopener noreferrer" target="_blank">Open Music Theory <span aria-hidden="true">↗</span></a></li>
-<li data-resource-link="alphatab"><a href="https://www.alphatab.net/" rel="noopener noreferrer" target="_blank">alphaTab <span aria-hidden="true">↗</span></a></li>
-<li data-resource-link="verovio"><a href="https://github.com/rism-digital/verovio" rel="noopener noreferrer" target="_blank">Verovio <span aria-hidden="true">↗</span></a></li>
-<li data-resource-link="chordpro"><a href="https://www.chordpro.org/" rel="noopener noreferrer" target="_blank">ChordPro <span aria-hidden="true">↗</span></a></li>
+<li data-resource-link="dig-that-lick"><a class="resource-jump" href="#r-dig-that-lick">Dig That Lick – Pattern Similarity Search</a><a class="source-link" href="https://dig-that-lick.hfm-weimar.de/similarity_search/" rel="noopener noreferrer" target="_blank" aria-label="Avaa alkuperäinen lähde: Dig That Lick – Pattern Similarity Search">↗</a></li>
+<li data-resource-link="jazzomat-web-tools"><a class="resource-jump" href="#r-jazzomat-web-tools">Jazzomat – Web Tools</a><a class="source-link" href="https://jazzomat.hfm-weimar.de/interactive.html" rel="noopener noreferrer" target="_blank" aria-label="Avaa alkuperäinen lähde: Jazzomat – Web Tools">↗</a></li>
+<li data-resource-link="musipedia"><a class="resource-jump" href="#r-musipedia">Musipedia – Melody Search Engine</a><a class="source-link" href="https://www.musipedia.org/?L=0" rel="noopener noreferrer" target="_blank" aria-label="Avaa alkuperäinen lähde: Musipedia – Melody Search Engine">↗</a></li>
+<li data-resource-link="musicanote-melody-search"><a class="resource-jump" href="#r-musicanote-melody-search">Musicanote – Melody Search</a><a class="source-link" href="https://musicanote.com/melody-search/" rel="noopener noreferrer" target="_blank" aria-label="Avaa alkuperäinen lähde: Musicanote – Melody Search">↗</a></li>
+<li data-resource-link="hooktheory-trends"><a class="resource-jump" href="#r-hooktheory-trends">Hooktheory Trends</a><a class="source-link" href="https://www.hooktheory.com/trends" rel="noopener noreferrer" target="_blank" aria-label="Avaa alkuperäinen lähde: Hooktheory Trends">↗</a></li>
+<li data-resource-link="129-jazz-standards-analyzed"><a class="resource-jump" href="#r-129-jazz-standards-analyzed">129 Jazz Standards, Analyzed</a><a class="source-link" href="https://nielsdalgaard.com/jazz-standards/" rel="noopener noreferrer" target="_blank" aria-label="Avaa alkuperäinen lähde: 129 Jazz Standards, Analyzed">↗</a></li>
+<li data-resource-link="rism-online"><a class="resource-jump" href="#r-rism-online">RISM Online</a><a class="source-link" href="https://rism.online/" rel="noopener noreferrer" target="_blank" aria-label="Avaa alkuperäinen lähde: RISM Online">↗</a></li>
+<li data-resource-link="tunepal"><a class="resource-jump" href="#r-tunepal">Tunepal</a><a class="source-link" href="https://tunepal.org/" rel="noopener noreferrer" target="_blank" aria-label="Avaa alkuperäinen lähde: Tunepal">↗</a></li>
+<li data-resource-link="mirdata"><a class="resource-jump" href="#r-mirdata">mirdata</a><a class="source-link" href="https://github.com/mir-dataset-loaders/mirdata" rel="noopener noreferrer" target="_blank" aria-label="Avaa alkuperäinen lähde: mirdata">↗</a></li>
+<li data-resource-link="jams"><a class="resource-jump" href="#r-jams">jams</a><a class="source-link" href="https://github.com/marl/jams" rel="noopener noreferrer" target="_blank" aria-label="Avaa alkuperäinen lähde: jams">↗</a></li>
+<li data-resource-link="mir-eval"><a class="resource-jump" href="#r-mir-eval">mir_eval</a><a class="source-link" href="https://github.com/mir-evaluation/mir_eval" rel="noopener noreferrer" target="_blank" aria-label="Avaa alkuperäinen lähde: mir_eval">↗</a></li>
+<li data-resource-link="librosa"><a class="resource-jump" href="#r-librosa">librosa</a><a class="source-link" href="https://librosa.org/doc/latest/index.html" rel="noopener noreferrer" target="_blank" aria-label="Avaa alkuperäinen lähde: librosa">↗</a></li>
+<li data-resource-link="pretty-midi"><a class="resource-jump" href="#r-pretty-midi">pretty_midi</a><a class="source-link" href="https://github.com/craffel/pretty-midi" rel="noopener noreferrer" target="_blank" aria-label="Avaa alkuperäinen lähde: pretty_midi">↗</a></li>
+<li data-resource-link="music21"><a class="resource-jump" href="#r-music21">music21</a><a class="source-link" href="https://github.com/cuthbertLab/music21" rel="noopener noreferrer" target="_blank" aria-label="Avaa alkuperäinen lähde: music21">↗</a></li>
+<li data-resource-link="partitura"><a class="resource-jump" href="#r-partitura">Partitura</a><a class="source-link" href="https://github.com/CPJKU/partitura" rel="noopener noreferrer" target="_blank" aria-label="Avaa alkuperäinen lähde: Partitura">↗</a></li>
+<li data-resource-link="pyguitarpro"><a class="resource-jump" href="#r-pyguitarpro">PyGuitarPro</a><a class="source-link" href="https://github.com/Perlence/PyGuitarPro" rel="noopener noreferrer" target="_blank" aria-label="Avaa alkuperäinen lähde: PyGuitarPro">↗</a></li>
+<li data-resource-link="fmp-notebooks"><a class="resource-jump" href="#r-fmp-notebooks">FMP Notebooks</a><a class="source-link" href="https://www.audiolabs-erlangen.de/resources/MIR/FMP/C0/C0.html" rel="noopener noreferrer" target="_blank" aria-label="Avaa alkuperäinen lähde: FMP Notebooks">↗</a></li>
+<li data-resource-link="libfmp"><a class="resource-jump" href="#r-libfmp">libfmp</a><a class="source-link" href="https://github.com/groupmm/libfmp" rel="noopener noreferrer" target="_blank" aria-label="Avaa alkuperäinen lähde: libfmp">↗</a></li>
+<li data-resource-link="sonic-visualiser"><a class="resource-jump" href="#r-sonic-visualiser">Sonic Visualiser</a><a class="source-link" href="https://www.sonicvisualiser.org/" rel="noopener noreferrer" target="_blank" aria-label="Avaa alkuperäinen lähde: Sonic Visualiser">↗</a></li>
+<li data-resource-link="basic-pitch"><a class="resource-jump" href="#r-basic-pitch">Basic Pitch</a><a class="source-link" href="https://github.com/spotify/basic-pitch" rel="noopener noreferrer" target="_blank" aria-label="Avaa alkuperäinen lähde: Basic Pitch">↗</a></li>
+<li data-resource-link="freesound-loop-annotator"><a class="resource-jump" href="#r-freesound-loop-annotator">Freesound Loop Annotator</a><a class="source-link" href="https://github.com/aframires/freesound-loop-annotator" rel="noopener noreferrer" target="_blank" aria-label="Avaa alkuperäinen lähde: Freesound Loop Annotator">↗</a></li>
+<li data-resource-link="open-music-theory"><a class="resource-jump" href="#r-open-music-theory">Open Music Theory</a><a class="source-link" href="https://viva.pressbooks.pub/openmusictheory/" rel="noopener noreferrer" target="_blank" aria-label="Avaa alkuperäinen lähde: Open Music Theory">↗</a></li>
+<li data-resource-link="alphatab"><a class="resource-jump" href="#r-alphatab">alphaTab</a><a class="source-link" href="https://www.alphatab.net/" rel="noopener noreferrer" target="_blank" aria-label="Avaa alkuperäinen lähde: alphaTab">↗</a></li>
+<li data-resource-link="verovio"><a class="resource-jump" href="#r-verovio">Verovio</a><a class="source-link" href="https://github.com/rism-digital/verovio" rel="noopener noreferrer" target="_blank" aria-label="Avaa alkuperäinen lähde: Verovio">↗</a></li>
+<li data-resource-link="chordpro"><a class="resource-jump" href="#r-chordpro">ChordPro</a><a class="source-link" href="https://www.chordpro.org/" rel="noopener noreferrer" target="_blank" aria-label="Avaa alkuperäinen lähde: ChordPro">↗</a></li>
     </ul>
   </details>
 </li>
             </ul>
           </nav>
-        </details>
+        </div>
         <details id="content-menu" class="sidebar-panel js-only">
           <summary>Sisältö</summary>
           <div class="content-shortcuts" role="group" aria-label="Sisällön pikavalinnat">
@@ -4719,6 +4782,7 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
   const controls = filterPanel.closest('.catalog-controls');
   const catalog = byId('catalog');
   const categoryMenu = byId('category-menu');
+  const categoryToggle = byId('category-toggle');
   const sidebar = categoryMenu.closest('.catalog-sidebar');
   const contentMenu = byId('content-menu');
   const content = byId('content');
@@ -4753,11 +4817,14 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
     verification: 'verified',
   }).map(([id, field]) => ({control: byId(id), field}));
 
-  const sections = [...catalog.querySelectorAll('.resource-section')].map(section => ({
-    element: section,
-    sidebarCategory: linkCategories.get(section.querySelector('h2').id),
-    count: section.querySelector('.count'),
-    cards: [...section.querySelectorAll('.resource')].map(element => {
+  const sections = [...catalog.querySelectorAll('.resource-section')].map(section => {
+    const heading = section.querySelector('h2');
+    const sidebarCategory = linkCategories.get(heading.id);
+    const jump = sidebarCategory.querySelector('.category-jump');
+    const branch = sidebarCategory.querySelector('.link-category');
+    const navCount = sidebarCategory.querySelector('.nav-count');
+    const href = jump.getAttribute('href');
+    const cards = [...section.querySelectorAll('.resource')].map(element => {
       const resource = byResourceId.get(element.dataset.resourceId);
       const {name, url, category, genres, formats, contents, scope, description, rights, access} = resource;
       const metadata = [...element.querySelectorAll('.detail-body dd, .use-case-meta')].map(node => node.textContent);
@@ -4770,12 +4837,16 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
         searchText: normalise([name, url, category, ...genres, ...formats, ...contents, scope, description,
           rights, access, ...metadata].join(' ')),
       };
-    }),
-  }));
+    });
+    return {element: section, count: section.querySelector('.count'), jump, branch, navCount, href, cards};
+  });
 
   let pins = new Set();
   let onlyPins = false;
   let shown = [];
+  let currentCategory;
+  let categoryFrame = 0;
+  let anchorOffset = 0;
   try {
     const saved = JSON.parse(localStorage.getItem(storageKey) || '[]');
     if (Array.isArray(saved)) pins = new Set(saved.filter(id => byResourceId.has(id)));
@@ -4842,12 +4913,19 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
       }
       section.element.hidden = count === 0;
       section.count.textContent = count === 1 ? '1 lähde' : count + ' lähdettä';
-      section.sidebarCategory.hidden = count === 0;
-      section.sidebarCategory.querySelector('.nav-count').textContent = count;
+      section.navCount.textContent = count;
+      section.branch.hidden = count === 0;
+      if (count) {
+        section.jump.setAttribute('href', section.href);
+        section.jump.removeAttribute('aria-disabled');
+      } else {
+        section.jump.removeAttribute('href');
+        section.jump.setAttribute('aria-disabled', 'true');
+        section.branch.open = false;
+      }
     }
 
     const noResults = shown.length === 0;
-    categoryMenu.hidden = noResults;
     for (const button of contentShortcuts) {
       button.setAttribute('aria-pressed', String(button.dataset.contentValue === content.value));
     }
@@ -4870,6 +4948,27 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
     exportCsv.disabled = noResults;
     exportBookmarks.disabled = noResults;
     renderChips();
+    scheduleCurrentCategory();
+  }
+
+  function scheduleCurrentCategory() {
+    if (categoryFrame) return;
+    categoryFrame = requestAnimationFrame(() => {
+      categoryFrame = 0;
+      const line = anchorOffset + 2;
+      let nextCategory;
+      if (catalog.getBoundingClientRect().bottom > line) {
+        for (const {element, jump} of sections) {
+          if (element.hidden) continue;
+          if (element.getBoundingClientRect().top > line) break;
+          nextCategory = jump;
+        }
+      }
+      if (currentCategory === nextCategory) return;
+      currentCategory?.removeAttribute('aria-current');
+      nextCategory?.setAttribute('aria-current', 'location');
+      currentCategory = nextCategory;
+    });
   }
 
   function clearFilters() {
@@ -4896,8 +4995,9 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
     }
   }
   function updateSidebar() {
-    categoryMenu.open = wideLayout.matches;
+    categoryToggle.setAttribute('aria-expanded', 'false');
     contentMenu.open = wideLayout.matches;
+    measurePinnedControls();
   }
 
   function measurePinnedControls() {
@@ -4906,14 +5006,26 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
     const {style} = document.documentElement;
     style.setProperty('--controls-height', controlsHeight + 'px');
     style.setProperty('--mobile-sidebar-height', mobileSidebarHeight + 'px');
+    anchorOffset = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop);
+    scheduleCurrentCategory();
   }
 
   wideLayout.addEventListener('change', updateSidebar);
+  window.addEventListener('scroll', scheduleCurrentCategory, {passive: true});
+  categoryToggle.addEventListener('click', () => {
+    const open = categoryToggle.getAttribute('aria-expanded') === 'true';
+    categoryToggle.setAttribute('aria-expanded', String(!open));
+  });
+  sidebar.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && categoryToggle.getAttribute('aria-expanded') === 'true') {
+      categoryToggle.setAttribute('aria-expanded', 'false');
+      categoryToggle.focus();
+    }
+  });
   categoryMenu.addEventListener('click', event => {
-    if (!wideLayout.matches && event.target.closest('.category-jump') &&
+    if (!wideLayout.matches && event.target.closest('.category-jump[href], .resource-jump') &&
         !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
-      categoryMenu.open = false;
-      measurePinnedControls();
+      categoryToggle.setAttribute('aria-expanded', 'false');
     }
   });
   byId('reset').addEventListener('click', reset);
@@ -5022,13 +5134,13 @@ footer { border-top: 1px solid var(--line); padding-block: .75rem; }
     download('nuottinokkaelain-kirjanmerkit.html', 'text/html;charset=utf-8', lines.join('\n'));
   });
 
-  updateSidebar();
   render();
   document.documentElement.classList.add('js');
-  measurePinnedControls();
+  updateSidebar();
   const controlsObserver = new ResizeObserver(measurePinnedControls);
   controlsObserver.observe(controls);
   controlsObserver.observe(sidebar);
+  controlsObserver.observe(catalog);
 })();
 
   </script>
